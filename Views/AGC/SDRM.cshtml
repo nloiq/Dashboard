@@ -1,0 +1,1503 @@
+@model Dashboard.ViewModels.AGC.AGCEDGuideModel
+@{
+    ViewData["Title"] = "Generation Control (AGC and ED) - Tuning Guide";
+}
+
+<!--
+    ======================================================================
+    GENERATION CONTROL (AGC AND ED) - RAZOR PAGE
+    ======================================================================
+    Description: This page serves as an interactive reference for Automatic
+                 Generation Control (AGC) and Economic Dispatch (ED) tuning
+                 parameters, based on the {OCO} Network Manager documentation.
+
+    Document Reference: s0300900.pdf
+    Version: 1-Dec-04 (Rev. C)
+-->
+
+<!-- Main Container with Sidebar Layout -->
+<div class="container-fluid mt-3">
+    <div class="row">
+        <!-- Left Sidebar Navigation -->
+        <div class="col-md-3 col-lg-2 px-0">
+            <div class="sidebar bg-light p-3 rounded">
+                <h5 class="text-primary mb-3">
+                    <i class="bi bi-menu-button-wide"></i> AGC/ED Navigation
+                </h5>
+                
+                <!-- Document Info in Sidebar -->
+                <div class="alert alert-secondary py-2 small" role="alert">
+                    <strong>s0300900.pdf</strong><br>
+                    Version: 1-Dec-04 (Rev. C)
+                </div>
+
+                <!-- Navigation Menu -->
+                <div class="list-group list-group-flush" id="agcEdSidebarNav">
+                    <!-- Main Section 1: Overview -->
+                    <a href="#overview" class="list-group-item list-group-item-action active" data-section="overview">
+                        <i class="bi bi-info-circle"></i> 1. Overview
+                    </a>
+
+                    <!-- Main Section 2: AGC Parameters -->
+                    <a href="#agc-params" class="list-group-item list-group-item-action" data-section="agc-params">
+                        <i class="bi bi-sliders2"></i> 2. AGC Parameters (SOAGC)
+                    </a>
+
+                    <!-- Main Section 3: Generator Data with Sub-items -->
+                    <div class="accordion" id="genDataAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="genDataHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#genDataCollapse" aria-expanded="false" aria-controls="genDataCollapse">
+                                    <i class="bi bi-gear me-2"></i> 3. Generator Data
+                                </button>
+                            </h2>
+                            <div id="genDataCollapse" class="accordion-collapse collapse" aria-labelledby="genDataHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#gen-basic" class="list-group-item list-group-item-action ps-4 small" data-section="gen-basic">3.1 Basic Generator Data</a>
+                                        <a href="#gen-telemetry" class="list-group-item list-group-item-action ps-4 small" data-section="gen-telemetry">3.2 Telemetry Data</a>
+                                        <a href="#gen-ratings" class="list-group-item list-group-item-action ps-4 small" data-section="gen-ratings">3.3 Generator Ratings</a>
+                                        <a href="#gen-modes" class="list-group-item list-group-item-action ps-4 small" data-section="gen-modes">3.4 Control Mode Validity</a>
+                                        <a href="#gen-pulse" class="list-group-item list-group-item-action ps-4 small" data-section="gen-pulse">3.5 Pulse Control</a>
+                                        <a href="#gen-additional" class="list-group-item list-group-item-action ps-4 small" data-section="gen-additional">3.6 Additional Data (SOGEN1)</a>
+                                        <a href="#gen-prohibited" class="list-group-item list-group-item-action ps-4 small" data-section="gen-prohibited">3.7 Prohibited Zones</a>
+                                        <a href="#gen-pulse-durations" class="list-group-item list-group-item-action ps-4 small" data-section="gen-pulse-durations">3.8 Pulse Durations</a>
+                                        <a href="#gen-gt" class="list-group-item list-group-item-action ps-4 small" data-section="gen-gt">3.9 Gas Turbine Model</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Section 4: Tie Lines -->
+                    <a href="#tie-lines" class="list-group-item list-group-item-action" data-section="tie-lines">
+                        <i class="bi bi-node-plus"></i> 4. Tie Lines
+                    </a>
+
+                    <!-- Main Section 5: ED Parameters -->
+                    <div class="accordion" id="edParamsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="edParamsHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#edParamsCollapse" aria-expanded="false" aria-controls="edParamsCollapse">
+                                    <i class="bi bi-graph-up me-2"></i> 5. ED Parameters
+                                </button>
+                            </h2>
+                            <div id="edParamsCollapse" class="accordion-collapse collapse" aria-labelledby="edParamsHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#ed-algorithm" class="list-group-item list-group-item-action ps-4 small" data-section="ed-algorithm">5.1 Algorithm Parameters</a>
+                                        <a href="#ed-fuel" class="list-group-item list-group-item-action ps-4 small" data-section="ed-fuel">5.2 Fuel Type Data</a>
+                                        <a href="#ed-heatrate" class="list-group-item list-group-item-action ps-4 small" data-section="ed-heatrate">5.3 Heat Rate Curves</a>
+                                        <a href="#ed-unitfuel" class="list-group-item list-group-item-action ps-4 small" data-section="ed-unitfuel">5.4 Unit Fuel Parameters</a>
+                                        <a href="#ed-vectors" class="list-group-item list-group-item-action ps-4 small" data-section="ed-vectors">5.5 ED Vectors</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Section 6: Hydro Data with Sub-items -->
+                    <div class="accordion" id="hydroDataAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="hydroDataHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#hydroDataCollapse" aria-expanded="false" aria-controls="hydroDataCollapse">
+                                    <i class="bi bi-water me-2"></i> 6. Hydro Data
+                                </button>
+                            </h2>
+                            <div id="hydroDataCollapse" class="accordion-collapse collapse" aria-labelledby="hydroDataHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#hydro-reservoir" class="list-group-item list-group-item-action ps-4 small" data-section="hydro-reservoir">6.1 Reservoir Data</a>
+                                        <a href="#hydro-plant" class="list-group-item list-group-item-action ps-4 small" data-section="hydro-plant">6.2 Plant Data</a>
+                                        <a href="#hydro-marginal" class="list-group-item list-group-item-action ps-4 small" data-section="hydro-marginal">6.3 Marginal Water Curves</a>
+                                        <a href="#hydro-flow" class="list-group-item list-group-item-action ps-4 small" data-section="hydro-flow">6.4 Water Flow Release</a>
+                                        <a href="#hydro-afterbay" class="list-group-item list-group-item-action ps-4 small" data-section="hydro-afterbay">6.5 Afterbay Elevation</a>
+                                        <a href="#hydro-units" class="list-group-item list-group-item-action ps-4 small" data-section="hydro-units">6.6 Engineering Units</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Section 7: Data Transfer -->
+                    <div class="accordion" id="dataXferAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="dataXferHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#dataXferCollapse" aria-expanded="false" aria-controls="dataXferCollapse">
+                                    <i class="bi bi-arrow-left-right me-2"></i> 7. Data Transfer
+                                </button>
+                            </h2>
+                            <div id="dataXferCollapse" class="accordion-collapse collapse" aria-labelledby="dataXferHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#xfer-idb2rtdb" class="list-group-item list-group-item-action ps-4 small" data-section="xfer-idb2rtdb">7.1 IDB to RTDB</a>
+                                        <a href="#xfer-rtdb2idb" class="list-group-item list-group-item-action ps-4 small" data-section="xfer-rtdb2idb">7.2 RTDB to IDB</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Text -->
+                <div class="mt-3 small text-muted">
+                    <i class="bi bi-info-circle"></i> Click section to view details<br>
+                    Confidential - {OCO} Inc.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content Area -->
+        <div class="col-md-9 col-lg-10">
+            <div class="content-area p-3 bg-light rounded">
+                <h1 class="mb-3">@ViewData["Title"]</h1>
+
+                <!-- Document Info Bar (Compact for sidebar layout) -->
+                <div class="alert alert-secondary d-flex justify-content-between align-items-center py-2 mb-3" role="alert">
+                    <span><strong>Document:</strong> s0300900.pdf | 60300000-NM3</span>
+                    <span><strong>Version:</strong> 1-Dec-04 (Rev. C)</span>
+                    <span><strong>Confidential:</strong> {OCO} Inc.</span>
+                </div>
+
+                <!-- Dynamic Content Sections (shown/hidden based on navigation) -->
+                <div class="content-sections">
+                    
+                    <!-- ========== SECTION 1: OVERVIEW ========== -->
+                    <div id="overview" class="content-section active">
+                        <h2>Automatic Generation Control (AGC) & Economic Dispatch (ED)</h2>
+                        <p>The generation control system regulates the output power according to operational and economic constraints.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">AGC - Automatic Generation Control</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul>
+                                            <li>Performs area control error (ACE) calculations</li>
+                                            <li>Calculates desired generation</li>
+                                            <li>Performs closed-loop control of generating units</li>
+                                            <li>Validates telemetered and operator-entered data</li>
+                                        </ul>
+                                        <p class="mt-3"><strong>Monitoring Limits:</strong></p>
+                                        <ul>
+                                            <li>Up to SMP MXGCUN generating units</li>
+                                            <li>Up to SMP MXTLAG tie lines</li>
+                                            <li>Up to SMP MXNCLD nonconforming loads</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-success text-white">
+                                        <h5 class="mb-0">ED - Economic Dispatch</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul>
+                                            <li>Calculates economic operating points</li>
+                                            <li>Determines economic participation factors</li>
+                                            <li>Works with AGC to meet system load</li>
+                                            <li>Optimizes generation costs</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4">Source Data Structures</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">AGC Data Structures</div>
+                                    <div class="card-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item">SOAGC - AGC Miscellaneous Parameters</li>
+                                            <li class="list-group-item">SOGEN - AGC Generating Unit Data</li>
+                                            <li class="list-group-item">SOGEN1 - Additional Unit Data</li>
+                                            <li class="list-group-item">SOAGTL - Additional Tie Line Data</li>
+                                            <li class="list-group-item">SODYSC - Dynamic Schedules</li>
+                                            <li class="list-group-item">SOFREQ - Frequency Sources</li>
+                                            <li class="list-group-item">SOCARD - Raise/Lower Controls</li>
+                                            <li class="list-group-item">SOUDG - Unit Desired Generation</li>
+                                            <li class="list-group-item">SOGENX - External Unit Data</li>
+                                            <li class="list-group-item">SOGDCS - DCS Data</li>
+                                            <li class="list-group-item">SOPLNT - Plant Information</li>
+                                            <li class="list-group-item">SOHLDY - Holiday Dates</li>
+                                            <li class="list-group-item">SONERC - NERC Monitoring</li>
+                                            <li class="list-group-item">SOJOU - Jointly Owned Units</li>
+                                            <li class="list-group-item">SOGCAR - Control Area Data</li>
+                                            <li class="list-group-item">SOCSPS - Short-term CPS Control</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">ED Data Structures</div>
+                                    <div class="card-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item">SOEDC - ED Parameters</li>
+                                            <li class="list-group-item">SOHRCV - Heat Rate Curves</li>
+                                            <li class="list-group-item">SOFUEL - Fuel Type Information</li>
+                                            <li class="list-group-item">SOGTCD - Unit Fuel Parameters</li>
+                                            <li class="list-group-item">SOVECT - ED Vectors</li>
+                                            <li class="list-group-item">SOCCYC - Combined Cycle Data</li>
+                                            <li class="list-group-item">SOSCCV - Steam Unit Curves</li>
+                                            <li class="list-group-item">SOHYRS - Hydro Reservoir Data</li>
+                                            <li class="list-group-item">SOHYCN - Canal Connections</li>
+                                            <li class="list-group-item">SOHYPL - Hydro Plant Data</li>
+                                            <li class="list-group-item">SOHYUP - Upstream/Downstream</li>
+                                            <li class="list-group-item">SOHYMR - Marginal Water Curves</li>
+                                            <li class="list-group-item">SOHYWR - Water Flow Release</li>
+                                            <li class="list-group-item">SOHYAB - Afterbay Elevation</li>
+                                            <li class="list-group-item">SOHYHL - Hydraulic Losses</li>
+                                            <li class="list-group-item">SOHYPM - Pumping Mode Flow</li>
+                                            <li class="list-group-item">SOHYEU - Engineering Units</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2: AGC PARAMETERS (SOAGC) ========== -->
+                    <div id="agc-params" class="content-section">
+                        <h2>AGC Miscellaneous Parameters (SOAGC)</h2>
+                        <p class="text-muted">Key Element: GCARNM (Control Area Name)</p>
+
+                        <!-- ACE Related Parameters -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">ACE (Area Control Error) Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>A5AFL</strong></td><td>ACE Filter - indicates if ACE filter is on</td><td>4 char</td><td>"Y"</td><td>Hotting</td></tr>
+                                        <tr><td><strong>A5AMD</strong></td><td>ACE Mode - CNT, CF, TLB, TLTB, CFT</td><td>4 char</td><td>"TLB"</td><td>Hotting</td></tr>
+                                        <tr><td><strong>ACEGN1</strong></td><td>ACE Filter Gain - Equal weight moving average</td><td>REAL</td><td>0.5</td><td>Hotting</td></tr>
+                                        <tr><td><strong>ACEGN2</strong></td><td>ACE Filter Gain - Exponential weight moving average</td><td>REAL</td><td>0.5</td><td>Hotting</td></tr>
+                                        <tr><td><strong>EWMANP</strong></td><td>Number of points in equal weight moving average</td><td>INTEGER</td><td>15</td><td>Hotting</td></tr>
+                                        <tr><td><strong>XWMATC</strong></td><td>Time constant for exponential weighted moving average</td><td>REAL</td><td>20.0</td><td>Hotting</td></tr>
+                                        <tr><td><strong>FK1</strong></td><td>Threshold for ignoring small ACE (MW*min)</td><td>REAL</td><td>2.0</td><td>Hotting</td></tr>
+                                        <tr><td><strong>FK2</strong></td><td>Minimum threshold to filter ACE (MW)</td><td>REAL</td><td>5.0</td><td>Hotting</td></tr>
+                                        <tr><td><strong>FK3</strong></td><td>Modified ACE gain</td><td>REAL</td><td>0.5</td><td>Hotting</td></tr>
+                                        <tr><td><strong>FK5</strong></td><td>Threshold for overriding ACE filter (MW)</td><td>REAL</td><td>50.0</td><td>Hotting</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Frequency Parameters -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Frequency Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>A3FLM</strong></td><td>Time error filter flag</td><td>4 char</td><td>"N"</td><td>Hotting</td></tr>
+                                        <tr><td><strong>A4FLM</strong></td><td>Frequency deviation filter flag</td><td>4 char</td><td>"N"</td><td>Hotting</td></tr>
+                                        <tr><td><strong>AFRELM</strong></td><td>Frequency deviation limit (Hz) for alarm</td><td>REAL</td><td>0.3</td><td>Hotting</td></tr>
+                                        <tr><td><strong>DBFRED</strong></td><td>Actual frequency alarm limit deadband (Hz)</td><td>REAL</td><td>0.01</td><td>Hotting</td></tr>
+                                        <tr><td><strong>FREQ</strong></td><td>Rated operating frequency (Hz)</td><td>REAL</td><td>60.0</td><td>No</td></tr>
+                                        <tr><td><strong>FREDLM</strong></td><td>Frequency deviation limit for AGC timeout (Hz)</td><td>REAL</td><td>0.5</td><td>No</td></tr>
+                                        <tr><td><strong>FREBCT</strong></td><td>Frequency bias constant (MW/.1 Hz)</td><td>REAL</td><td>30.0</td><td>Hotting</td></tr>
+                                        <tr><td><strong>LDDAMP</strong></td><td>Frequency bias load damping factor (1/0.1 Hz)</td><td>REAL</td><td>0.0</td><td>Hotting</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Timing Parameters -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Timing & Execution Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>A1LST</strong></td><td>Start count limit (cycles before execution)</td><td>INTEGER</td><td>4</td><td>Hotting</td></tr>
+                                        <tr><td><strong>AGCLM</strong></td><td>Time limit for AGC timing out (seconds)</td><td>INTEGER</td><td>300</td><td>Hotting</td></tr>
+                                        <tr><td><strong>ALPHA1</strong></td><td>First measurement smoothing constant (2-sec basis)</td><td>REAL</td><td>0.7</td><td>Hotting</td></tr>
+                                        <tr><td><strong>DELT</strong></td><td>Elapsed time between AGC execution cycles (seconds)</td><td>INTEGER</td><td>4</td><td>No</td></tr>
+                                        <tr><td><strong>DELTM</strong></td><td>Minimum time between ED executions (seconds)</td><td>INTEGER</td><td>60</td><td>Hotting</td></tr>
+                                        <tr><td><strong>DELTT</strong></td><td>Maximum time between ED executions (seconds)</td><td>INTEGER</td><td>300</td><td>Hotting</td></tr>
+                                        <tr><td><strong>MCHGLM</strong></td><td>Max time AGC can be suspended without changing unit status</td><td>INTEGER</td><td>9999</td><td>Hotting</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Limit Parameters -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Limit & Threshold Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>K1</strong></td><td>Level of ACE to start emergency assist (MW)</td><td>INTEGER</td><td>200</td><td>Hotting</td></tr>
+                                        <tr><td><strong>K2</strong></td><td>Level of ACE for excessive ACE alarm (MW)</td><td>INTEGER</td><td>100</td><td>Hotting</td></tr>
+                                        <tr><td><strong>K4</strong></td><td>Threshold for actual generation vs basepoints to start ED</td><td>INTEGER</td><td>50</td><td>Hotting</td></tr>
+                                        <tr><td><strong>K5</strong></td><td>Level of ACE to start selective blocking (MW)</td><td>INTEGER</td><td>50</td><td>Hotting</td></tr>
+                                        <tr><td><strong>K10</strong></td><td>Threshold for change of actual interchange to start ED</td><td>INTEGER</td><td>50</td><td>Hotting</td></tr>
+                                        <tr><td><strong>KD2</strong></td><td>Deadband for excessive ACE (MW)</td><td>INTEGER</td><td>2</td><td>Hotting</td></tr>
+                                        <tr><td><strong>NIDLIM</strong></td><td>Limit for deviation between actual and scheduled interchange</td><td>INTEGER</td><td>50</td><td>Hotting</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Spike Filter Parameters -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Spike Filter Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>ZSPILM</strong></td><td>Spike filter counts limit</td><td>INTEGER</td><td>4</td><td>Hotting</td></tr>
+                                        <tr><td><strong>ZSPIMW</strong></td><td>Spike filter MW threshold</td><td>INTEGER</td><td>20</td><td>Hotting</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Peak/Off-Peak Times -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Peak/Off-Peak Determination Times</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>PEAKT1</strong></td><td>1st start time for peak/off-peak (HHMM)</td><td>INTEGER</td><td>0006</td></tr>
+                                        <tr><td><strong>PEAKT2</strong></td><td>1st stop time for peak/off-peak (HHMM)</td><td>INTEGER</td><td>0009</td></tr>
+                                        <tr><td><strong>PEAKT3</strong></td><td>2nd start time for peak/off-peak (HHMM)</td><td>INTEGER</td><td>1800</td></tr>
+                                        <tr><td><strong>PEAKT4</strong></td><td>2nd stop time for peak/off-peak (HHMM)</td><td>INTEGER</td><td>2000</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- External ACE -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">External ACE Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>EXAFLG</strong></td><td>External ACE flag (Y/N)</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>EXACOE</strong></td><td>External ACE coefficient</td><td>REAL</td><td>1.0</td></tr>
+                                        <tr><td><strong>EXANAM</strong></td><td>External ACE substation/point name</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.1: BASIC GENERATOR DATA ========== -->
+                    <div id="gen-basic" class="content-section">
+                        <h2>Basic Generator Data (SOGEN)</h2>
+                        <p class="text-muted">Key Element: CGENUN</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Basic Generator Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CGENUN</strong></td><td>Generator customer name</td><td>EQPSIZ char</td><td>Required</td><td>No</td></tr>
+                                        <tr><td><strong>CTLTYP</strong></td><td>Control type (R/L or SETP)</td><td>4 char</td><td>"R/L"</td><td>No</td></tr>
+                                        <tr><td><strong>EDISP</strong></td><td>Economically dispatchable flag</td><td>4 char</td><td>"Y"</td><td>No</td></tr>
+                                        <tr><td><strong>HCURVE</strong></td><td>Heat rate curve flag</td><td>4 char</td><td>"Y"</td><td>No</td></tr>
+                                        <tr><td><strong>UNTYPE</strong></td><td>Generator type (THRM/HYDR/WIND)</td><td>4 char</td><td>"THRM"</td><td>No</td></tr>
+                                        <tr><td><strong>ICTYPE</strong></td><td>Internal combustion turbine type</td><td>4 char</td><td>" "</td><td>No</td></tr>
+                                        <tr><td><strong>AGCFLG</strong></td><td>AGC model flag</td><td>4 char</td><td>"AGC"</td><td>No</td></tr>
+                                        <tr><td><strong>PLTNAM</strong></td><td>Power plant name</td><td>EQPSIZ char</td><td>Required</td><td>No</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.2: TELEMETRY DATA ========== -->
+                    <div id="gen-telemetry" class="content-section">
+                        <h2>Generator Telemetry Data (SOGEN)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Telemetry Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>EPGENP</strong></td><td>Primary MW measurement source</td><td>SUBSIZ+SPTSIZ</td><td>Required</td></tr>
+                                        <tr><td><strong>EPGENA</strong></td><td>Alternate MW measurement source</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>EBRCN1</strong></td><td>Breaker status - path 1</td><td>SUBSIZ+SPTSIZ</td><td>Required</td></tr>
+                                        <tr><td><strong>EBRCN2</strong></td><td>Breaker status - path 2</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>ECONST</strong></td><td>Local/Remote switch status</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>EHILIM</strong></td><td>High MW regulating limit source</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>ELOLIM</strong></td><td>Low MW regulating limit source</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.3: GENERATOR RATINGS ========== -->
+                    <div id="gen-ratings" class="content-section">
+                        <h2>Generator Ratings (SOGEN)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Ratings</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>HLIMH</strong></td><td>Hard high limit - maximum capability (MW)</td><td>INTEGER</td><td>Required</td></tr>
+                                        <tr><td><strong>HLIML</strong></td><td>Hard low limit - minimum capability (MW)</td><td>INTEGER</td><td>0</td></tr>
+                                        <tr><td><strong>EHL</strong></td><td>Economic high limit (MW)</td><td>INTEGER</td><td>HLIMH</td></tr>
+                                        <tr><td><strong>ELL</strong></td><td>Economic low limit (MW)</td><td>INTEGER</td><td>HLIML</td></tr>
+                                        <tr><td><strong>RATEX</strong></td><td>Maximum sustained ramp rate (MW/min)</td><td>REAL</td><td>Required</td></tr>
+                                        <tr><td><strong>SPDREG</strong></td><td>Governor speed regulation (per unit)</td><td>REAL</td><td>0.05</td></tr>
+                                        <tr><td><strong>RANGE</strong></td><td>Regulation range (MW)</td><td>INTEGER</td><td>HLIMH</td></tr>
+                                        <tr><td><strong>THRESH</strong></td><td>Minimum MW for on-line determination</td><td>INTEGER</td><td>0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.4: CONTROL MODE VALIDITY ========== -->
+                    <div id="gen-modes" class="content-section">
+                        <h2>Control Mode Validity Flags (SOGEN)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Mode Validity</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>IMAUTO</strong></td><td>AUTOMATIC mode validity</td><td>"Y"</td></tr>
+                                        <tr><td><strong>IMBASE</strong></td><td>BASELOAD mode validity</td><td>"Y"</td></tr>
+                                        <tr><td><strong>IMBREG</strong></td><td>BASELOAD AND REGULATING mode validity</td><td>"Y"</td></tr>
+                                        <tr><td><strong>IMECON</strong></td><td>ECONOMIC mode validity</td><td>"Y"</td></tr>
+                                        <tr><td><strong>IMMAND</strong></td><td>MANUAL-DISPATCH mode validity</td><td>"Y"</td></tr>
+                                        <tr><td><strong>IMMANL</strong></td><td>MANUAL mode validity</td><td>"Y"</td></tr>
+                                        <tr><td><strong>IMTEST</strong></td><td>TEST mode validity</td><td>"Y"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.5: PULSE CONTROL ========== -->
+                    <div id="gen-pulse" class="content-section">
+                        <h2>Pulse Control Parameters (SOGEN)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Pulse Control</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>K7</strong></td><td>Threshold for accumulated unit control error</td><td>20 MW</td></tr>
+                                        <tr><td><strong>K9</strong></td><td>Long pulse threshold (max MW per cycle)</td><td>5 MW</td></tr>
+                                        <tr><td><strong>KD</strong></td><td>Tracking error threshold</td><td>2.0 MW</td></tr>
+                                        <tr><td><strong>K6</strong></td><td>Tracking alarm threshold</td><td>10 MW</td></tr>
+                                        <tr><td><strong>MINPLS</strong></td><td>Minimum pulse length (0-7)</td><td>0</td></tr>
+                                        <tr><td><strong>PCLONG</strong></td><td>Long pulse wait (cycles)</td><td>2</td></tr>
+                                        <tr><td><strong>PCSHRT</strong></td><td>Short pulse wait (cycles)</td><td>0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.6: ADDITIONAL GENERATOR DATA ========== -->
+                    <div id="gen-additional" class="content-section">
+                        <h2>Additional Generator Data (SOGEN1)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">SOGEN1 Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>AGGNAM</strong></td><td>Aggregate unit name</td><td>" "</td></tr>
+                                        <tr><td><strong>COMBIN</strong></td><td>Combined cycle flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>FRQNAM</strong></td><td>Frequency source name</td><td>Required</td></tr>
+                                        <tr><td><strong>GCARNM</strong></td><td>Control area name</td><td>" "</td></tr>
+                                        <tr><td><strong>NAFLG</strong></td><td>Network Applications generator flag</td><td>"NA"</td></tr>
+                                        <tr><td><strong>EQGENP</strong></td><td>Primary MVAR measurement</td><td>" "</td></tr>
+                                        <tr><td><strong>CONNCT</strong></td><td>Connectivity status (pseudo)</td><td>" "</td></tr>
+                                        <tr><td><strong>AUXLDP</strong></td><td>Auxiliary load measurement</td><td>" "</td></tr>
+                                        <tr><td><strong>RMPUP</strong></td><td>Up ramp rate telemetry</td><td>" "</td></tr>
+                                        <tr><td><strong>RMPDN</strong></td><td>Down ramp rate telemetry</td><td>" "</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.7: PROHIBITED ZONES ========== -->
+                    <div id="gen-prohibited" class="content-section">
+                        <h2>Prohibited Zones (SOGEN1)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Prohibited Zones</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>PRZL1</strong></td><td>Prohibited zone 1 lower limit (MW)</td><td>0.0</td></tr>
+                                        <tr><td><strong>PRZU1</strong></td><td>Prohibited zone 1 upper limit (MW)</td><td>0.0</td></tr>
+                                        <tr><td><strong>PRZL2</strong></td><td>Prohibited zone 2 lower limit (MW)</td><td>0.0</td></tr>
+                                        <tr><td><strong>PRZU2</strong></td><td>Prohibited zone 2 upper limit (MW)</td><td>0.0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.8: PULSE DURATIONS ========== -->
+                    <div id="gen-pulse-durations" class="content-section">
+                        <h2>Pulse Durations (SOGEN1.PULSL1-7)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Pulse Duration Rules</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Pulse duration in milliseconds for raise/lower pulse lengths 1-7</p>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Value Range</th>
+                                            <th>Allowable Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>0-14</td><td>No check needed</td></tr>
+                                        <tr><td>15-310</td><td>Must be multiple of 10</td></tr>
+                                        <tr><td>320-3100</td><td>Must be multiple of 100</td></tr>
+                                        <tr><td>3200-10000</td><td>Must be multiple of 1000</td></tr>
+                                    </tbody>
+                                </table>
+                                <p class="text-muted mt-2">Default: 0 for all pulse lengths</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.9: GAS TURBINE MODEL ========== -->
+                    <div id="gen-gt" class="content-section">
+                        <h2>Gas Turbine Temperature Model (SOGEN1)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">GT Temperature Model</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>P = mT + b where P = MW capability, T = ambient temperature</p>
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>GTSLOP</strong></td>
+                                        <td>Slope of GT MW capability vs temperature line</td>
+                                        <td>Default: 0 (negative for GT)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>GTYINT</strong></td>
+                                        <td>Y-intercept of GT MW capability vs temperature line</td>
+                                        <td>Default: 0</td>
+                                    </tr>
+                                </table>
+                                <p class="text-muted">Ambient temperature source: SOAGC.TMPNAM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4: TIE LINES ========== -->
+                    <div id="tie-lines" class="content-section">
+                        <h2>Tie Line Data</h2>
+                        
+                        <!-- Circuit Tie Lines -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Circuit Tie Lines (SOCIRC) - Key: CFCTNA</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CFCTNA</strong></td><td>Circuit customer name</td><td>EQPSIZ char</td><td>Required</td></tr>
+                                        <tr><td><strong>AGGTIE</strong></td><td>Aggregate tie-line name</td><td>EQPSIZ char</td><td>" "</td></tr>
+                                        <tr><td><strong>BNDTIE</strong></td><td>Tie line error limit deadband (MW)</td><td>REAL</td><td>1.0</td></tr>
+                                        <tr><td><strong>EDBUS</strong></td><td>Economic Dispatch bus number</td><td>INTEGER</td><td>0</td></tr>
+                                        <tr><td><strong>GCARNF</strong></td><td>"From" end control area name</td><td>8 char</td><td>" "</td></tr>
+                                        <tr><td><strong>GCARNT</strong></td><td>"To" end control area name</td><td>8 char</td><td>" "</td></tr>
+                                        <tr><td><strong>TIEPs</strong></td><td>Primary tie line measurement source</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>TIEAS</strong></td><td>Alternate tie line measurement source</td><td>SUBSIZ+SPTSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>TIERNG</strong></td><td>Tie line error limit (MW)</td><td>REAL</td><td>10.0</td></tr>
+                                        <tr><td><strong>TLSIGN</strong></td><td>Sign convention flag (Y/N)</td><td>4 char</td><td>"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Transformer Tie Lines -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Transformer Tie Lines (SOTRAN) - Key: CFTRNA</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CFTRNA</strong></td><td>Transformer customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>AGGTIE</strong></td><td>Aggregate tie-line name</td><td>" "</td></tr>
+                                        <tr><td><strong>BNDTIE</strong></td><td>Tie line error limit deadband (MW)</td><td>1.0</td></tr>
+                                        <tr><td><strong>EDBUS</strong></td><td>Economic Dispatch bus number</td><td>0</td></tr>
+                                        <tr><td><strong>GCARNF</strong></td><td>"From" end control area name</td><td>" "</td></tr>
+                                        <tr><td><strong>GCARNT</strong></td><td>"To" end control area name</td><td>" "</td></tr>
+                                        <tr><td><strong>TIEPs</strong></td><td>Primary tie line measurement source</td><td>" "</td></tr>
+                                        <tr><td><strong>TIEAS</strong></td><td>Alternate tie line measurement source</td><td>" "</td></tr>
+                                        <tr><td><strong>TIERNG</strong></td><td>Tie line error limit (MW)</td><td>10.0</td></tr>
+                                        <tr><td><strong>TLSIGN</strong></td><td>Sign convention flag (Y/N)</td><td>"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Additional Tie Line Data -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Additional AGC Tie Line Data (SOAGTL) - Key: CFCTNA</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>CFCTNA</strong></td>
+                                        <td>Tie line customer name (matches SOCIRC/SOTRAN)</td>
+                                        <td>Required</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MWHMST</strong></td>
+                                        <td>MWH measurement substation/point name</td>
+                                        <td>" "</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.1: ED ALGORITHM PARAMETERS ========== -->
+                    <div id="ed-algorithm" class="content-section">
+                        <h2>ED Algorithm Parameters (SOEDC)</h2>
+                        <p class="text-muted">Key Element: GCARNM</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Algorithm Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-3"><strong>Loss Matrix Method:</strong> RECPFb = 1 - 2*(B)b*(P) - (BO)b</p>
+                                <p class="mb-3"><strong>Constant Method:</strong> RECPFk = 1 - C1k - C2k * DESGEN</p>
+                                
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>GCARNM</strong></td><td>Control area name</td><td>" "</td></tr>
+                                        <tr><td><strong>EDLOSM</strong></td><td>Penalty factor calculation method (BMTX/LINR)</td><td>"LINR"</td></tr>
+                                        <tr><td><strong>CORR</strong></td><td>Initial correction factor (MW*MW/$)</td><td>5000.0</td></tr>
+                                        <tr><td><strong>ERRBPT</strong></td><td>Tolerance for Gauss-Seidel convergence</td><td>0.0002</td></tr>
+                                        <tr><td><strong>ERRTPW</strong></td><td>Tolerance for lambda convergence</td><td>0.001</td></tr>
+                                        <tr><td><strong>ITALIM</strong></td><td>Max Gauss-Seidel iterations</td><td>30</td></tr>
+                                        <tr><td><strong>LAMLIM</strong></td><td>Max lambda iterations</td><td>50</td></tr>
+                                        <tr><td><strong>SCALE</strong></td><td>Convergence acceleration factor</td><td>1.0</td></tr>
+                                        <tr><td><strong>PFFILT</strong></td><td>Penalty factor smoothing constant (0-1)</td><td>0.9</td></tr>
+                                        <tr><td><strong>AAED1</strong></td><td>Constant term for system losses, set 1 (MW)</td><td>0.0</td></tr>
+                                        <tr><td><strong>BBED1</strong></td><td>Linear term coefficient, set 1</td><td>0.0</td></tr>
+                                        <tr><td><strong>CCED1</strong></td><td>Quadratic term coefficient, set 1 (1/MW)</td><td>0.0</td></tr>
+                                        <tr><td><strong>BOO1</strong></td><td>Constant loss term, set 1 (MW)</td><td>0.0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.2: FUEL TYPE DATA ========== -->
+                    <div id="ed-fuel" class="content-section">
+                        <h2>Fuel Type Information (SOFUEL)</h2>
+                        <p class="text-muted">Key Element: FUELNM</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Fuel Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>FUELNM</strong></td><td>Fuel name (4 char)</td><td>Required</td></tr>
+                                        <tr><td><strong>FUELNB</strong></td><td>Fuel type number (1-MXFLTP)</td><td>Required</td></tr>
+                                        <tr><td><strong>FCOST</strong></td><td>Fuel cost ($/vol)</td><td>0.0</td></tr>
+                                        <tr><td><strong>FCNTNT</strong></td><td>Fuel heat content (MBtu/vol)</td><td>0.0</td></tr>
+                                        <tr><td><strong>NOXRAT</strong></td><td>NOx content per volume</td><td>0.0</td></tr>
+                                        <tr><td><strong>SO2RAT</strong></td><td>SO2 content per volume</td><td>0.0</td></tr>
+                                        <tr><td><strong>NAME</strong></td><td>Long fuel name</td><td>blank</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.3: HEAT RATE CURVES ========== -->
+                    <div id="ed-heatrate" class="content-section">
+                        <h2>Heat Rate Curves (SOHRCV)</h2>
+                        <p class="text-muted">Key Element: CGENUN</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Heat Rate Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Piecewise linear approximation with SMP NMHTRS breakpoints</p>
+                                <table class="table">
+                                    <tr><td><strong>CGENUN</strong></td><td>Generator customer name</td><td>Required</td></tr>
+                                    <tr><td><strong>CCURVi</strong></td><td>Combined cycle curve indicator (Y/N)</td><td>"N"</td></tr>
+                                    <tr><td><strong>X11...X1j</strong></td><td>Heat rate MW breakpoints (MW)</td><td>0.0</td></tr>
+                                    <tr><td><strong>Y11...Y1j</strong></td><td>Heat rate values (MBtu/MW.h)</td><td>0.0</td></tr>
+                                    <tr><td><strong>Z11...Z1j</strong></td><td>O&M cost rate ($/MW)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.4: UNIT FUEL PARAMETERS ========== -->
+                    <div id="ed-unitfuel" class="content-section">
+                        <h2>Unit Fuel Type Parameters (SOGTCD)</h2>
+                        <p class="text-muted">Key Element: CGENUN</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Unit Fuel Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CGENUN</strong></td><td>Generator customer name</td><td>Required</td></tr>
+                                    <tr><td><strong>COSTA1</strong></td><td>Fuel cost adjustment factor, set 1 (%)</td><td>100.0</td></tr>
+                                    <tr><td><strong>FNAME1</strong></td><td>Fuel name, fuel 1</td><td>Required</td></tr>
+                                    <tr><td><strong>MNPUT1</strong></td><td>Heat input for minimum output, curve #1 (MBtu/hr)</td><td>0.0</td></tr>
+                                    <tr><td><strong>UNBSM1</strong></td><td>Unit base maintenance cost ($/hour)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.5: ED VECTORS ========== -->
+                    <div id="ed-vectors" class="content-section">
+                        <h2>ED Vectors (SOVECT)</h2>
+                        <p class="text-muted">Key Element: EDBUS</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Vector Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>EDBUS</strong></td><td>Economic Dispatch bus number (1-MAXEDB)</td><td>Required</td></tr>
+                                    <tr><td><strong>C1SET1</strong></td><td>Constant term for penalty factor calculations, set 1</td><td>0.0</td></tr>
+                                    <tr><td><strong>C2SET1</strong></td><td>Linear term for penalty factor calculations, set 1 (1/MW)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.1: HYDRO RESERVOIR DATA ========== -->
+                    <div id="hydro-reservoir" class="content-section">
+                        <h2>Hydro Reservoir Data (SOHYRS)</h2>
+                        <p class="text-muted">Key Element: RESNAM</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Reservoir Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Elevation-stored volume curve: polynomial of 4th degree</p>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>RESNAM</strong></td><td>Reservoir name</td><td>Required</td></tr>
+                                        <tr><td><strong>WTSNAM</strong></td><td>Associated watershed name</td><td>Required</td></tr>
+                                        <tr><td><strong>RVRNAM</strong></td><td>River name</td><td>Required</td></tr>
+                                        <tr><td><strong>MAXELV</strong></td><td>Maximum reservoir elevation (m)</td><td>0.0</td></tr>
+                                        <tr><td><strong>MINELV</strong></td><td>Minimum reservoir elevation (m)</td><td>0.0</td></tr>
+                                        <tr><td><strong>REFER1</strong></td><td>Reference elevation, piece one (m)</td><td>1000.0</td></tr>
+                                        <tr><td><strong>REFER2</strong></td><td>Reference elevation, piece two (m)</td><td>0.0</td></tr>
+                                        <tr><td><strong>COEF10-14</strong></td><td>Curve coefficients - first piece</td><td>0.0</td></tr>
+                                        <tr><td><strong>COEF20-24</strong></td><td>Curve coefficients - second piece</td><td>0.0</td></tr>
+                                        <tr><td><strong>NULSTR</strong></td><td>Null storage capacity flag (Y/N)</td><td>"N"</td></tr>
+                                        <tr><td><strong>NNWFLG</strong></td><td>No natural water inflow flag (Y/N)</td><td>"N"</td></tr>
+                                        <tr><td><strong>FORNWI</strong></td><td>Forecast natural water inflow (m3/sec)</td><td>0.0</td></tr>
+                                        <tr><td><strong>PLNRSE</strong></td><td>Planned reservoir elevation (m)</td><td>0.0</td></tr>
+                                        <tr><td><strong>PLNWVL</strong></td><td>Planned water value ($/m3)</td><td>1.0</td></tr>
+                                        <tr><td><strong>SENSIB</strong></td><td>Sensibility coefficient (K)</td><td>0.0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.2: HYDRO PLANT DATA ========== -->
+                    <div id="hydro-plant" class="content-section">
+                        <h2>Hydro Plant Data (SOHYPL)</h2>
+                        <p class="text-muted">Key Element: HYPNAM</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Plant Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>HYPNAM</strong></td><td>Hydro plant name</td><td>Required</td></tr>
+                                    <tr><td><strong>WTSNAM</strong></td><td>Associated watershed name</td><td>Required</td></tr>
+                                    <tr><td><strong>UNAME1-10</strong></td><td>Unit customer names (1-10 units)</td><td>blank</td></tr>
+                                    <tr><td><strong>DOWNRS</strong></td><td>Downstream reservoir flag (Y/N)</td><td>"N"</td></tr>
+                                    <tr><td><strong>PARPLN</strong></td><td>Parallel hydro plant flag (Y/N)</td><td>"N"</td></tr>
+                                    <tr><td><strong>SUSCHM</strong></td><td>Current scheme measurement</td><td>None</td></tr>
+                                    <tr><td><strong>TUBFLW</strong></td><td>Plant water discharge measurement</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.3: MARGINAL WATER CURVES ========== -->
+                    <div id="hydro-marginal" class="content-section">
+                        <h2>Hydro Unit Marginal Water Curves (SOHYMR)</h2>
+                        <p class="text-muted">Key: HYPNAM, SCHEME, NTHEAD</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Marginal Water Curves</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Mc = f(Pg, Hn) where Hn = net head, Pg = MW generation</p>
+                                <table class="table">
+                                    <tr><td><strong>HYPNAM</strong></td><td>Hydro plant name</td><td>Required</td></tr>
+                                    <tr><td><strong>SCHEME</strong></td><td>Scheme type number (1-10)</td><td>1</td></tr>
+                                    <tr><td><strong>NTHEAD</strong></td><td>Applicable net head value (m)</td><td>0.0</td></tr>
+                                    <tr><td><strong>MARMW1-7</strong></td><td>MW breakpoints</td><td>0.0</td></tr>
+                                    <tr><td><strong>MARWR1-7</strong></td><td>Marginal water rate (m3/MWh)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.4: WATER FLOW RELEASE ========== -->
+                    <div id="hydro-flow" class="content-section">
+                        <h2>Hydro Unit Water Flow Release (SOHYWR)</h2>
+                        <p class="text-muted">Key: HYPNAM, SCHEME, NTHEAD</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Water Flow Release</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Qu = f(Pg, Hn) - polynomial of 3rd degree</p>
+                                <table class="table">
+                                    <tr><td><strong>HYPNAM</strong></td><td>Hydro plant name</td><td>Required</td></tr>
+                                    <tr><td><strong>SCHEME</strong></td><td>Scheme type number (1-10)</td><td>1</td></tr>
+                                    <tr><td><strong>NTHEAD</strong></td><td>Hydro-unit net head value (m)</td><td>0.0</td></tr>
+                                    <tr><td><strong>WFLOW0-3</strong></td><td>Water flow release coefficients</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.5: AFTERBAY ELEVATION ========== -->
+                    <div id="hydro-afterbay" class="content-section">
+                        <h2>Hydro Plant Afterbay Elevation (SOHYAB)</h2>
+                        <p class="text-muted">Key: HYPNAM, SCHEME</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Afterbay Elevation</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Caa = f(Qt+Qv, Ceaa, Qtcp) - 1, 3, or 9 curves per plant/scheme</p>
+                                <table class="table">
+                                    <tr><td><strong>HYPNAM</strong></td><td>Hydro plant name</td><td>Required</td></tr>
+                                    <tr><td><strong>SCHEME</strong></td><td>Scheme type number (1-10)</td><td>1</td></tr>
+                                    <tr><td><strong>DNELEV</strong></td><td>Downstream reservoir elevation (Ceaa)</td><td>0.0</td></tr>
+                                    <tr><td><strong>PRFLOW</strong></td><td>Water flow release from parallel plant</td><td>0.0</td></tr>
+                                    <tr><td><strong>MXFLOW</strong></td><td>Max total water flow release</td><td>0.0</td></tr>
+                                    <tr><td><strong>ABELV0-3</strong></td><td>Afterbay elevation coefficients</td><td>0.0</td></tr>
+                                    <tr><td><strong>ABRTDB</strong></td><td>Afterbay RTDB measurement point</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.6: ENGINEERING UNITS ========== -->
+                    <div id="hydro-units" class="content-section">
+                        <h2>Hydro Engineering Units (SOHYEU)</h2>
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Engineering Units</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>FLOWRL</strong></td><td>Water flow release units</td><td>"m3/s"</td></tr>
+                                    <tr><td><strong>MWFLOW</strong></td><td>Marginal water flow rate units</td><td>"m3/MWh"</td></tr>
+                                    <tr><td><strong>RESELV</strong></td><td>Reservoir elevation units</td><td>"m"</td></tr>
+                                    <tr><td><strong>RESVOL</strong></td><td>Reservoir volume units</td><td>"Mm3"</td></tr>
+                                    <tr><td><strong>WVALUE</strong></td><td>Water value units</td><td>"$/m3"</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.1: IDB TO RTDB TRANSFER ========== -->
+                    <div id="xfer-idb2rtdb" class="content-section">
+                        <h2>IDB to RTDB Data Transfer (SORXFR)</h2>
+                        <p class="text-muted">Key Element: SEQNUM</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Transfer Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Transfers applications data to RTDB for ICCP export</p>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>SEQNUM</strong></td><td>Sequence number (unique key)</td></tr>
+                                        <tr><td><strong>DSNAME</strong></td><td>IDB data structure name</td></tr>
+                                        <tr><td><strong>DSMODE</strong></td><td>Data structure mode</td></tr>
+                                        <tr><td><strong>BANK</strong></td><td>Data structure bank</td></tr>
+                                        <tr><td><strong>ELNAME</strong></td><td>Element name</td></tr>
+                                        <tr><td><strong>RECNO</strong></td><td>Record number</td></tr>
+                                        <tr><td><strong>KDSNAM</strong></td><td>Key data structure name</td></tr>
+                                        <tr><td><strong>KDMODE</strong></td><td>Key data structure mode</td></tr>
+                                        <tr><td><strong>KBANK</strong></td><td>Key data structure bank</td></tr>
+                                        <tr><td><strong>KELNAM</strong></td><td>Key element name</td></tr>
+                                        <tr><td><strong>KEY</strong></td><td>Key value to match</td></tr>
+                                        <tr><td><strong>SUBNAM</strong></td><td>RTDB substation name</td></tr>
+                                        <tr><td><strong>PNTNAM</strong></td><td>RTDB point name</td></tr>
+                                        <tr><td><strong>PNTYPE</strong></td><td>Point type (STATUS/ANALOG/ACCUMU)</td></tr>
+                                        <tr><td><strong>UPDTIM</strong></td><td>Update periodicity (seconds)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.2: RTDB TO IDB TRANSFER ========== -->
+                    <div id="xfer-rtdb2idb" class="content-section">
+                        <h2>RTDB to IDB Data Transfer (SOIXFR)</h2>
+                        <p class="text-muted">Key Element: SEQNUM</p>
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Transfer Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Transfers RTDB measurements to IDB for applications</p>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>SEQNUM</strong></td><td>Sequence number (unique key)</td></tr>
+                                        <tr><td><strong>SUBNAM</strong></td><td>RTDB substation name</td></tr>
+                                        <tr><td><strong>PNTNAM</strong></td><td>RTDB point name</td></tr>
+                                        <tr><td><strong>PNTYPE</strong></td><td>Point type (STATUS/ANALOG/ACCUMU)</td></tr>
+                                        <tr><td><strong>UPDTIM</strong></td><td>Update periodicity (seconds)</td></tr>
+                                        <tr><td><strong>DSNAME</strong></td><td>IDB data structure name</td></tr>
+                                        <tr><td><strong>DSMODE</strong></td><td>Data structure mode</td></tr>
+                                        <tr><td><strong>BANK</strong></td><td>Data structure bank</td></tr>
+                                        <tr><td><strong>ELNAME</strong></td><td>Element name</td></tr>
+                                        <tr><td><strong>RECNO</strong></td><td>Record number</td></tr>
+                                        <tr><td><strong>KDSNAM</strong></td><td>Key data structure name</td></tr>
+                                        <tr><td><strong>KDMODE</strong></td><td>Key data structure mode</td></tr>
+                                        <tr><td><strong>KBANK</strong></td><td>Key data structure bank</td></tr>
+                                        <tr><td><strong>KELNAM</strong></td><td>Key element name</td></tr>
+                                        <tr><td><strong>KEY</strong></td><td>Key value to match</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Content Modal -->
+<div class="modal fade" id="pdfContentModal" tabindex="-1" aria-labelledby="pdfContentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-id" id="pdfContentModalLabel">
+                    <i class="bi bi-file-pdf me-2"></i>PDF Documentation: <span id="parameterName"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="pdfLoadingSpinner" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Searching PDF documentation...</p>
+                </div>
+                <div id="pdfContentDisplay">
+                    <!-- PDF content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <div id="resultNavigation" style="display: none;">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="prevResult" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                    <span class="mx-3" id="resultCounter">Result <span id="currentResult">1</span> of <span id="totalResults">1</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="nextResult">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-secondary ms-auto" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Section Navigation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('#agcEdSidebarNav a');
+        const sections = document.querySelectorAll('.content-section');
+
+        // Function to show selected section and hide others
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active state in sidebar
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`#agcEdSidebarNav a[data-section="${sectionId}"]`)?.classList.add('active');
+        }
+
+        // Add click handlers to all sidebar links
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1); // Remove # from href
+                showSection(sectionId);
+                
+                // If this is inside an accordion, don't propagate to accordion toggle
+                e.stopPropagation();
+            });
+        });
+
+        // Show overview by default
+        showSection('overview');
+
+        // Make all parameter names in tables clickable
+        const parameterElements = document.querySelectorAll('table tbody tr td:first-child strong');
+        parameterElements.forEach(element => {
+            element.style.cursor = 'pointer';
+            element.style.color = '#0d6efd';
+            element.style.textDecoration = 'underline';
+            element.setAttribute('title', 'Click to view PDF documentation');
+            
+            element.addEventListener('click', function() {
+                const paramName = this.textContent.trim();
+                searchPdfForParameter(paramName);
+            });
+        });
+    });
+
+    // Global variable to store search results
+    let searchResults = [];
+    let currentResultIndex = 0;
+
+    // Function to search PDF for parameter documentation
+    function searchPdfForParameter(paramName) {
+        const modal = new bootstrap.Modal(document.getElementById('pdfContentModal'));
+        const modalTitle = document.getElementById('parameterName');
+        const loadingSpinner = document.getElementById('pdfLoadingSpinner');
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        const resultNav = document.getElementById('resultNavigation');
+        
+        // Reset results
+        searchResults = [];
+        currentResultIndex = 0;
+        
+        // Set parameter name in modal title
+        modalTitle.textContent = paramName;
+        
+        // Show modal with loading spinner
+        loadingSpinner.style.display = 'block';
+        contentDisplay.style.display = 'none';
+        contentDisplay.innerHTML = '';
+        resultNav.style.display = 'none';
+        modal.show();
+        
+        // Make AJAX call to search PDF
+        fetch('/AGC/SearchPdf', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                parameter: paramName,
+                pdfPath: '/pdf/s0300900.pdf'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            
+            if (data.success && data.results && data.results.length > 0) {
+                searchResults = data.results;
+                currentResultIndex = 0;
+                
+                // Show navigation if more than one result
+                if (searchResults.length > 1) {
+                    resultNav.style.display = 'block';
+                    document.getElementById('totalResults').textContent = searchResults.length;
+                }
+                
+                // Display first result
+                displayResult(0);
+            } else {
+                contentDisplay.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Not Found:</strong> No documentation found for parameter "${paramName}" in the PDF.
+                    </div>
+                    <p>The parameter may be documented elsewhere or under a different name.</p>
+                `;
+            }
+        })
+        .catch(error => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            contentDisplay.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle me-2"></i>
+                    <strong>Error:</strong> Failed to search PDF documentation.
+                </div>
+                <p>Please try again later or contact support.</p>
+            `;
+            console.error('PDF search error:', error);
+        });
+    }
+
+    // Function to display a specific result
+    function displayResult(index) {
+        if (index < 0 || index >= searchResults.length) return;
+        
+        currentResultIndex = index;
+        const result = searchResults[index];
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        
+        contentDisplay.innerHTML = `
+            <div class="alert alert-info">
+                <strong>Found in PDF:</strong> ${result.fileName}
+                <br><strong>Page:</strong> ${result.pageNumber}
+                ${searchResults.length > 1 ? `<br><span class="badge bg-primary">Result ${index + 1} of ${searchResults.length}</span>` : ''}
+            </div>
+            <div class="pdf-content">
+                <pre style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif;">${escapeHtml(result.content)}</pre>
+            </div>
+        `;
+        
+        // Update navigation buttons
+        document.getElementById('currentResult').textContent = index + 1;
+        document.getElementById('prevResult').disabled = (index === 0);
+        document.getElementById('nextResult').disabled = (index === searchResults.length - 1);
+    }
+
+    // Add event listeners for navigation buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('prevResult').addEventListener('click', function() {
+            if (currentResultIndex > 0) {
+                displayResult(currentResultIndex - 1);
+            }
+        });
+        
+        document.getElementById('nextResult').addEventListener('click', function() {
+            if (currentResultIndex < searchResults.length - 1) {
+                displayResult(currentResultIndex + 1);
+            }
+        });
+    });
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+    /* Sidebar styling */
+    .sidebar {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar .list-group-item {
+        border-left: none;
+        border-right: none;
+        cursor: pointer;
+    }
+
+    .sidebar .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .sidebar .accordion-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .sidebar .accordion-button:not(.collapsed) {
+        background-color: #e7f1ff;
+    }
+
+    /* Content area styling */
+    .content-area {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .content-section {
+        display: none;
+    }
+
+    .content-section.active {
+        display: block;
+    }
+
+    /* Card header styling */
+    .card-header h5 {
+        margin-bottom: 0;
+    }
+
+    /* Table styling */
+    table {
+        font-size: 0.9rem;
+    }
+
+    .table td, .table th {
+        padding: 0.5rem;
+    }
+
+    /* Clickable parameter names */
+    table tbody tr td:first-child strong {
+        transition: all 0.2s ease;
+    }
+
+    table tbody tr td:first-child strong:hover {
+        color: #0a58ca !important;
+        text-decoration: underline !important;
+        background-color: #f8f9fa;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    /* PDF Modal styling */
+    #pdfContentModal .modal-body {
+        max-height: 70vh;
+    }
+
+    .pdf-content {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .pdf-content pre {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #e9ecef;
+        line-height: 1.6;
+    }
+
+    /* Result navigation styling */
+    #resultCounter {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    #resultNavigation button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    #resultNavigation .btn {
+        min-width: 100px;
+    }
+
+    /* Bootstrap Icons CDN */
+ 
+</style>

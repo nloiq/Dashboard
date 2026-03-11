@@ -1,0 +1,357 @@
+@model List<object>
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Live Sessions"];
+}
+
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">
+            <i class="fas fa-broadcast-tower me-2"></i>@ViewData["Title"]
+        </h1>
+        <div>
+            <button class="btn btn-primary me-2" onclick="refreshLiveData()">
+                <i class="fas fa-sync-alt me-2"></i>@Localizer["Refresh"]
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>@Localizer["Back to Dashboard"]
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Stats -->
+    <div class="row mb-4">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                @Localizer["Currently Online"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="onlineCount">
+                                @Model.Count
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                @Localizer["Desktop Users"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="desktopCount">
+                                @Model.Count(s => GetDeviceType((s as dynamic).UserAgent) == "Desktop")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-desktop fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                @Localizer["Mobile Users"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="mobileCount">
+                                @Model.Count(s => GetDeviceType((s as dynamic).UserAgent) == "Mobile")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-mobile-alt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Sessions Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                <i class="fas fa-list me-2"></i>@Localizer["Currently Active Users"]
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="liveSessionsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["User"]</th>
+                            <th>@Localizer["Device"]</th>
+                            <th>@Localizer["IP Address"]</th>
+                            <th>@Localizer["Location"]</th>
+                            <th>@Localizer["Login Time"]</th>
+                            <th>@Localizer["Last Activity"]</th>
+                            <th>@Localizer["Duration"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-center">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liveSessionsBody">
+                        @foreach (dynamic session in Model)
+                        {
+                            <tr class="live-session-row" data-session-id="@session.SessionId">
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="online-indicator me-2">
+                                            <span class="dot bg-success"></span>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">@session.UserName</div>
+                                            <small class="text-muted">@session.Email</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-@(session.Device == "Mobile" ? "mobile-alt" : "desktop") me-2"></i>
+                                        <div>
+                                            <div>@session.Browser</div>
+                                            <small class="text-muted">@session.OS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="font-monospace">@session.IpAddress</span></td>
+                                <td>
+                                    <span class="text-muted">-</span>
+                                </td>
+                                <td>
+                                    <div>@session.LoginTime.ToString("yyyy-MM-dd")</div>
+                                    <small class="text-muted">@session.LoginTime.ToString("HH:mm:ss")</small>
+                                </td>
+                                <td>
+                                    <div>@session.LastActivity.ToString("HH:mm:ss")</div>
+                                    <small class="text-muted" title="@session.LastActivity.ToString("yyyy-MM-dd HH:mm:ss")">
+                                        @((DateTime.UtcNow - (DateTime)session.LastActivity).TotalMinutes.ToString("F0")) @Localizer["min ago"]
+                                    </small>
+                                </td>
+                                <td>
+                                    @{
+                                        var duration = DateTime.UtcNow - (DateTime)session.LoginTime;
+                                    }
+                                    @if (duration.TotalHours >= 1)
+                                    {
+                                        <span>@Math.Floor(duration.TotalHours)h @duration.Minutes m</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@duration.Minutes m @duration.Seconds s</span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">@Localizer["Online"]</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <form asp-action="AdminEndSession" asp-route-sessionId="@session.SessionId" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-danger" 
+                                                    onclick="return confirm('@Localizer["Are you sure you want to end this session?"]')">
+                                                <i class="fas fa-power-off"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-user-slash fa-4x text-muted mb-3"></i>
+                    <h5 class="text-muted">@Localizer["No users currently online"]</h5>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .online-indicator .dot {
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse 2s infinite;
+    }
+    
+    @@keyframes pulse {
+        0% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.5;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+    
+    .live-session-row {
+        transition: all 0.3s ease;
+    }
+    
+    .live-session-row:hover {
+        background-color: #f0f9ff;
+        transform: translateX(5px);
+    }
+    
+    .border-left-primary { border-left: 4px solid #4e73df !important; }
+    .border-left-success { border-left: 4px solid #1cc88a !important; }
+    .border-left-info { border-left: 4px solid #36b9cc !important; }
+</style>
+
+<script>
+    function refreshLiveData() {
+        // Show loading
+        document.getElementById('liveSessionsBody').innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">@Localizer["Loading..."]</span>
+                    </div>
+                </td>
+            </tr>
+        `;
+        
+        // Fetch fresh data
+        fetch('/Admin/GetLiveSessionsData')
+            .then(response => response.json())
+            .then(data => {
+                updateLiveSessionsTable(data);
+                updateStats(data);
+            })
+            .catch(error => {
+                console.error('Error refreshing live data:', error);
+                location.reload(); // Fallback to full reload
+            });
+    }
+    
+    function updateLiveSessionsTable(sessions) {
+        const tbody = document.getElementById('liveSessionsBody');
+        if (!sessions || sessions.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center py-5">
+                        <i class="fas fa-user-slash fa-4x text-muted mb-3"></i>
+                        <h5 class="text-muted">@Localizer["No users currently online"]</h5>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+        
+        let html = '';
+        sessions.forEach(session => {
+            const loginTime = new Date(session.loginTime);
+            const lastActivity = new Date(session.lastActivity);
+            const now = new Date();
+            const duration = new Date(now - loginTime);
+            const minutesAgo = Math.floor((now - lastActivity) / 60000);
+            
+            html += `
+                <tr class="live-session-row" data-session-id="${session.sessionId}">
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="online-indicator me-2">
+                                <span class="dot bg-success"></span>
+                            </div>
+                            <div>
+                                <div class="fw-bold">${session.userName}</div>
+                                <small class="text-muted">${session.email}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-${session.device === 'Mobile' ? 'mobile-alt' : 'desktop'} me-2"></i>
+                            <div>
+                                <div>${session.browser}</div>
+                                <small class="text-muted">${session.os}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="font-monospace">${session.ipAddress}</span></td>
+                    <td><span class="text-muted">-</span></td>
+                    <td>
+                        <div>${loginTime.toISOString().split('T')[0]}</div>
+                        <small class="text-muted">${loginTime.toTimeString().split(' ')[0]}</small>
+                    </td>
+                    <td>
+                        <div>${lastActivity.toTimeString().split(' ')[0]}</div>
+                        <small class="text-muted">${minutesAgo} min ago</small>
+                    </td>
+                    <td>
+                        ${Math.floor(duration / 3600000)}h ${Math.floor((duration % 3600000) / 60000)}m
+                    </td>
+                    <td>
+                        <span class="badge bg-success">Online</span>
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group" role="group">
+                            <form action="/Admin/AdminEndSession" method="post" class="d-inline">
+                                <input type="hidden" name="sessionId" value="${session.sessionId}">
+                                <button type="submit" class="btn btn-sm btn-danger" 
+                                        onclick="return confirm('@Localizer["Are you sure you want to end this session?"]')">
+                                    <i class="fas fa-power-off"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        tbody.innerHTML = html;
+    }
+    
+    function updateStats(sessions) {
+        document.getElementById('onlineCount').textContent = sessions.length;
+        
+        const desktopCount = sessions.filter(s => s.device === 'Desktop').length;
+        const mobileCount = sessions.filter(s => s.device === 'Mobile').length;
+        
+        document.getElementById('desktopCount').textContent = desktopCount;
+        document.getElementById('mobileCount').textContent = mobileCount;
+    }
+    
+    // Auto-refresh every 10 seconds
+    setInterval(function() {
+        if (!document.hidden) {
+            refreshLiveData();
+        }
+    }, 10000);
+</script>
+
+@functions {
+    private string GetDeviceType(string userAgent)
+    {
+        if (string.IsNullOrEmpty(userAgent)) return "Unknown";
+        userAgent = userAgent.ToLower();
+        
+        if (userAgent.Contains("mobile") || userAgent.Contains("android") || 
+            userAgent.Contains("iphone")) return "Mobile";
+        return "Desktop";
+    }
+}

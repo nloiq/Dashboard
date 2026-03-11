@@ -1,0 +1,571 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Dispatcher Training Simulator"];
+}
+
+<!-- CDN Links -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    .nav-menu {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        margin: 20px 0 40px;
+    }
+    .nav-item {
+        padding: 12px 24px; background: white; border-radius: 30px;
+        text-decoration: none; color: #003a70; font-weight: 500;
+        transition: all 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item:hover, .nav-item.active {
+        background: #003a70; color: white; transform: translateY(-2px);
+    }
+    
+    .page-header {
+        background: linear-gradient(135deg, #003a70 0%, #002244 100%);
+        color: white; padding: 40px; border-radius: 20px; margin-bottom: 40px;
+    }
+    .page-header h1 { font-size: 2.8em; margin-bottom: 10px; }
+    
+    .section {
+        background: white; border-radius: 20px; padding: 30px;
+        margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+        color: #003a70; border-bottom: 3px solid #e0e7f0;
+        padding-bottom: 15px; margin-bottom: 25px;
+    }
+    
+    .grid-2 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .grid-3 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .simulator-container {
+        background: #1a2634;
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin: 30px 0;
+    }
+    
+    .console {
+        background: #2c3e50;
+        border-radius: 10px;
+        padding: 20px;
+        font-family: 'Courier New', monospace;
+        border: 3px solid #4a6fa5;
+    }
+    
+    .screen {
+        background: #000;
+        color: #0f0;
+        padding: 20px;
+        border-radius: 5px;
+        min-height: 200px;
+        font-family: 'Courier New', monospace;
+        margin-bottom: 15px;
+    }
+    
+    .event-list {
+        list-style: none;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    .event-item {
+        padding: 10px;
+        border-left: 3px solid #ffc107;
+        background: #f8f9fa;
+        margin-bottom: 5px;
+        font-size: 0.9em;
+    }
+    .event-item.critical { border-left-color: #dc3545; }
+    .event-item.warning { border-left-color: #ffc107; }
+    .event-item.info { border-left-color: #17a2b8; }
+    
+    .badge {
+        display: inline-block; background: #003a70; color: white;
+        padding: 5px 15px; border-radius: 20px; font-size: 0.8em; margin: 2px;
+    }
+    
+    .footer {
+        text-align: center; padding: 40px; color: #666;
+        border-top: 1px solid #ddd; margin-top: 50px;
+    }
+    
+    .indicator {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 5px;
+    }
+    .green { background: #28a745; }
+    .yellow { background: #ffc107; }
+    .red { background: #dc3545; }
+    .blue { background: #17a2b8; }
+    
+    .button {
+        background: #003a70;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    .button:hover { background: #002244; }
+    
+    .table {
+        width: 100%; border-collapse: collapse; margin: 20px 0;
+    }
+    .table th {
+        background: #003a70; color: white; padding: 12px; font-weight: 500;
+    }
+    .table td, .table th {
+        padding: 12px; border: 1px solid #dee2e6; text-align: left;
+    }
+    .table tr:nth-child(even) { background: #f8f9fa; }
+    .table tr:hover { background: #e9ecef; }
+    
+    .progress-bar {
+        width: 100%; height: 30px; background: #e9ecef;
+        border-radius: 15px; overflow: hidden; margin: 10px 0;
+    }
+    .progress-fill {
+        height: 100%; background: linear-gradient(90deg, #28a745, #003a70);
+        color: white; text-align: center; line-height: 30px;
+    }
+    
+    .card {
+        background: #f8faff; padding: 25px; border-radius: 15px;
+        border-left: 5px solid #003a70; transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,58,112,0.1); }
+</style>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="@Url.Action("Index", "Home")" class="nav-item">Home</a>
+        <a href="@Url.Action("AGC", "Home")" class="nav-item">Generation Control</a>
+        <a href="@Url.Action("Scheduling", "Home")" class="nav-item">Scheduling</a>
+        <a href="@Url.Action("Network", "Home")" class="nav-item">Network Apps</a>
+        <a href="@Url.Action("DTS", "Home")" class="nav-item active">Training Simulator</a>
+        <a href="@Url.Action("Architecture", "Home")" class="nav-item">Architecture</a>
+        <a href="@Url.Action("CaseStudies", "Home")" class="nav-item">Case Studies</a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-graduation-cap"></i> Dispatcher Training Simulator (DTS)</h1>
+        <p>High-Fidelity Simulator Integrated with EMS | Train for Rare Emergency Conditions</p>
+    </div>
+
+    <!-- Overview -->
+    <div class="section">
+        <h2><i class="fas fa-info-circle"></i> Overview</h2>
+        <p>Provides realistic simulation of power system dynamic response under a wide range of operating conditions. Trainees use identical displays and procedures as real-time EMS.</p>
+        
+        <div class="grid-3" style="margin-top: 30px;">
+            <div style="text-align: center;">
+                <span class="indicator green"></span> <strong>Same EMS Software</strong>
+                <p>Duplicate of SCADA/EMS MMI</p>
+            </div>
+            <div style="text-align: center;">
+                <span class="indicator yellow"></span> <strong>Dynamic Simulation</strong>
+                <p>Power system at scan rates</p>
+            </div>
+            <div style="text-align: center;">
+                <span class="indicator red"></span> <strong>Emergency Training</strong>
+                <p>Once-in-a-lifetime events</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulator Console -->
+    <div class="simulator-container">
+        <h2 style="color: white; border-bottom-color: #4a6fa5;"><i class="fas fa-tv"></i> DTS Console Simulator</h2>
+        
+        <div class="console">
+            <div class="screen" id="dtsScreen">
+                <div>>>> DTS Version 3.2 | Training Session: BLACKOUT-2026</div>
+                <div>>>> Time: 14:23:45 | Simulation Rate: 1.0x</div>
+                <div>===============================================</div>
+                <div>System Status: 4876 MW Load | 4912 MW Generation</div>
+                <div>Frequency: 60.02 Hz | ACE: +36 MW</div>
+                <div>===============================================</div>
+                <div>ALERT: Line L-145 overloaded (108%)</div>
+                <div>ALERT: Bus B-78 voltage 0.92 pu</div>
+                <div>===============================================</div>
+                <div>AGC Mode: TLB | Units Online: 24</div>
+                <div>Spinning Reserve: 425 MW | Regulating: 180 MW</div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <span class="button" onclick="simulateEvent()">Insert Event</span>
+                <span class="button" onclick="pauseSim()">Pause</span>
+                <span class="button" onclick="restartSim()">Restart</span>
+                <span class="button" onclick="speedSim()">2x Speed</span>
+            </div>
+            
+            <div style="margin-top: 20px; color: #aaa; text-align: center;">
+                <span class="indicator green"></span> Instructor: Inserting event "Generator Trip - Unit 7"
+            </div>
+        </div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="section">
+        <h2><i class="fas fa-sitemap"></i> DTS Architecture</h2>
+        
+        <div style="display: flex; justify-content: space-around; align-items: center; margin: 40px 0; flex-wrap: wrap;">
+            <div style="text-align: center; min-width: 200px;">
+                <div style="background: #003a70; color: white; padding: 15px; border-radius: 10px;">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 2em;"></i>
+                    <div>Instructor Station</div>
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9em;">
+                    • Scenario Builder<br>
+                    • Event Scheduler<br>
+                    • Performance Evaluator
+                </div>
+            </div>
+            
+            <i class="fas fa-arrow-right" style="font-size: 2em; color: #003a70;"></i>
+            
+            <div style="text-align: center; min-width: 200px;">
+                <div style="background: #002856; color: white; padding: 15px; border-radius: 10px;">
+                    <i class="fas fa-bolt" style="font-size: 2em;"></i>
+                    <div>Power System Simulation</div>
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9em;">
+                    • Generator Dynamics<br>
+                    • Load Models<br>
+                    • Relay Models
+                </div>
+            </div>
+            
+            <i class="fas fa-arrow-right" style="font-size: 2em; color: #003a70;"></i>
+            
+            <div style="text-align: center; min-width: 200px;">
+                <div style="background: #001a3a; color: white; padding: 15px; border-radius: 10px;">
+                    <i class="fas fa-copy" style="font-size: 2em;"></i>
+                    <div>Duplicate EMS Software</div>
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9em;">
+                    • AGC/ED Running<br>
+                    • SE/CA Running<br>
+                    • Same MMI
+                </div>
+            </div>
+            
+            <i class="fas fa-arrow-right" style="font-size: 2em; color: #003a70;"></i>
+            
+            <div style="text-align: center; min-width: 200px;">
+                <div style="background: #003a70; color: white; padding: 15px; border-radius: 10px;">
+                    <i class="fas fa-user-graduate" style="font-size: 2em;"></i>
+                    <div>Trainee Station</div>
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9em;">
+                    • Same as Control Room<br>
+                    • Realistic Response
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructor Capabilities -->
+    <div class="grid-2">
+        <div class="section">
+            <h2><i class="fas fa-chalkboard-teacher"></i> Instructor Capabilities</h2>
+            
+            <h3>Before Training:</h3>
+            <ul>
+                <li>Database setup and maintenance</li>
+                <li>Scenario preparation</li>
+                <li>Initial state selection (from EMS save cases)</li>
+            </ul>
+            
+            <h3>During Training:</h3>
+            <ul>
+                <li>Insert unplanned events</li>
+                <li>Control simulation (stop/restart/acceleration)</li>
+                <li>Communicate as external dispatcher/plant operator</li>
+                <li>Evaluate trainee performance</li>
+            </ul>
+            
+            <div style="background: #f0f4f8; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h4>Scenario Preparation Interface</h4>
+                <p>Point-and-click from one-line diagrams to define equipment-related events</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> Trainee Evaluation</h2>
+            
+            <div style="position: relative; height: 300px; margin-bottom: 20px; background: #f8f9fa; border-radius: 10px; padding: 15px;">
+                <canvas id="evalChart"></canvas>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <table class="table" style="width: 100%;">
+                    <tr><th>Metric</th><th>Score</th></tr>
+                    <tr><td>Frequency Control</td><td>92%</td></tr>
+                    <tr><td>Voltage Management</td><td>88%</td></tr>
+                    <tr><td>Emergency Response</td><td>75%</td></tr>
+                    <tr><td>Economic Dispatch</td><td>95%</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario Events -->
+    <div class="section">
+        <h2><i class="fas fa-bolt"></i> Scenario Events</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Equipment Events</h3>
+                <div class="event-list">
+                    <div class="event-item critical"><span class="indicator red"></span> Generator Trip - Unit 7 (500 MW)</div>
+                    <div class="event-item warning"><span class="indicator yellow"></span> Line L-145 overload (108%)</div>
+                    <div class="event-item warning"><span class="indicator yellow"></span> Transformer T-4 high temperature</div>
+                    <div class="event-item info"><span class="indicator blue"></span> Bus B-78 voltage 0.92 pu</div>
+                    <div class="event-item critical"><span class="indicator red"></span> Frequency drop to 59.85 Hz</div>
+                    <div class="event-item info"><span class="indicator blue"></span> RTU communication failure - Substation 7</div>
+                    <div class="event-item critical"><span class="indicator red"></span> Cascading outage - Line 1-2, 2-3, 3-4</div>
+                    <div class="event-item critical"><span class="indicator red"></span> System islanding - North/South separation</div>
+                </div>
+            </div>
+            <div>
+                <h3>Event Categories</h3>
+                <div style="position: relative; height: 300px; background: #f8f9fa; border-radius: 10px; padding: 15px;">
+                    <canvas id="eventsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 30px;">
+            <div>
+                <h4>Protective Relay Models</h4>
+                <ul>
+                    <li>Over/Under Voltage (27/59)</li>
+                    <li>Over/Under Frequency (81)</li>
+                    <li>Synchronism Check (25)</li>
+                    <li>Over Current (50/51)</li>
+                    <li>Distance (21)</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Load Models</h4>
+                <ul>
+                    <li>Conforming Load</li>
+                    <li>Non-conforming Load</li>
+                    <li>Auxiliary Load</li>
+                    <li>Voltage & Frequency Sensitivity</li>
+                    <li>Random Noise</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Generator Models</h4>
+                <ul>
+                    <li>Fossil Units</li>
+                    <li>Nuclear Units</li>
+                    <li>Hydro Units</li>
+                    <li>Combustion Turbines</li>
+                    <li>Block Frequency Response</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Features -->
+    <div class="section">
+        <h2><i class="fas fa-star"></i> Advanced DTS Capabilities</h2>
+        
+        <div class="grid-3">
+            <div class="card" style="padding: 20px;">
+                <i class="fas fa-history" style="font-size: 2em; color: #003a70;"></i>
+                <h4>Disturbance Replay</h4>
+                <p>Replay actual disturbances from historical data (HIS)</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <i class="fas fa-calculator" style="font-size: 2em; color: #003a70;"></i>
+                <h4>Conditional Events</h4>
+                <p>Triggered via Real Time Calculations (RTC)</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <i class="fas fa-random" style="font-size: 2em; color: #003a70;"></i>
+                <h4>Remedial Action Schemes</h4>
+                <p>Simulate RAS logic (e.g., overcurrent triggers load shed)</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <i class="fas fa-battery-empty" style="font-size: 2em; color: #003a70;"></i>
+                <h4>Blackstart Training</h4>
+                <p>Complete blackout and restoration scenarios</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <i class="fas fa-clock" style="font-size: 2em; color: #003a70;"></i>
+                <h4>Dynamic Load Profile</h4>
+                <p>1-minute granularity with random noise</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <i class="fas fa-pause-circle" style="font-size: 2em; color: #003a70;"></i>
+                <h4>Snapshot & Pause</h4>
+                <p>Freeze simulation, analyze, restart</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits -->
+    <div class="section">
+        <h2><i class="fas fa-medal"></i> Training Benefits</h2>
+        
+        <div class="grid-2">
+            <div>
+                <ul style="font-size: 1.1em;">
+                    <li>Train dispatchers on future system configurations</li>
+                    <li>Develop power system restoration strategies</li>
+                    <li>Develop and verify operating procedures</li>
+                    <li>Refresher training for experienced dispatchers</li>
+                    <li>After-the-fact disturbance investigation</li>
+                    <li>Trainee evaluation and certification</li>
+                    <li>Test future EMS databases</li>
+                    <li>Test EMS software changes</li>
+                </ul>
+            </div>
+            <div>
+                <div style="background: #e8f4fd; padding: 30px; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3em; color: #003a70;">95%</div>
+                    <div>Improvement in emergency response</div>
+                    <div style="margin-top: 20px;">
+                        <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <div style="font-size: 2em; color: #003a70;">60%</div>
+                        <div>Reduction in operator errors</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 60%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hardware Configuration -->
+    <div class="section">
+        <h2><i class="fas fa-server"></i> DTS Hardware Configuration</h2>
+        
+        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+            <div style="text-align: center;">
+                <i class="fas fa-desktop" style="font-size: 3em; color: #003a70;"></i>
+                <div>Trainee Console</div>
+            </div>
+            <i class="fas fa-arrow-right" style="font-size: 2em;"></i>
+            <div style="text-align: center;">
+                <i class="fas fa-network-wired" style="font-size: 3em; color: #003a70;"></i>
+                <div>Ethernet Backbone</div>
+            </div>
+            <i class="fas fa-arrow-right" style="font-size: 2em;"></i>
+            <div style="text-align: center;">
+                <i class="fas fa-database" style="font-size: 3em; color: #003a70;"></i>
+                <div>Dedicated DTS Server</div>
+            </div>
+            <i class="fas fa-arrow-right" style="font-size: 2em;"></i>
+            <div style="text-align: center;">
+                <i class="fas fa-desktop" style="font-size: 3em; color: #003a70;"></i>
+                <div>Instructor Console</div>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px; color: #666;">DTS uses identical hardware as EMS - reducing training, maintenance, and spare parts</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>{OCO} Network Manager - Dispatcher Training Simulator</p>
+        <p>High-Fidelity Training | EPRI Models | Blackstart | Remedial Action Schemes</p>
+    </div>
+</div>
+
+<script>
+    // Simulator control functions
+    function simulateEvent() {
+        document.getElementById('dtsScreen').innerHTML += '\n>>> EVENT INSERTED: Generator Trip - Unit 7 at 14:24:30';
+    }
+    function pauseSim() {
+        document.getElementById('dtsScreen').innerHTML += '\n>>> SIMULATION PAUSED at 14:24:15';
+    }
+    function restartSim() {
+        document.getElementById('dtsScreen').innerHTML = '>>> DTS Version 3.2 | Training Session: BLACKOUT-2026\n>>> Time: 14:23:45 | Simulation Rate: 1.0x\n===============================================\nSystem Status: 4876 MW Load | 4912 MW Generation\nFrequency: 60.02 Hz | ACE: +36 MW\n===============================================\nALERT: Line L-145 overloaded (108%)\nALERT: Bus B-78 voltage 0.92 pu\n===============================================\nAGC Mode: TLB | Units Online: 24\nSpinning Reserve: 425 MW | Regulating: 180 MW';
+    }
+    function speedSim() {
+        document.getElementById('dtsScreen').innerHTML += '\n>>> Simulation Rate: 2.0x';
+    }
+
+    // Chart 1: Evaluation
+    const evalChartCanvas = document.getElementById('evalChart');
+    if (evalChartCanvas) {
+        const ctx1 = evalChartCanvas.getContext('2d');
+        new Chart(ctx1, {
+            type: 'radar',
+            data: {
+                labels: ['Frequency Control', 'Voltage Management', 'Emergency Response', 'Economic Dispatch', 'Communication', 'Procedure Compliance'],
+                datasets: [{
+                    label: 'Trainee Score',
+                    data: [92, 88, 75, 95, 85, 90],
+                    backgroundColor: 'rgba(0,58,112,0.2)',
+                    borderColor: '#003a70',
+                    pointBackgroundColor: '#003a70'
+                }, {
+                    label: 'Target',
+                    data: [95, 95, 90, 95, 90, 95],
+                    backgroundColor: 'rgba(40,167,69,0.2)',
+                    borderColor: '#28a745',
+                    pointBackgroundColor: '#28a745'
+                }]
+            },
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+    }
+
+    // Chart 2: Events
+    const eventsChartCanvas = document.getElementById('eventsChart');
+    if (eventsChartCanvas) {
+        const ctx2 = eventsChartCanvas.getContext('2d');
+        new Chart(ctx2, {
+            type: 'pie',
+            data: {
+                labels: ['Line Faults', 'Generator Trips', 'Load Changes', 'Communication Failures', 'Relay Operations', 'Cascading Events'],
+                datasets: [{
+                    data: [30, 25, 20, 10, 10, 5],
+                    backgroundColor: ['#dc3545', '#ffc107', '#28a745', '#17a2b8', '#6f42c1', '#fd7e14']
+                }]
+            },
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { position: 'right' } 
+                } 
+            }
+        });
+    }
+</script>

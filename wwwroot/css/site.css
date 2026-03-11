@@ -1,0 +1,54 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #f8f9fa;
+}
+
+.main-header {
+  background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.sidebar {
+  min-width: 220px;
+  max-width: 220px;
+  min-height: 100vh;
+  background: #212529;
+  color: #fff;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.03);
+}
+.sidebar .nav-link {
+  color: #fff;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.sidebar .nav-link.active, .sidebar .nav-link:hover {
+  background: #343a40;
+  color: #ffc107;
+}
+.footer {
+  background: #212529;
+  color: #fff;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}

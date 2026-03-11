@@ -1,0 +1,31 @@
+@model Dashboard.ViewModels.SMP.SMPDetail
+
+<div class="card mb-3">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">@Model.Name</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <th style="width: 150px;">Parameter</th>
+                <td><strong>@Model.Name</strong></td>
+            </tr>
+            <tr>
+                <th>Value</th>
+                <td><code>@Model.Value</code></td>
+            </tr>
+            <tr>
+                <th>Subsystem</th>
+                <td>@Model.Subsystem</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>@Model.Description</td>
+            </tr>
+            <tr>
+                <th>Details</th>
+                <td>@Model.Details</td>
+            </tr>
+        </table>
+    </div>
+</div>

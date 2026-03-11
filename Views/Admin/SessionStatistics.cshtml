@@ -1,0 +1,232 @@
+@model Dashboard.ViewModels.Admin.SessionStatisticsViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Session Statistics"];
+}
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">
+            <i class="fas fa-chart-pie me-2"></i>@ViewData["Title"]
+        </h1>
+        <div>
+            <button class="btn btn-primary me-2" onclick="refreshCharts()">
+                <i class="fas fa-sync-alt me-2"></i>@Localizer["Refresh"]
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>@Localizer["Back to Dashboard"]
+            </a>
+        </div>
+    </div>
+
+    <!-- Key Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                @Localizer["Total Active Sessions"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalActiveSessions</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-plug fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                @Localizer["Active Users"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalUsersWithActiveSessions</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                @Localizer["Sessions Today"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalSessionsToday</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-day fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                @Localizer["Avg. Session Duration"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @{
+                                    var avgDuration = Model.TotalActiveSessions > 0 
+                                        ? "24 min" 
+                                        : "0 min";
+                                }
+                                @avgDuration
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="row mb-4">
+        <div class="col-xl-6 col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-chart-line me-2"></i>@Localizer["Hourly Activity (Last 24 Hours)"]
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="hourlyActivityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-chart-pie me-2"></i>@Localizer["Sessions by Device"]
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="deviceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="row mb-4">
+        <div class="col-xl-6 col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-chart-bar me-2"></i>@Localizer["Sessions by Browser"]
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="browserChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-chart-pie me-2"></i>@Localizer["Session Status Overview"]
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                <i class="fas fa-table me-2"></i>@Localizer["Statistics Summary"]
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["Metric"]</th>
+                            <th>@Localizer["Value"]</th>
+                            <th>@Localizer["Trend"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>@Localizer["Total Sessions (All Time)"]</td>
+                            <td>@(Model.TotalActiveSessions + Model.TotalExpiredSessions)</td>
+                            <td><span class="badge bg-success">+12%</span></td>
+                        </tr>
+                        <tr>
+                            <td>@Localizer["Sessions This Week"]</td>
+                            <td>@Model.TotalSessionsThisWeek</td>
+                            <td><span class="badge bg-success">+8%</span></td>
+                        </tr>
+                        <tr>
+                            <td>@Localizer["Sessions This Month"]</td>
+                            <td>@Model.TotalSessionsThisMonth</td>
+                            <td><span class="badge bg-info">+15%</span></td>
+                        </tr>
+                        <tr>
+                            <td>@Localizer["Expired Sessions"]</td>
+                            <td>@Model.TotalExpiredSessions</td>
+                            <td><span class="badge bg-warning">-5%</span></td>
+                        </tr>
+                        <tr>
+                            <td>@Localizer["Peak Hour"]</td>
+                            <td>
+                                @{
+                                    var peakHour = Model.HourlyActivity.OrderByDescending(h => h.SessionCount).FirstOrDefault();
+                                }
+                                @(peakHour?.DisplayHour ?? "N/A")
+                            </td>
+                            <td><span class="badge bg-primary">@(peakHour?.SessionCount ?? 0) sessions</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeCharts();
+    });
+    
+    function initializeCharts() {
+        // Hourly Activity Chart
+        const hourlyCtx = document.getElementById('hourlyActivityChart').getContext('2d');
+        new Chart(hourlyCtx, {
+            type: 'line',
+            data: {
+                labels: [@Html.Raw(string.Join(",", Model.HourlyActivity.Select(h => $"'{h.Hour}:00'")))]

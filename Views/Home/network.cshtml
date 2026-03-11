@@ -1,0 +1,493 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Network Applications"];
+}
+
+<!-- CDN Links -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    .nav-menu {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        margin: 20px 0 40px;
+    }
+    .nav-item {
+        padding: 12px 24px; background: white; border-radius: 30px;
+        text-decoration: none; color: #003a70; font-weight: 500;
+        transition: all 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item:hover, .nav-item.active {
+        background: #003a70; color: white; transform: translateY(-2px);
+    }
+    
+    .page-header {
+        background: linear-gradient(135deg, #003a70 0%, #002244 100%);
+        color: white; padding: 40px; border-radius: 20px; margin-bottom: 40px;
+    }
+    .page-header h1 { font-size: 2.8em; margin-bottom: 10px; }
+    
+    .section {
+        background: white; border-radius: 20px; padding: 30px;
+        margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+        color: #003a70; border-bottom: 3px solid #e0e7f0;
+        padding-bottom: 15px; margin-bottom: 25px;
+    }
+    
+    .grid-2 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .grid-3 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    #networkGraph {
+        width: 100%;
+        height: 500px;
+        background: #f8faff;
+        border-radius: 10px;
+        margin: 20px 0;
+    }
+    
+    .stat-badge {
+        background: #003a70;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        margin: 5px;
+    }
+    
+    .footer {
+        text-align: center; padding: 40px; color: #666;
+        border-top: 1px solid #ddd; margin-top: 50px;
+    }
+</style>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="@Url.Action("Index", "Home")" class="nav-item">Home</a>
+        <a href="@Url.Action("GenerationControl", "Home")" class="nav-item">Generation Control</a>
+        <a href="@Url.Action("Scheduling", "Home")" class="nav-item">Scheduling</a>
+        <a href="@Url.Action("Network", "Home")" class="nav-item active">Network Apps</a>
+        <a href="@Url.Action("DTS", "Home")" class="nav-item">Training Simulator</a>
+        <a href="@Url.Action("Architecture", "Home")" class="nav-item">Architecture</a>
+        <a href="@Url.Action("CaseStudies", "Home")" class="nav-item">Case Studies</a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-network-wired"></i> Network Applications</h1>
+        <p>State Estimation | Contingency Analysis | Optimal Power Flow | Security Monitoring</p>
+    </div>
+
+    <!-- Network Visualization with D3 -->
+    <div class="section">
+        <h2><i class="fas fa-project-diagram"></i> Real-Time Network Visualization</h2>
+        <p>Interactive power system network showing buses, lines, and real-time status</p>
+        <div id="networkGraph"></div>
+        <div style="display: flex; gap: 20px; justify-content: center; margin-top: 20px;">
+            <span><span style="color: #28a745;">●</span> Normal Operation</span>
+            <span><span style="color: #ffc107;">●</span> Near Limit</span>
+            <span><span style="color: #dc3545;">●</span> Overloaded</span>
+            <span><span style="color: #6c757d;">●</span> Out of Service</span>
+        </div>
+    </div>
+
+    <!-- State Estimation -->
+    <div class="grid-2">
+        <div class="section">
+            <h2><i class="fas fa-calculator"></i> State Estimation</h2>
+            <p>Determines the "Best Estimate" of power system state using weighted least squares</p>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h3>Key Features:</h3>
+                <ul>
+                    <li>Gross error detection (3σ rejection)</li>
+                    <li>Bias detection (persistent errors)</li>
+                    <li>Multiple island solving</li>
+                    <li>Topology error identification</li>
+                </ul>
+            </div>
+            
+            <canvas id="stateEstimationChart" style="height: 250px; width: 100%;"></canvas>
+            
+            <div style="margin-top: 20px;">
+                <span class="stat-badge">12,000+ buses (CAISO)</span>
+                <span class="stat-badge">2-4 min cycle</span>
+                <span class="stat-badge">±0.5% accuracy</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-exclamation-triangle"></i> Contingency Analysis</h2>
+            <p>N-1 security analysis - what if a line or generator fails?</p>
+            
+            <div class="grid-3" style="margin: 20px 0;">
+                <div style="background: #f0f4f8; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 2em; color: #28a745;">500+</div>
+                    <div>Contingencies</div>
+                </div>
+                <div style="background: #f0f4f8; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 2em; color: #ffc107;">Top 100</div>
+                    <div>Ranked</div>
+                </div>
+                <div style="background: #f0f4f8; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 2em; color: #dc3545;">5-15 min</div>
+                    <div>Cycle Time</div>
+                </div>
+            </div>
+            
+            <canvas id="contingencyChart" style="height: 250px; width: 100%;"></canvas>
+        </div>
+    </div>
+
+    <!-- Optimal Power Flow -->
+    <div class="section">
+        <h2><i class="fas fa-sliders-h"></i> Optimal Power Flow (OPF)</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Objective Functions:</h3>
+                <ul>
+                    <li>Minimum Generation Cost</li>
+                    <li>Minimum Control Changes</li>
+                    <li>Minimum Real Power Loss</li>
+                    <li>Minimum Reactive Power Loss</li>
+                </ul>
+                
+                <h3 style="margin-top: 20px;">Four Processors:</h3>
+                <ul>
+                    <li>RT Actual-Condition</li>
+                    <li>RT Contingency-Condition</li>
+                    <li>Study Actual-Condition</li>
+                    <li>Study Contingency-Condition</li>
+                </ul>
+            </div>
+            
+            <div>
+                <canvas id="opfChart" style="height: 300px; width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- QSTAB - Voltage Stability -->
+    <div class="section">
+        <h2><i class="fas fa-chart-line"></i> Quick Stability Analysis (QSTAB)</h2>
+        <p>Voltage stability margin assessment using continuation power flow</p>
+        
+        <div class="grid-2">
+            <div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                    <h3>P-V Curve</h3>
+                    <canvas id="pvCurveChart" style="height: 300px; width: 100%;"></canvas>
+                </div>
+            </div>
+            <div>
+                <div style="background: #f0f4f8; padding: 20px; border-radius: 10px;">
+                    <h3>Stability Margin</h3>
+                    <div style="font-size: 3em; color: #28a745; text-align: center;">15.3%</div>
+                    <div style="width: 100%; height: 30px; background: #ddd; border-radius: 15px; margin: 20px 0;">
+                        <div style="width: 15.3%; height: 100%; background: #28a745; border-radius: 15px;"></div>
+                    </div>
+                    <p>Distance to voltage collapse: 385 MW</p>
+                    <p>Weakest bus: BUS-145 (0.92 pu)</p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3>Ranking by Impact:</h3>
+                    <canvas id="rankingChart" style="height: 200px; width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Field Experience -->
+    <div class="section">
+        <h2><i class="fas fa-globe"></i> Field Experience</h2>
+        <div class="grid-3">
+            <div style="text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3em; color: #003a70;"></i>
+                <h3>California ISO</h3>
+                <p>12,000 buses</p>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3em; color: #003a70;"></i>
+                <h3>CFE Mexico</h3>
+                <p>1,200 buses</p>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3em; color: #003a70;"></i>
+                <h3>DEWA Dubai</h3>
+                <p>1,000 buses</p>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3em; color: #003a70;"></i>
+                <h3>Power Pool Alberta</h3>
+                <p>1,000 buses</p>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3em; color: #003a70;"></i>
+                <h3>CAMMESA</h3>
+                <p>1,200 buses</p>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3em; color: #003a70;"></i>
+                <h3>NYSEG</h3>
+                <p>2,500 buses</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>{OCO} Network Manager - Network Applications</p>
+        <p>Real-Time Security | State Estimation | Contingency Analysis | OPF | QSTAB</p>
+    </div>
+</div>
+
+<script>
+    // D3 Network Graph
+    const width = document.getElementById('networkGraph').clientWidth;
+    const height = 500;
+
+    const svg = d3.select("#networkGraph")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height);
+
+    // Sample network data
+    const nodes = [
+        { id: "BUS-1", group: 1, voltage: 1.02, status: "normal" },
+        { id: "BUS-2", group: 1, voltage: 1.01, status: "normal" },
+        { id: "BUS-3", group: 2, voltage: 0.98, status: "warning" },
+        { id: "BUS-4", group: 2, voltage: 0.95, status: "alert" },
+        { id: "BUS-5", group: 3, voltage: 1.00, status: "normal" },
+        { id: "BUS-6", group: 3, voltage: 0.99, status: "normal" },
+        { id: "BUS-7", group: 4, voltage: 0.97, status: "warning" },
+        { id: "BUS-8", group: 4, voltage: 1.03, status: "normal" },
+        { id: "BUS-9", group: 5, voltage: 0.00, status: "outage" },
+        { id: "BUS-10", group: 5, voltage: 1.00, status: "normal" },
+    ];
+
+    const links = [
+        { source: "BUS-1", target: "BUS-2", flow: 150, loading: 65 },
+        { source: "BUS-2", target: "BUS-3", flow: 120, loading: 82 },
+        { source: "BUS-3", target: "BUS-4", flow: 80, loading: 95 },
+        { source: "BUS-4", target: "BUS-5", flow: 200, loading: 45 },
+        { source: "BUS-5", target: "BUS-6", flow: 90, loading: 38 },
+        { source: "BUS-6", target: "BUS-7", flow: 110, loading: 72 },
+        { source: "BUS-7", target: "BUS-8", flow: 130, loading: 58 },
+        { source: "BUS-8", target: "BUS-9", flow: 0, loading: 0 },
+        { source: "BUS-9", target: "BUS-10", flow: 0, loading: 0 },
+        { source: "BUS-10", target: "BUS-1", flow: 95, loading: 42 },
+        { source: "BUS-3", target: "BUS-6", flow: 75, loading: 51 },
+        { source: "BUS-4", target: "BUS-8", flow: 105, loading: 68 },
+    ];
+
+    // Color by status
+    const color = d3.scaleOrdinal()
+        .domain(["normal", "warning", "alert", "outage"])
+        .range(["#28a745", "#ffc107", "#dc3545", "#6c757d"]);
+
+    const simulation = d3.forceSimulation(nodes)
+        .force("link", d3.forceLink(links).id(d => d.id).distance(100))
+        .force("charge", d3.forceManyBody().strength(-300))
+        .force("center", d3.forceCenter(width/2, height/2));
+
+    // Links
+    const link = svg.append("g")
+        .selectAll("line")
+        .data(links)
+        .enter().append("line")
+        .attr("stroke", d => d.loading > 90 ? "#dc3545" : (d.loading > 75 ? "#ffc107" : "#999"))
+        .attr("stroke-width", d => 1 + d.loading/50)
+        .attr("stroke-opacity", 0.6);
+
+    // Nodes
+    const node = svg.append("g")
+        .selectAll("circle")
+        .data(nodes)
+        .enter().append("circle")
+        .attr("r", 10)
+        .attr("fill", d => color(d.status))
+        .attr("stroke", "#fff")
+        .attr("stroke-width", 2)
+        .call(d3.drag()
+            .on("start", dragstarted)
+            .on("drag", dragged)
+            .on("end", dragended));
+
+    // Labels
+    const label = svg.append("g")
+        .selectAll("text")
+        .data(nodes)
+        .enter().append("text")
+        .text(d => d.id)
+        .attr("font-size", "10px")
+        .attr("dx", 15)
+        .attr("dy", 4);
+
+    simulation
+        .nodes(nodes)
+        .on("tick", ticked);
+
+    simulation.force("link")
+        .links(links);
+
+    function ticked() {
+        link
+            .attr("x1", d => d.source.x)
+            .attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x)
+            .attr("y2", d => d.target.y);
+
+        node
+            .attr("cx", d => d.x)
+            .attr("cy", d => d.y);
+
+        label
+            .attr("x", d => d.x)
+            .attr("y", d => d.y);
+    }
+
+    function dragstarted(event) {
+        if (!event.active) simulation.alphaTarget(0.3).restart();
+        event.subject.fx = event.subject.x;
+        event.subject.fy = event.subject.y;
+    }
+
+    function dragged(event) {
+        event.subject.fx = event.x;
+        event.subject.fy = event.y;
+    }
+
+    function dragended(event) {
+        if (!event.active) simulation.alphaTarget(0);
+        event.subject.fx = null;
+        event.subject.fy = null;
+    }
+
+    // Chart 1: State Estimation
+    const ctx1 = document.getElementById('stateEstimationChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+            datasets: [{
+                label: 'Actual Voltage',
+                data: [1.02, 1.01, 0.98, 0.95, 1.00, 0.99, 0.97, 1.03, 0.00, 1.00],
+                borderColor: '#003a70',
+                tension: 0.4
+            }, {
+                label: 'Estimated Voltage',
+                data: [1.019, 1.008, 0.979, 0.951, 0.998, 0.991, 0.969, 1.029, 0.001, 0.999],
+                borderColor: '#28a745',
+                borderDash: [5,5],
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { title: { display: true, text: 'State Estimation Accuracy' } }
+        }
+    });
+
+    // Chart 2: Contingency Analysis
+    const ctx2 = document.getElementById('contingencyChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Line 1-2', 'Gen 3', 'Line 4-5', 'Transformer', 'Gen 7', 'Line 8-9'],
+            datasets: [{
+                label: 'Post-Contingency Loading (%)',
+                data: [85, 92, 105, 78, 88, 112],
+                backgroundColor: function(context) {
+                    var value = context.dataset.data[context.dataIndex];
+                    return value >= 100 ? '#dc3545' : (value >= 90 ? '#ffc107' : '#28a745');
+                }
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { title: { display: true, text: 'Contingency Analysis Results' } },
+            scales: { y: { max: 120 } }
+        }
+    });
+
+    // Chart 3: OPF
+    const ctx3 = document.getElementById('opfChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'radar',
+        data: {
+            labels: ['Cost', 'Losses', 'Violations', 'Control Moves', 'Reserve Margin'],
+            datasets: [{
+                label: 'Before OPF',
+                data: [90, 85, 70, 60, 50],
+                borderColor: '#dc3545',
+                backgroundColor: 'rgba(220,53,69,0.2)'
+            }, {
+                label: 'After OPF',
+                data: [65, 55, 20, 80, 85],
+                borderColor: '#28a745',
+                backgroundColor: 'rgba(40,167,69,0.2)'
+            }]
+        },
+        options: { responsive: true, plugins: { title: { display: true, text: 'OPF Optimization Results' } } }
+    });
+
+    // Chart 4: P-V Curve
+    const ctx4 = document.getElementById('pvCurveChart').getContext('2d');
+    new Chart(ctx4, {
+        type: 'line',
+        data: {
+            labels: [0, 200, 400, 600, 800, 1000, 1200, 1400],
+            datasets: [{
+                label: 'Voltage (pu)',
+                data: [1.02, 0.99, 0.96, 0.92, 0.87, 0.81, 0.72, 0.55],
+                borderColor: '#003a70',
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { title: { display: true, text: 'P-V Curve - Voltage Stability' } },
+            scales: {
+                x: { title: { display: true, text: 'Load (MW)' } },
+                y: { title: { display: true, text: 'Voltage (pu)' }, min: 0.5 }
+            }
+        }
+    });
+
+    // Chart 5: Ranking
+    const ctx5 = document.getElementById('rankingChart').getContext('2d');
+    new Chart(ctx5, {
+        type: 'bar',
+        data: {
+            labels: ['GEN-1', 'LINE-12', 'GEN-4', 'XFMR-7', 'LINE-23'],
+            datasets: [{
+                label: 'Impact on Stability Margin (%)',
+                data: [-25, -18, -15, -12, -8],
+                backgroundColor: '#dc3545'
+            }]
+        },
+        options: {
+            responsive: true,
+            indexAxis: 'y',
+            plugins: { title: { display: true, text: 'Most Critical Elements' } }
+        }
+    });
+</script>

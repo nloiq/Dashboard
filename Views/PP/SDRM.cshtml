@@ -1,0 +1,1644 @@
+
+@model Dashboard.ViewModels.PP.ProductionPlanningGuideModel
+@{
+    ViewData["Title"] = "Production Planning System - Reference Guide";
+}
+
+<!--
+    ======================================================================
+    PRODUCTION PLANNING SYSTEM - RAZOR PAGE
+    ======================================================================
+    Description: This page serves as an interactive reference for Production
+                 Planning System including Resource Scheduling (RS) and
+                 Short Term Load Forecasting (STLF).
+
+    Document Reference: s0301000.pdf
+    Version: 7-Jan-05 (Rev. C)
+-->
+
+<!-- Main Container with Sidebar Layout -->
+<div class="container-fluid mt-3">
+    <div class="row">
+        <!-- Left Sidebar Navigation -->
+        <div class="col-md-3 col-lg-2 px-0">
+            <div class="sidebar bg-light p-3 rounded">
+                <h5 class="text-primary mb-3">
+                    <i class="bi bi-calendar-check"></i> Production Planning Navigation
+                </h5>
+                
+                <!-- Document Info in Sidebar -->
+                <div class="alert alert-secondary py-2 small" role="alert">
+                    <strong>s0301000.pdf</strong><br>
+                    Version: 7-Jan-05 (Rev. C)
+                </div>
+
+                <!-- Navigation Menu with Categories -->
+                <div class="list-group list-group-flush" id="ppSidebarNav">
+                    
+                    <!-- Section 1: Overview -->
+                    <a href="#overview" class="list-group-item list-group-item-action active" data-section="overview">
+                        <i class="bi bi-info-circle"></i> 1. Overview
+                    </a>
+
+                    <!-- Section 2: Resource Scheduling -->
+                    <div class="accordion" id="rsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="rsHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#rsCollapse" aria-expanded="false" aria-controls="rsCollapse">
+                                    <i class="bi bi-lightning-charge me-2"></i> 2. Resource Scheduling (RS)
+                                </button>
+                            </h2>
+                            <div id="rsCollapse" class="accordion-collapse collapse" aria-labelledby="rsHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sogen-rs" class="list-group-item list-group-item-action ps-4 small" data-section="sogen-rs">2.1 SOGEN - Unit Parameters</a>
+                                        <a href="#sogen1-rs" class="list-group-item list-group-item-action ps-4 small" data-section="sogen1-rs">2.2 SOGEN1 - Additional Parameters</a>
+                                        <a href="#sogtcd" class="list-group-item list-group-item-action ps-4 small" data-section="sogtcd">2.3 SOGTCD - Cost Parameters</a>
+                                        <a href="#sopln" class="list-group-item list-group-item-action ps-4 small" data-section="sopln">2.4 SOPLNT - Plant Information</a>
+                                        <a href="#sofuel-rs" class="list-group-item list-group-item-action ps-4 small" data-section="sofuel-rs">2.5 SOFUEL - Fuel Information</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Short Term Load Forecasting -->
+                    <div class="accordion" id="stlfAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="stlfHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#stlfCollapse" aria-expanded="false" aria-controls="stlfCollapse">
+                                    <i class="bi bi-graph-up me-2"></i> 3. Short Term Load Forecasting (STLF)
+                                </button>
+                            </h2>
+                            <div id="stlfCollapse" class="accordion-collapse collapse" aria-labelledby="stlfHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sonnlf" class="list-group-item list-group-item-action ps-4 small" data-section="sonnlf">3.1 SONNLF - Source Data</a>
+                                        <a href="#stlf-historical" class="list-group-item list-group-item-action ps-4 small" data-section="stlf-historical">3.2 STLF Historical Data</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Supporting Data Structures -->
+                    <div class="accordion" id="supportAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="supportHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#supportCollapse" aria-expanded="false" aria-controls="supportCollapse">
+                                    <i class="bi bi-diagram-3 me-2"></i> 4. Supporting Data Structures
+                                </button>
+                            </h2>
+                            <div id="supportCollapse" class="accordion-collapse collapse" aria-labelledby="supportHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sogen-ref" class="list-group-item list-group-item-action ps-4 small" data-section="sogen-ref">4.1 SOGEN Reference</a>
+                                        <a href="#sogen1-ref" class="list-group-item list-group-item-action ps-4 small" data-section="sogen1-ref">4.2 SOGEN1 Reference</a>
+                                        <a href="#sofuel-ref" class="list-group-item list-group-item-action ps-4 small" data-section="sofuel-ref">4.3 SOFUEL Reference</a>
+                                        <a href="#sohrcv" class="list-group-item list-group-item-action ps-4 small" data-section="sohrcv">4.4 SOHRCV - Heat Rate Curves</a>
+                                        <a href="#soagc" class="list-group-item list-group-item-action ps-4 small" data-section="soagc">4.5 SOAGC - AGC Parameters</a>
+                                        <a href="#socnam" class="list-group-item list-group-item-action ps-4 small" data-section="socnam">4.6 SOCNAM - Interchange Companies</a>
+                                        <a href="#soccvc" class="list-group-item list-group-item-action ps-4 small" data-section="soccvc">4.7 SOCCYC - Combined Cycle</a>
+                                        <a href="#sosccv" class="list-group-item list-group-item-action ps-4 small" data-section="sosccv">4.8 SOSCCV - Steam Unit Curves</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Text -->
+                <div class="mt-3 small text-muted">
+                    <i class="bi bi-info-circle"></i> Click section to view details<br>
+                    Confidential - ABB Inc.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content Area -->
+        <div class="col-md-9 col-lg-10">
+            <div class="content-area p-3 bg-light rounded">
+                <h1 class="mb-3">@ViewData["Title"]</h1>
+
+                <!-- Document Info Bar -->
+                <div class="alert alert-secondary d-flex justify-content-between align-items-center py-2 mb-3" role="alert">
+                    <span><strong>Document:</strong> s0301000.pdf | Section 10</span>
+                    <span><strong>Version:</strong> 7-Jan-05 (Rev. C)</span>
+                    <span><strong>Production Planning System</strong></span>
+                </div>
+
+                <!-- Dynamic Content Sections -->
+                <div class="content-sections">
+                    
+                    <!-- ========== SECTION 1: OVERVIEW ========== -->
+                    <div id="overview" class="content-section active">
+                        <h2>Production Planning System Overview</h2>
+                        <p>The Production Planning System provides study mode information relative to the economic scheduling of generation and interchange transactions for the immediate future. These functions provide guidance for the operator in committing or decommitting generating units, and evaluating the economic feasibility of proposed transactions with the anticipation of changing system loads.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">Resource Scheduling (RS)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Determines when to start and stop generating units so that the overall system operating cost is minimized while satisfying:</p>
+                                        <ul>
+                                            <li>Load requirements</li>
+                                            <li>Spinning reserve objectives</li>
+                                            <li>Unit operating constraints</li>
+                                            <li>System constraints</li>
+                                        </ul>
+                                        <p class="mt-2"><strong>Time Frame:</strong> Specified period (typically 1-7 days)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-success text-white">
+                                        <h5 class="mb-0">Short Term Load Forecasting (STLF)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Provides forecasts of hourly MWh load in the system with lead times ranging from one day to SMP MXFORCDAYS days ahead.</p>
+                                        <ul>
+                                            <li>Uses historical load and weather data</li>
+                                            <li>Requires at least 2 years of historical data</li>
+                                            <li>Forecasts can be reviewed/modified by operators</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RS Data Structures -->
+                        <div class="card mt-4">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Resource Scheduling Data Structures</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <ul class="list-group">
+                                            <li class="list-group-item">SOGEN - Unit Parameters</li>
+                                            <li class="list-group-item">SOGEN1 - Additional Parameters</li>
+                                            <li class="list-group-item">SOGTCD - Cost Parameters</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <ul class="list-group">
+                                            <li class="list-group-item">SOPLNT - Plant Information</li>
+                                            <li class="list-group-item">SOCNAM - Interchange Companies</li>
+                                            <li class="list-group-item">SOFUEL - Fuel Information</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <ul class="list-group">
+                                            <li class="list-group-item">SOHRCV - Heat Rate Curves</li>
+                                            <li class="list-group-item">SOAGC - AGC Parameters</li>
+                                            <li class="list-group-item">SOCCYC - Combined Cycle Data</li>
+                                            <li class="list-group-item">SOSCCV - Steam Unit Curves</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STLF Data Structures -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">STLF Data Structures</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>SONNLF</strong> - Source Data Structure for each forecast area</p>
+                                <p><strong>Historical Data File</strong> - ASCII data file with hourly load and weather data (minimum 2 years)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.1: SOGEN RS PARAMETERS ========== -->
+                    <div id="sogen-rs" class="content-section">
+                        <h2>Generating Unit Parameters for RS (SOGEN)</h2>
+                        <p class="text-muted">Key Element: CGENUN | Max: SMP MXGENU</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">RS-Specific SOGEN Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Valid Values</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>HYDROT</strong></td>
+                                            <td>Hydro unit type</td>
+                                            <td>4 char</td>
+                                            <td>" "</td>
+                                            <td>RUN, POND, blank</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>NUKE</strong></td>
+                                            <td>Nuclear unit flag</td>
+                                            <td>4 char</td>
+                                            <td>"N"</td>
+                                            <td>Y/N</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-3">
+                            <i class="bi bi-info-circle"></i> Note: HYDROT should be left blank for thermal units (UNTYPE="THRM"). NUKE should be left as "N" for hydro units (UNTYPE="HYDR").
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.2: SOGEN1 RS PARAMETERS ========== -->
+                    <div id="sogen1-rs" class="content-section">
+                        <h2>Additional Generating Unit Parameters for RS (SOGEN1)</h2>
+                        <p class="text-muted">Key Element: CGENUN | Max: SMP MXGENU</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Startup Constraint Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Constraints</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>STRTOD</strong></td>
+                                            <td>Startup priority order within plant</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                            <td>≥ 0 (0 = highest priority)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>UMSTRT</strong></td>
+                                            <td>Maximum daily startups</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                            <td>≥ 1</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>STRTFG</strong></td>
+                                            <td>Startup constraints flag</td>
+                                            <td>4 char</td>
+                                            <td>"N"</td>
+                                            <td>Y/N</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Startup Priority Example</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Within a plant, units with STRTOD = 0 have highest priority for startup, followed by STRTOD = 1, then STRTOD = 2, etc.</p>
+                                <p><strong>UMSTRT</strong> limits the number of times a unit can be started within a 24-hour period.</p>
+                                <p><strong>STRTFG = "Y"</strong> indicates the unit is subject to startup constraints (priority and maximum daily starts).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.3: SOGTCD ========== -->
+                    <div id="sogtcd" class="content-section">
+                        <h2>Generating Unit Cost Parameters (SOGTCD)</h2>
+                        <p class="text-muted">Key Element: CGENUN | Max: SMP MXGENU</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Startup Cost Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>SUCFL1</strong></td>
+                                            <td>Startup cost function of downtime flag</td>
+                                            <td>4 char</td>
+                                            <td>"Y"</td>
+                                            <td>Y/N</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>HSUC00</strong></td>
+                                            <td>Constant term of quadratic startup heat equation</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>MBtu</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>LCOK00</strong></td>
+                                            <td>Linear coefficient of startup heat equation</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>MBtu/hour</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>QCOK00</strong></td>
+                                            <td>Quadratic coefficient of startup heat equation</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>MBtu/hour²</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>SUDAMG</strong></td>
+                                            <td>Fixed startup maintenance cost</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Startup Timing Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>HSUTI1</strong></td>
+                                            <td>Hot startup off-line time threshold</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                            <td>minutes</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CSUTI1</strong></td>
+                                            <td>Cold startup off-line time threshold</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                            <td>hours</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>HSUTIM</strong></td>
+                                            <td>Hot startup time to minimum dispatchable limit</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                            <td>minutes</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ISUTIM</strong></td>
+                                            <td>Intermediate startup time to minimum dispatchable limit</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                            <td>minutes</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CSUTIM</strong></td>
+                                            <td>Cold startup time to minimum dispatchable limit</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                            <td>minutes</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Unit Operating Constraints</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Constraints</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>MINUP1</strong></td>
+                                            <td>Minimum on-line time</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                            <td>hours</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MAXUP1</strong></td>
+                                            <td>Maximum on-line time</td>
+                                            <td>INTEGER</td>
+                                            <td>99999</td>
+                                            <td>hours (99999 = no limit)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MINDN1</strong></td>
+                                            <td>Minimum off-line time</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                            <td>hours</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Cost and Performance Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>SHDCST</strong></td>
+                                            <td>Shutdown cost</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>$</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>UNINM1</strong></td>
+                                            <td>Incremental maintenance cost</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>$/MW</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>UNPRM1</strong></td>
+                                            <td>Heat rate performance factor</td>
+                                            <td>REAL</td>
+                                            <td>1.0</td>
+                                            <td>0.0 < x < 2.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>PRFGE1</strong></td>
+                                            <td>Preferred (economical) MW generation</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>MW (HLIML ≤ x ≤ HLIMH)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Startup Cost Calculation</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>When SUCFL1 = "Y", startup fuel usage is calculated as:</p>
+                                <p><strong>U = A + B × t + C × t²</strong></p>
+                                <p>where:</p>
+                                <ul>
+                                    <li>U = Fuel usage (MBtu)</li>
+                                    <li>t = Unit downtime (hours)</li>
+                                    <li>A = HSUC00 (constant term)</li>
+                                    <li>B = LCOK00 (linear coefficient)</li>
+                                    <li>C = QCOK00 (quadratic coefficient)</li>
+                                </ul>
+                                <p class="mt-2"><strong>Startup Cost = U × Fp + SUDAMG</strong></p>
+                                <p>where:</p>
+                                <ul>
+                                    <li>Fp = Fuel cost ($/MBtu) from SOFUEL</li>
+                                    <li>SUDAMG = Fixed startup maintenance cost</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Startup Type Determination</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Downtime (t)</th>
+                                            <th>Startup Type</th>
+                                            <th>Time to Min Limit</th>
+                                            <th>Cost Calculation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>t ≤ HSUTI1</td>
+                                            <td>Hot Startup</td>
+                                            <td>HSUTIM minutes</td>
+                                            <td>Fixed cost (HSUC00)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>HSUTI1 < t < CSUTI1</td>
+                                            <td>Intermediate Startup</td>
+                                            <td>ISUTIM minutes</td>
+                                            <td>Quadratic function of t</td>
+                                        </tr>
+                                        <tr>
+                                            <td>t ≥ CSUTI1</td>
+                                            <td>Cold Startup</td>
+                                            <td>CSUTIM minutes</td>
+                                            <td>Quadratic function of t</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.4: SOPLNT ========== -->
+                    <div id="sopln" class="content-section">
+                        <h2>Plant Information (SOPLNT)</h2>
+                        <p class="text-muted">Key Element: PLTNAM | Max: SMP MXPLNT</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Plant Startup Constraints</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>MXNUST</strong></td>
+                                            <td>Maximum units to start within an hour</td>
+                                            <td>INTEGER</td>
+                                            <td>Required</td>
+                                            <td>Must match time resolution</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>STINVL</strong></td>
+                                            <td>Minimum intervals between startups</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                            <td>In study time intervals</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Time Resolution Examples</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <th>Study Resolution</th>
+                                        <th>If max starts per hour = 2</th>
+                                        <th>MXNUST value</th>
+                                    </tr>
+                                    <tr>
+                                        <td>60 minutes (hourly)</td>
+                                        <td>2 units per hour</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30 minutes</td>
+                                        <td>2 units per 30-min interval</td>
+                                        <td>4 (2 per interval × 2 intervals/hour)</td>
+                                    </tr>
+                                </table>
+                                <p class="mt-2"><strong>STINVL:</strong> If hourly resolution and minimum 2 hours between startups, STINVL = 2. If 30-min resolution and minimum 2 hours between startups, STINVL = 4 (2 hours × 2 intervals/hour).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.5: SOFUEL RS ========== -->
+                    <div id="sofuel-rs" class="content-section">
+                        <h2>Fuel Type Information for RS (SOFUEL)</h2>
+                        <p class="text-muted">Key Element: FUELNM | Max: SMP MXFLTP</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Emission Content Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>NOXRAT</strong></td>
+                                            <td>NOx content per volume of fuel</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>lb/vol or similar</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>SO2RAT</strong></td>
+                                            <td>SO₂ content per volume of fuel</td>
+                                            <td>REAL</td>
+                                            <td>0.0</td>
+                                            <td>lb/vol or similar</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p class="mt-2">Note: Vol units may be ton, MCF, bbl, etc. depending on fuel type.</p>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Fuel Cost for Startup Calculation</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Fp (Fuel cost in $/MBtu) from SOFUEL.FCOST is used in startup cost calculation:</p>
+                                <p><strong>Startup Cost = U × Fp + SUDAMG</strong></p>
+                                <p>where U is startup fuel usage in MBtu from SOGTCD startup heat equation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.1: SONNLF ========== -->
+                    <div id="sonnlf" class="content-section">
+                        <h2>STLF Source Data Structure (SONNLF)</h2>
+                        <p class="text-muted">Key Element: AREAIID | Max: SMP MXLFAREAS</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Area Identification</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>AREAIID</strong></td>
+                                            <td>Index number for forecast area (primary key, start from 1)</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>AREANM</strong></td>
+                                            <td>Area name</td>
+                                            <td>8 char</td>
+                                            <td>"Area 1"</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>AGCAID</strong></td>
+                                            <td>AGC control area name</td>
+                                            <td>8 char</td>
+                                            <td>" "</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>APPSID</strong></td>
+                                            <td>Network application area name (matches SOGCON.ENNAME)</td>
+                                            <td>8 char</td>
+                                            <td>" "</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>PAREID</strong></td>
+                                            <td>Parent area AREAIID (0 = no parent)</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>OPERID</strong></td>
+                                            <td>DBG option for STLF (0=no gen, 1=gen, 2=delete)</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Load Data Collection Points</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>LSUBNM</strong></td>
+                                            <td>Substation name for load collection</td>
+                                            <td>8 char</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>LPNTNM</strong></td>
+                                            <td>Point name for load collection</td>
+                                            <td>24 char</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>LPNTTY</strong></td>
+                                            <td>Point type for load collection (ACCU/ANLG)</td>
+                                            <td>4 char</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Weather Data Collection Points</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Substation Element</th>
+                                            <th>Point Name Element</th>
+                                            <th>Point Type Element</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Temperature</strong></td>
+                                            <td>TSUBUN</td>
+                                            <td>TPNTNM</td>
+                                            <td>TPNTTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Temperature 2</strong></td>
+                                            <td>T2SUBUN</td>
+                                            <td>T2PNTN</td>
+                                            <td>T2PNTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Humidity</strong></td>
+                                            <td>HSUBNM</td>
+                                            <td>HPNTNM</td>
+                                            <td>HPNTTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cloud Coverage</strong></td>
+                                            <td>CSUBNM</td>
+                                            <td>CPNTNM</td>
+                                            <td>CPNTTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wind Speed</strong></td>
+                                            <td>WSUBMM</td>
+                                            <td>WPNTNM</td>
+                                            <td>WPNTTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wind Direction</strong></td>
+                                            <td>DSUBNM</td>
+                                            <td>DPNTNM</td>
+                                            <td>DPNTTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Dew Point</strong></td>
+                                            <td>DWSUBN</td>
+                                            <td>DWPNTN</td>
+                                            <td>DWPNTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Heat Index</strong></td>
+                                            <td>HISUBN</td>
+                                            <td>HIPNTN</td>
+                                            <td>HIPNTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wind Chill</strong></td>
+                                            <td>WCSUBN</td>
+                                            <td>WCPNTN</td>
+                                            <td>WCPNTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Light Factor</strong></td>
+                                            <td>LFSUBN</td>
+                                            <td>LFPNTN</td>
+                                            <td>LFPNTY</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Precipitation</strong></td>
+                                            <td>PSUBNM</td>
+                                            <td>PPNTNM</td>
+                                            <td>PPNTTY</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.2: STLF HISTORICAL DATA ========== -->
+                    <div id="stlf-historical" class="content-section">
+                        <h2>STLF Historical Data File</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">File Format Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>The STLF forecasting engine must be trained using historical load and weather data. Each forecast area requires its own data file with at least 2 years of hourly data.</p>
+                                <p>Format: ASCII file with space-separated or fixed-width columns.</p>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Record Structure</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Field</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Month</strong></td>
+                                            <td>Month of the year</td>
+                                            <td>2-digit integer</td>
+                                            <td>01 (Jan) to 12 (Dec)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Day</strong></td>
+                                            <td>Day of the month</td>
+                                            <td>2-digit integer</td>
+                                            <td>01 to 31</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Year</strong></td>
+                                            <td>Year (2-digit)</td>
+                                            <td>2-digit integer</td>
+                                            <td>95, 96, etc.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hour</strong></td>
+                                            <td>Hour of the day</td>
+                                            <td>2-digit integer</td>
+                                            <td>00 to 23</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Day of Week</strong></td>
+                                            <td>Day of week (1=Sunday to 7=Saturday)</td>
+                                            <td>2-digit integer</td>
+                                            <td>1-7</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Day of Year</strong></td>
+                                            <td>Julian day (001 to 365/366)</td>
+                                            <td>3-digit integer</td>
+                                            <td>001-366</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Load</strong></td>
+                                            <td>System load (MW)</td>
+                                            <td>REAL</td>
+                                            <td>1800.5</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Temperature</strong></td>
+                                            <td>Temperature (°F or °C)</td>
+                                            <td>REAL</td>
+                                            <td>78.5</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Special Day ID</strong></td>
+                                            <td>Special day indicator</td>
+                                            <td>INTEGER</td>
+                                            <td>0=normal, 1=holiday</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Humidity</strong></td>
+                                            <td>Relative humidity (%)</td>
+                                            <td>REAL</td>
+                                            <td>65.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cloud Cover</strong></td>
+                                            <td>Cloud coverage (%)</td>
+                                            <td>REAL</td>
+                                            <td>25.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wind Speed</strong></td>
+                                            <td>Wind speed (mph or m/s)</td>
+                                            <td>REAL</td>
+                                            <td>10.5 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wind Direction</strong></td>
+                                            <td>Wind direction (degrees)</td>
+                                            <td>REAL</td>
+                                            <td>180.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Temp 2</strong></td>
+                                            <td>Second temperature reading</td>
+                                            <td>REAL</td>
+                                            <td>75.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Dew Point</strong></td>
+                                            <td>Dew point temperature</td>
+                                            <td>REAL</td>
+                                            <td>55.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Heat Index</strong></td>
+                                            <td>Heat index</td>
+                                            <td>REAL</td>
+                                            <td>82.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Wind Chill Factor</strong></td>
+                                            <td>Wind chill temperature</td>
+                                            <td>REAL</td>
+                                            <td>30.0 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Light Factor</strong></td>
+                                            <td>Light intensity factor</td>
+                                            <td>REAL</td>
+                                            <td>0.8 (optional)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Precipitation</strong></td>
+                                            <td>Precipitation amount</td>
+                                            <td>REAL</td>
+                                            <td>0.25 (optional)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Example Data (from document)</h5>
+                            </div>
+                            <div class="card-body">
+                                <pre class="bg-light p-3">
+1 19 96 1 2 1480 18.7 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+1 19 96 2 2 1460 17.9 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+1 19 96 3 2 1441 17.4 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+1 19 96 4 2 1433 17.3 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+1 19 96 5 2 1427 16.9 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+1 19 96 6 2 1441 15.8 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+                                </pre>
+                                <p class="mt-2">Note: Weather fields (columns 10-20) are optional and may be set to 0.0 if not available.</p>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Field Descriptions</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>Month, Day, Year, Hour</strong></td>
+                                        <td>Date and time stamp</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Day of Week</strong></td>
+                                        <td>1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday, 7=Saturday</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Day of Year</strong></td>
+                                        <td>001 = January 1, 365/366 = December 31</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Load</strong></td>
+                                        <td>System load in MW (required)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Temperature</strong></td>
+                                        <td>Temperature reading (required)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Special Day ID</strong></td>
+                                        <td>1 = holiday, 0 = normal day</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Weather Fields</strong></td>
+                                        <td>Optional - may be omitted or set to 0.0 if not used</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.1: SOGEN REFERENCE ========== -->
+                    <div id="sogen-ref" class="content-section">
+                        <h2>SOGEN Reference (from Generation Control)</h2>
+                        <p class="text-muted">See Generation Control section for complete SOGEN documentation</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Key SOGEN Elements Used by RS</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li><strong>CGENUN</strong> - Unit customer name (key)</li>
+                                    <li><strong>UNTYPE</strong> - Unit type (THRM/HYDR/WIND)</li>
+                                    <li><strong>HLIMH, HLIML</strong> - Hard high/low limits</li>
+                                    <li><strong>EHL, ELL</strong> - Economic limits</li>
+                                    <li><strong>RATEX</strong> - Ramp rate (MW/min)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.2: SOGEN1 REFERENCE ========== -->
+                    <div id="sogen1-ref" class="content-section">
+                        <h2>SOGEN1 Reference (from Generation Control)</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Additional SOGEN1 Elements</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li><strong>CBBNM1, CBBNM2</strong> - Regulated bus bars</li>
+                                    <li><strong>INETIM</strong> - Inertia time constant</li>
+                                    <li><strong>RZONNM</strong> - Reserve zone name</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.3: SOFUEL REFERENCE ========== -->
+                    <div id="sofuel-ref" class="content-section">
+                        <h2>SOFUEL Reference (from ED Section)</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOFUEL Elements Used by RS</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>FUELNM</strong></td>
+                                        <td>Fuel name (key)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>FUELNB</strong></td>
+                                        <td>Fuel type number</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>FCOST</strong></td>
+                                        <td>Fuel cost ($/vol)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>FCNTNT</strong></td>
+                                        <td>Fuel heat content (MBtu/vol)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>NOXRAT, SO2RAT</strong></td>
+                                        <td>Emission content</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.4: SOHRCV ========== -->
+                    <div id="sohrcv" class="content-section">
+                        <h2>Heat Rate Curves (SOHRCV)</h2>
+                        <p class="text-muted">Key Element: CGENUN</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOHRCV Elements</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>CGENUN</strong></td>
+                                        <td>Generator customer name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>X11...X1j</strong></td>
+                                        <td>Heat rate MW breakpoints (MW)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Y11...Y1j</strong></td>
+                                        <td>Heat rate values (MBtu/MWh)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CCURVi</strong></td>
+                                        <td>Combined cycle curve indicator</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.5: SOAGC ========== -->
+                    <div id="soagc" class="content-section">
+                        <h2>AGC Miscellaneous Parameters (SOAGC)</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOAGC Elements Used by RS</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>DELTM</strong></td>
+                                        <td>Minimum time between ED executions</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>DELTT</strong></td>
+                                        <td>Maximum time between ED executions</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.6: SOCNAM ========== -->
+                    <div id="socnam" class="content-section">
+                        <h2>Interchange Companies (SOCNAM)</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOCNAM Elements</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>CONAME</strong></td>
+                                        <td>Company name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ACONAM</strong></td>
+                                        <td>Company short name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>EXANO</strong></td>
+                                        <td>External generation control area number</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.7: SOCCYC ========== -->
+                    <div id="soccvc" class="content-section">
+                        <h2>Combined Cycle Gas Turbine Unit Data (SOCCYC)</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOCCYC Elements</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>CGENUN</strong></td>
+                                        <td>Gas turbine unit name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>STMNAM</strong></td>
+                                        <td>First steam unit name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>STM2NM</strong></td>
+                                        <td>Second steam unit name</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.8: SOSCCV ========== -->
+                    <div id="sosccv" class="content-section">
+                        <h2>Combined Cycle Steam Unit Power Output Curves (SOSCCV)</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOSCCV Elements</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <td><strong>CGENUN</strong></td>
+                                        <td>Steam unit customer name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CCCNAM</strong></td>
+                                        <td>Combined cycle complex name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>X11...X1j</strong></td>
+                                        <td>Combined cycle MW breakpoints</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Y11...Y1j</strong></td>
+                                        <td>Steam unit MW output</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Content Modal -->
+<div class="modal fade" id="pdfContentModal" tabindex="-1" aria-labelledby="pdfContentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-id" id="pdfContentModalLabel">
+                    <i class="bi bi-file-pdf me-2"></i>PDF Documentation: <span id="parameterName"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="pdfLoadingSpinner" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Searching PDF documentation...</p>
+                </div>
+                <div id="pdfContentDisplay">
+                    <!-- PDF content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <div id="resultNavigation" style="display: none;">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="prevResult" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                    <span class="mx-3" id="resultCounter">Result <span id="currentResult">1</span> of <span id="totalResults">1</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="nextResult">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-secondary ms-auto" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Section Navigation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('#ppSidebarNav a');
+        const sections = document.querySelectorAll('.content-section');
+
+        // Function to show selected section and hide others
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active state in sidebar
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`#ppSidebarNav a[data-section="${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Add click handlers to all sidebar links
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1); // Remove # from href
+                showSection(sectionId);
+                
+                // If this is inside an accordion, don't propagate to accordion toggle
+                e.stopPropagation();
+            });
+        });
+
+        // Show overview by default
+        showSection('overview');
+
+        // Make all parameter names in tables clickable
+        const parameterElements = document.querySelectorAll('table tbody tr td:first-child strong');
+        parameterElements.forEach(element => {
+            element.style.cursor = 'pointer';
+            element.style.color = '#0d6efd';
+            element.style.textDecoration = 'underline';
+            element.setAttribute('title', 'Click to view PDF documentation');
+            
+            element.addEventListener('click', function() {
+                const paramName = this.textContent.trim();
+                searchPdfForParameter(paramName);
+            });
+        });
+    });
+
+    // Global variable to store search results
+    let searchResults = [];
+    let currentResultIndex = 0;
+
+    // Function to search PDF for parameter documentation
+    function searchPdfForParameter(paramName) {
+        const modal = new bootstrap.Modal(document.getElementById('pdfContentModal'));
+        const modalTitle = document.getElementById('parameterName');
+        const loadingSpinner = document.getElementById('pdfLoadingSpinner');
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        const resultNav = document.getElementById('resultNavigation');
+        
+        // Reset results
+        searchResults = [];
+        currentResultIndex = 0;
+        
+        // Set parameter name in modal title
+        modalTitle.textContent = paramName;
+        
+        // Show modal with loading spinner
+        loadingSpinner.style.display = 'block';
+        contentDisplay.style.display = 'none';
+        contentDisplay.innerHTML = '';
+        resultNav.style.display = 'none';
+        modal.show();
+        
+        // Make AJAX call to search PDF
+        fetch('/PP/SearchPdf', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                parameter: paramName,
+                pdfPath: '/pdf/s0301000.pdf'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            
+            if (data.success && data.results && data.results.length > 0) {
+                searchResults = data.results;
+                currentResultIndex = 0;
+                
+                // Show navigation if more than one result
+                if (searchResults.length > 1) {
+                    resultNav.style.display = 'block';
+                    document.getElementById('totalResults').textContent = searchResults.length;
+                }
+                
+                // Display first result
+                displayResult(0);
+            } else {
+                contentDisplay.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Not Found:</strong> No documentation found for parameter "${paramName}" in the PDF.
+                    </div>
+                    <p>The parameter may be documented elsewhere or under a different name.</p>
+                `;
+            }
+        })
+        .catch(error => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            contentDisplay.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle me-2"></i>
+                    <strong>Error:</strong> Failed to search PDF documentation.
+                </div>
+                <p>Please try again later or contact support.</p>
+            `;
+            console.error('PDF search error:', error);
+        });
+    }
+
+    // Function to display a specific result
+    function displayResult(index) {
+        if (index < 0 || index >= searchResults.length) return;
+        
+        currentResultIndex = index;
+        const result = searchResults[index];
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        
+        contentDisplay.innerHTML = `
+            <div class="alert alert-info">
+                <strong>Found in PDF:</strong> ${result.fileName}
+                <br><strong>Page:</strong> ${result.pageNumber}
+                ${searchResults.length > 1 ? `<br><span class="badge bg-primary">Result ${index + 1} of ${searchResults.length}</span>` : ''}
+            </div>
+            <div class="pdf-content">
+                <pre style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif;">${escapeHtml(result.content)}</pre>
+            </div>
+        `;
+        
+        // Update navigation buttons
+        document.getElementById('currentResult').textContent = index + 1;
+        document.getElementById('prevResult').disabled = (index === 0);
+        document.getElementById('nextResult').disabled = (index === searchResults.length - 1);
+    }
+
+    // Add event listeners for navigation buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('prevResult').addEventListener('click', function() {
+            if (currentResultIndex > 0) {
+                displayResult(currentResultIndex - 1);
+            }
+        });
+        
+        document.getElementById('nextResult').addEventListener('click', function() {
+            if (currentResultIndex < searchResults.length - 1) {
+                displayResult(currentResultIndex + 1);
+            }
+        });
+    });
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    /* Sidebar styling */
+    .sidebar {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar .list-group-item {
+        border-left: none;
+        border-right: none;
+        cursor: pointer;
+    }
+
+    .sidebar .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .sidebar .accordion-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .sidebar .accordion-button:not(.collapsed) {
+        background-color: #e7f1ff;
+    }
+
+    /* Content area styling */
+    .content-area {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .content-section {
+        display: none;
+    }
+
+    .content-section.active {
+        display: block;
+    }
+
+    /* Card header styling */
+    .card-header h5 {
+        margin-bottom: 0;
+    }
+
+    /* Table styling */
+    table {
+        font-size: 0.9rem;
+    }
+
+    .table td, .table th {
+        padding: 0.5rem;
+    }
+
+    /* Clickable parameter names */
+    table tbody tr td:first-child strong {
+        transition: all 0.2s ease;
+    }
+
+    table tbody tr td:first-child strong:hover {
+        color: #0a58ca !important;
+        text-decoration: underline !important;
+        background-color: #f8f9fa;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    /* PDF Modal styling */
+    #pdfContentModal .modal-body {
+        max-height: 70vh;
+    }
+
+    .pdf-content {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .pdf-content pre {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #e9ecef;
+        line-height: 1.6;
+    }
+
+    /* Result navigation styling */
+    #resultCounter {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    #resultNavigation button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    #resultNavigation .btn {
+        min-width: 100px;
+    }
+
+    /* Bootstrap Icons CDN */
+   
+</style>

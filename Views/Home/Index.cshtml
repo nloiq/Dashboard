@@ -1,0 +1,295 @@
+﻿@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Home Page"];
+}
+
+<!-- CDN Links -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    /* Header */
+    .hero {
+        background: linear-gradient(135deg, #003a70 0%, #002244 100%);
+        color: white;
+        padding: 60px 40px;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .hero h1 { font-size: 3.5em; font-weight: 300; margin-bottom: 20px; }
+    .hero h1 strong { font-weight: 700; }
+    .hero p { font-size: 1.4em; opacity: 0.9; margin-bottom: 30px; }
+    .badges { display: flex; gap: 15px; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-size: 1em; border: 1px solid rgba(255,255,255,0.3); }
+    
+    /* Stats */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+    .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: transform 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-10px); }
+    .stat-value { font-size: 3em; font-weight: 700; color: #003a70; margin-bottom: 10px; }
+    .stat-label { color: #666; font-size: 1.2em; }
+    
+    /* Chart Container */
+    .chart-container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+    .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: #003a70;
+        color: white;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    .feature-title { font-size: 1.5em; margin-bottom: 15px; color: #003a70; }
+    
+    /* Navigation */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 40px 0;
+    }
+    .nav-item {
+        padding: 12px 24px;
+        background: white;
+        border-radius: 30px;
+        text-decoration: none;
+        color: #003a70;
+        font-weight: 500;
+        transition: all 0.3s;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item:hover {
+        background: #003a70;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+        border-top: 1px solid #ddd;
+        margin-top: 50px;
+    }
+</style>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="@Url.Action("Index", "Home")" class="nav-item">Home</a>
+        <a href="@Url.Action("AGC", "Home")" class="nav-item">Generation Control</a>
+        <a href="@Url.Action("Scheduling", "Home")" class="nav-item">Scheduling</a>
+        <a href="@Url.Action("Network", "Home")" class="nav-item">Network Apps</a>
+        <a href="@Url.Action("DTS", "Home")" class="nav-item">Training Simulator</a>
+        <a href="@Url.Action("Architecture", "Home")" class="nav-item">Architecture</a>
+        <a href="@Url.Action("CaseStudies", "Home")" class="nav-item">Case Studies</a>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1><strong>{OCO} Network Manager</strong> - EMS</h1>
+        <p>State-of-the-Art Suite of Power Applications</p>
+        <div class="badges">
+            <span class="badge"><i class="fas fa-check-circle"></i> Highly Reliable</span>
+            <span class="badge"><i class="fas fa-flask"></i> Field Tested</span>
+            <span class="badge"><i class="fas fa-certificate"></i> NERC Compliant</span>
+            <span class="badge"><i class="fas fa-users"></i> Multi-User</span>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">30%</div>
+            <div class="stat-label">Operational Savings</div>
+            <i class="fas fa-chart-line" style="color: #003a70; font-size: 2em; margin-top: 15px;"></i>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">99.9%</div>
+            <div class="stat-label">System Reliability</div>
+            <i class="fas fa-shield-alt" style="color: #003a70; font-size: 2em; margin-top: 15px;"></i>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">12K+</div>
+            <div class="stat-label">Buses (CAISO)</div>
+            <i class="fas fa-bolt" style="color: #003a70; font-size: 2em; margin-top: 15px;"></i>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Real-Time Control</div>
+            <i class="fas fa-clock" style="color: #003a70; font-size: 2em; margin-top: 15px;"></i>
+        </div>
+    </div>
+
+    <!-- Chart: ACE Performance -->
+    <div class="chart-container">
+        <h2 style="margin-bottom: 20px; color: #003a70;">Typical ACE Performance (24 Hours)</h2>
+        <canvas id="aceChart" style="height: 400px; width: 100%;"></canvas>
+    </div>
+
+    <!-- Features -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <div class="feature-title">Generation Control</div>
+            <p>AGC, Economic Dispatch, Reserve Monitoring. Regulates frequency and interchange to scheduled values.</p>
+            <ul style="margin-top: 15px; list-style: none;">
+                <li><i class="fas fa-check" style="color: #003a70;"></i> Closed-loop control</li>
+                <li><i class="fas fa-check" style="color: #003a70;"></i> NERC CPS1/CPS2</li>
+            </ul>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="feature-title">Scheduling</div>
+            <p>STLF, Unit Commitment, Transaction Evaluation. Minimize operating cost with 7-day optimization.</p>
+            <ul style="margin-top: 15px; list-style: none;">
+                <li><i class="fas fa-check" style="color: #003a70;"></i> Neural network forecasting</li>
+                <li><i class="fas fa-check" style="color: #003a70;"></i> OASIS integration</li>
+            </ul>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-network-wired"></i></div>
+            <div class="feature-title">Network Security</div>
+            <p>State Estimation, Contingency Analysis, OPF. Real-time security monitoring and optimization.</p>
+            <ul style="margin-top: 15px; list-style: none;">
+                <li><i class="fas fa-check" style="color: #003a70;"></i> 12,000+ bus capability</li>
+                <li><i class="fas fa-check" style="color: #003a70;"></i> Bad data detection</li>
+            </ul>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="feature-title">Dispatcher Training</div>
+            <p>High-fidelity simulator with identical EMS environment. Train for rare emergency conditions.</p>
+            <ul style="margin-top: 15px; list-style: none;">
+                <li><i class="fas fa-check" style="color: #003a70;"></i> Blackstart scenarios</li>
+                <li><i class="fas fa-check" style="color: #003a70;"></i> Relay models</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- AGC Diagram -->
+    <div class="chart-container">
+        <h2 style="margin-bottom: 20px; color: #003a70;">AGC Closed-Loop Control</h2>
+        <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div style="background: #f0f4f8; padding: 20px; border-radius: 10px; text-align: center; min-width: 150px;">
+                <i class="fas fa-database" style="font-size: 2em; color: #003a70;"></i>
+                <div>RTU/ICCP Data</div>
+            </div>
+            <i class="fas fa-arrow-right" style="font-size: 2em; color: #003a70;"></i>
+            <div style="background: #f0f4f8; padding: 20px; border-radius: 10px; text-align: center; min-width: 150px;">
+                <i class="fas fa-calculator" style="font-size: 2em; color: #003a70;"></i>
+                <div>ACE Calculation</div>
+            </div>
+            <i class="fas fa-arrow-right" style="font-size: 2em; color: #003a70;"></i>
+            <div style="background: #f0f4f8; padding: 20px; border-radius: 10px; text-align: center; min-width: 150px;">
+                <i class="fas fa-sliders-h" style="font-size: 2em; color: #003a70;"></i>
+                <div>Control Algorithm</div>
+            </div>
+            <i class="fas fa-arrow-right" style="font-size: 2em; color: #003a70;"></i>
+            <div style="background: #f0f4f8; padding: 20px; border-radius: 10px; text-align: center; min-width: 150px;">
+                <i class="fas fa-plug" style="font-size: 2em; color: #003a70;"></i>
+                <div>Generators</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; color: #666;">2-6 second cycle time | Multiple ACE calculation methods | Unit limit enforcement</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>ABB Network Manager - Energy Management System</p>
+        <p>Comprehensive Set of Power Applications | Specifically designed for EMS</p>
+        <p>© 2026 ABB. All rights reserved.</p>
+    </div>
+</div>
+
+<script>
+    // ACE Performance Chart
+    const ctx = document.getElementById('aceChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['0:00', '2:00', '4:00', '6:00', '8:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+            datasets: [{
+                label: 'ACE (MW)',
+                data: [20, -15, 10, -5, 30, -25, 15, -10, 25, -20, 10, -5],
+                borderColor: '#003a70',
+                backgroundColor: 'rgba(0, 58, 112, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#003a70'
+            }, {
+                label: 'CPS1 Target',
+                data: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+                borderColor: '#ff4444',
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: false
+            }, {
+                label: 'CPS2 Limit',
+                data: [-10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -10],
+                borderColor: '#ff4444',
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                title: { display: true, text: 'Typical ACE Performance with NERC Limits' },
+                legend: { position: 'bottom' }
+            },
+            scales: {
+                y: { title: { display: true, text: 'ACE (MW)' } }
+            }
+        }
+    });
+</script>

@@ -1,0 +1,3 @@
+﻿implement single-user session limitation (preventing multiple logins with the same account),
+Using 
+Using Database to Track Active Sessions

@@ -1,0 +1,924 @@
+
+@model Dashboard.ViewModels.SMP.SMPGuideModel
+@using Dashboard.ViewModels.SMP
+@{
+    ViewData["Title"] = "System Master Parameters (SMPs) - Reference Guide";
+}
+
+<!--
+    ======================================================================
+    SYSTEM MASTER PARAMETERS (SMPS) - RAZOR PAGE
+    ======================================================================
+    Description: This page serves as an interactive reference for System
+                 Master Parameters used to set system options and size
+                 the system.
+
+    Document Reference: s0301500.pdf
+    Version: 6-Oct-04 (Rev. B)
+-->
+
+<!-- Main Container with Sidebar Layout -->
+<div class="container-fluid mt-3">
+    <div class="row">
+        <!-- Left Sidebar Navigation -->
+        <div class="col-md-3 col-lg-2 px-0">
+            <div class="sidebar bg-light p-3 rounded">
+                <h5 class="text-primary mb-3">
+                    <i class="bi bi-sliders2"></i> SMP Navigation
+                </h5>
+                
+                <!-- Document Info in Sidebar -->
+                <div class="alert alert-secondary py-2 small" role="alert">
+                    <strong>s0301500.pdf</strong><br>
+                    Version: 6-Oct-04 (Rev. B)
+                </div>
+
+                <!-- Navigation Menu with Categories -->
+                <div class="list-group list-group-flush" id="smpSidebarNav">
+                    
+                    <!-- Category 1: System Configuration -->
+                    <div class="accordion" id="sysConfigAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="sysConfigHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#sysConfigCollapse" aria-expanded="false" aria-controls="sysConfigCollapse">
+                                    <i class="bi bi-hdd-stack me-2"></i> System Configuration
+                                </button>
+                            </h2>
+                            <div id="sysConfigCollapse" class="accordion-collapse collapse" aria-labelledby="sysConfigHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#max-console" class="list-group-item list-group-item-action ps-4 small" data-section="max-console">MAXCON - Max Consoles</a>
+                                        <a href="#max-css" class="list-group-item list-group-item-action ps-4 small" data-section="max-css">MAXCSS - Max Console Subsystems</a>
+                                        <a href="#max-mmf" class="list-group-item list-group-item-action ps-4 small" data-section="max-mmf">MAXMMF - Max Man Machine Consoles</a>
+                                        <a href="#max-pcp" class="list-group-item list-group-item-action ps-4 small" data-section="max-pcp">MAXPCP - Max PCPs</a>
+                                        <a href="#max-rci" class="list-group-item list-group-item-action ps-4 small" data-section="max-rci">MAXRCI - Max RCI Interfaces</a>
+                                        <a href="#max-lioc" class="list-group-item list-group-item-action ps-4 small" data-section="max-lioc">MXLIOC - Max LIOC Controllers</a>
+                                        <a href="#max-ldaf" class="list-group-item list-group-item-action ps-4 small" data-section="max-ldaf">MXLDAF - Max DA Servers</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Database & Point Limits -->
+                    <div class="accordion" id="dbLimitsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="dbLimitsHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#dbLimitsCollapse" aria-expanded="false" aria-controls="dbLimitsCollapse">
+                                    <i class="bi bi-database me-2"></i> Database & Point Limits
+                                </button>
+                            </h2>
+                            <div id="dbLimitsCollapse" class="accordion-collapse collapse" aria-labelledby="dbLimitsHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#max-rtu" class="list-group-item list-group-item-action ps-4 small" data-section="max-rtu">MAXRTU - Max RTUs</a>
+                                        <a href="#max-sst" class="list-group-item list-group-item-action ps-4 small" data-section="max-sst">MAXSST - Max Substations</a>
+                                        <a href="#max-ana" class="list-group-item list-group-item-action ps-4 small" data-section="max-ana">MAXANA - Max Analog Points</a>
+                                        <a href="#max-sts" class="list-group-item list-group-item-action ps-4 small" data-section="max-sts">MAXSTS - Max Status Points</a>
+                                        <a href="#max-rdv" class="list-group-item list-group-item-action ps-4 small" data-section="max-rdv">MAXRDV - Max Redundant Values</a>
+                                        <a href="#max-stts" class="list-group-item list-group-item-action ps-4 small" data-section="max-stts">MXSTTS - Max RTDB Status Points</a>
+                                        <a href="#max-trg" class="list-group-item list-group-item-action ps-4 small" data-section="max-trg">MAXTRG - Max DAL Trigger Points</a>
+                                        <a href="#max-fllw" class="list-group-item list-group-item-action ps-4 small" data-section="max-fllw">MXFLLW - Max Follower Points</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Alarm System -->
+                    <div class="accordion" id="alarmAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="alarmHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#alarmCollapse" aria-expanded="false" aria-controls="alarmCollapse">
+                                    <i class="bi bi-exclamation-triangle me-2"></i> Alarm System
+                                </button>
+                            </h2>
+                            <div id="alarmCollapse" class="accordion-collapse collapse" aria-labelledby="alarmHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#nalms" class="list-group-item list-group-item-action ps-4 small" data-section="nalms">NALMS - Max Alarm Directory Entries</a>
+                                        <a href="#ncatap" class="list-group-item list-group-item-action ps-4 small" data-section="ncatap">NCATAP - Max Alarm Categories (with log-only)</a>
+                                        <a href="#ncats" class="list-group-item list-group-item-action ps-4 small" data-section="ncats">NCATS - Max Alarm Categories (excl log-only)</a>
+                                        <a href="#nclss" class="list-group-item list-group-item-action ps-4 small" data-section="nclss">NCLSS - Max Alarm Classes</a>
+                                        <a href="#nmbufs" class="list-group-item list-group-item-action ps-4 small" data-section="nmbufs">NMBUFS - Max Memory-Resident Alarm Buffers</a>
+                                        <a href="#nprts" class="list-group-item list-group-item-action ps-4 small" data-section="nprts">NPRTS - Max Alarm Priorities</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Logging System -->
+                    <div class="accordion" id="loggingAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="loggingHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#loggingCollapse" aria-expanded="false" aria-controls="loggingCollapse">
+                                    <i class="bi bi-journal-text me-2"></i> Logging System
+                                </button>
+                            </h2>
+                            <div id="loggingCollapse" class="accordion-collapse collapse" aria-labelledby="loggingHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#lgmxbk" class="list-group-item list-group-item-action ps-4 small" data-section="lgmxbk">LGMXBK - Max Alternate Loggers</a>
+                                        <a href="#lgmxql" class="list-group-item list-group-item-action ps-4 small" data-section="lgmxql">LGMXQL - Max Logging Queues per Request</a>
+                                        <a href="#maxlog" class="list-group-item list-group-item-action ps-4 small" data-section="maxlog">MAXLOG - Max Loggers</a>
+                                        <a href="#maxlqu" class="list-group-item list-group-item-action ps-4 small" data-section="maxlqu">MAXLQU - Max Logging Queues</a>
+                                        <a href="#maxmsl" class="list-group-item list-group-item-action ps-4 small" data-section="maxmsl">MAXMSL - Max Single-Line Logging Queue Tables</a>
+                                        <a href="#mxslqn" class="list-group-item list-group-item-action ps-4 small" data-section="mxslqn">MXSLQN - Max Single Line Logging Queues</a>
+                                        <a href="#mxrgtx" class="list-group-item list-group-item-action ps-4 small" data-section="mxrgtx">MXRGTX - Max Text Message Index</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 5: Application Limits -->
+                    <div class="accordion" id="appLimitsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="appLimitsHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#appLimitsCollapse" aria-expanded="false" aria-controls="appLimitsCollapse">
+                                    <i class="bi bi-app-indicator me-2"></i> Application Limits
+                                </button>
+                            </h2>
+                            <div id="appLimitsCollapse" class="accordion-collapse collapse" aria-labelledby="appLimitsHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#max-edb" class="list-group-item list-group-item-action ps-4 small" data-section="max-edb">MAXEDB - Max Economic Dispatch Busses</a>
+                                        <a href="#mxfgat" class="list-group-item list-group-item-action ps-4 small" data-section="mxfgat">MXFGAT - Max Flow Gates</a>
+                                        <a href="#mxldar" class="list-group-item list-group-item-action ps-4 small" data-section="mxldar">MXLDAR - Max Load Areas</a>
+                                        <a href="#mxefls" class="list-group-item list-group-item-action ps-4 small" data-section="mxefls">MXEFLS - Max ESA Files</a>
+                                        <a href="#mxvars" class="list-group-item list-group-item-action ps-4 small" data-section="mxvars">MXVARS - Max ESA Variables</a>
+                                        <a href="#mxrept" class="list-group-item list-group-item-action ps-4 small" data-section="mxrept">MXREPT - Max ESA Reports</a>
+                                        <a href="#mxppar" class="list-group-item list-group-item-action ps-4 small" data-section="mxppar">MXPPAR - Max Power Pool Participants</a>
+                                        <a href="#mxpasp" class="list-group-item list-group-item-action ps-4 small" data-section="mxpasp">MXPASP - Max Download Pass Programs</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 6: AGC/ED Specific -->
+                    <div class="accordion" id="agcEdAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="agcEdHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#agcEdCollapse" aria-expanded="false" aria-controls="agcEdCollapse">
+                                    <i class="bi bi-lightning me-2"></i> AGC/ED Specific
+                                </button>
+                            </h2>
+                            <div id="agcEdCollapse" class="accordion-collapse collapse" aria-labelledby="agcEdHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#mxprzn" class="list-group-item list-group-item-action ps-4 small" data-section="mxprzn">MXPRZN - Max Forbidden Zones</a>
+                                        <a href="#mxrang" class="list-group-item list-group-item-action ps-4 small" data-section="mxrang">MXRANG - Max Fuel Switching Ranges</a>
+                                        <a href="#mxtper" class="list-group-item list-group-item-action ps-4 small" data-section="mxtper">MXTPER - Max Periods per Day Type</a>
+                                        <a href="#mxstch" class="list-group-item list-group-item-action ps-4 small" data-section="mxstch">MXSTCH - Max Switches with Schedules</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 7: Display & Naming -->
+                    <div class="accordion" id="namingAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="namingHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#namingCollapse" aria-expanded="false" aria-controls="namingCollapse">
+                                    <i class="bi bi-type me-2"></i> Display & Naming
+                                </button>
+                            </h2>
+                            <div id="namingCollapse" class="accordion-collapse collapse" aria-labelledby="namingHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#almcol" class="list-group-item list-group-item-action ps-4 small" data-section="almcol">ALMCOL - Message Characters</a>
+                                        <a href="#comsiz" class="list-group-item list-group-item-action ps-4 small" data-section="comsiz">COMSIZ - Company Name Length</a>
+                                        <a href="#eqpsiz" class="list-group-item list-group-item-action ps-4 small" data-section="eqpsiz">EQPSIZ - Equipment Name Length</a>
+                                        <a href="#rtusiz" class="list-group-item list-group-item-action ps-4 small" data-section="rtusiz">RTUSIZ - RTU Name Length</a>
+                                        <a href="#subsiz" class="list-group-item list-group-item-action ps-4 small" data-section="subsiz">SUBSIZ - Substation Name Length</a>
+                                        <a href="#sptsiz" class="list-group-item list-group-item-action ps-4 small" data-section="sptsiz">SPTSIZ - Point Name Length</a>
+                                        <a href="#seqdsz" class="list-group-item list-group-item-action ps-4 small" data-section="seqdsz">SEQDSZ - SOE Device Name Length</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 8: Mapboard -->
+                    <div class="accordion" id="mapboardAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="mapboardHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#mapboardCollapse" aria-expanded="false" aria-controls="mapboardCollapse">
+                                    <i class="bi bi-map me-2"></i> Mapboard
+                                </button>
+                            </h2>
+                            <div id="mapboardCollapse" class="accordion-collapse collapse" aria-labelledby="mapboardHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#mbmxgp" class="list-group-item list-group-item-action ps-4 small" data-section="mbmxgp">MBMXGP - Max Mapboard Test Groups</a>
+                                        <a href="#mbmxph" class="list-group-item list-group-item-action ps-4 small" data-section="mbmxph">MBMXPH - Max Mapboard Test Phases</a>
+                                        <a href="#mbmxpt" class="list-group-item list-group-item-action ps-4 small" data-section="mbmxpt">MBMXPT - Max Lamp Processing Types</a>
+                                        <a href="#mbmxsg" class="list-group-item list-group-item-action ps-4 small" data-section="mbmxsg">MBMXSG - Max Lamp Subgroups</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 9: Dynamic Attributes -->
+                    <div class="accordion" id="dynAttrAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="dynAttrHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#dynAttrCollapse" aria-expanded="false" aria-controls="dynAttrCollapse">
+                                    <i class="bi bi-arrow-repeat me-2"></i> Dynamic Attributes
+                                </button>
+                            </h2>
+                            <div id="dynAttrCollapse" class="accordion-collapse collapse" aria-labelledby="dynAttrHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#mxatt1" class="list-group-item list-group-item-action ps-4 small" data-section="mxatt1">MXATT1 - Max 1-bit Attributes</a>
+                                        <a href="#mxatt2" class="list-group-item list-group-item-action ps-4 small" data-section="mxatt2">MXATT2 - Max 2-bit Attributes</a>
+                                        <a href="#mxatt3" class="list-group-item list-group-item-action ps-4 small" data-section="mxatt3">MXATT3 - Max 3-bit Attributes</a>
+                                        <a href="#mxatt4" class="list-group-item list-group-item-action ps-4 small" data-section="mxatt4">MXATT4 - Max 4-bit Attributes</a>
+                                        <a href="#mxapsm" class="list-group-item list-group-item-action ps-4 small" data-section="mxapsm">MXAPSM - Max Appended Symbol Conditions</a>
+                                        <a href="#mxccov" class="list-group-item list-group-item-action ps-4 small" data-section="mxccov">MXCCOV - Max Color Code Override Conditions</a>
+                                        <a href="#mxsac1" class="list-group-item list-group-item-action ps-4 small" data-section="mxsac1">MXSAC1 - Max 1-bit Status Acronyms</a>
+                                        <a href="#mxsac2" class="list-group-item list-group-item-action ps-4 small" data-section="mxsac2">MXSAC2 - Max 2-bit Status Acronyms</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 10: Communications -->
+                    <div class="accordion" id="commAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="commHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#commCollapse" aria-expanded="false" aria-controls="commCollapse">
+                                    <i class="bi bi-router me-2"></i> Communications
+                                </button>
+                            </h2>
+                            <div id="commCollapse" class="accordion-collapse collapse" aria-labelledby="commHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#mxcc256" class="list-group-item list-group-item-action ps-4 small" data-section="mxcc256">MXCCL - Max CCL Pseudo Channel</a>
+                                        <a href="#maxmsg" class="list-group-item list-group-item-action ps-4 small" data-section="maxmsg">MAXMSG - Max RAS to RDAS Message Types</a>
+                                        <a href="#mxagbf" class="list-group-item list-group-item-action ps-4 small" data-section="mxagbf">MXAGBF - Max IEC Buffers</a>
+                                        <a href="#mxscbf" class="list-group-item list-group-item-action ps-4 small" data-section="mxscbf">MXSCBF - Max SC Buffers</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 11: Load Shedding -->
+                    <div class="accordion" id="loadShedAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="loadShedHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#loadShedCollapse" aria-expanded="false" aria-controls="loadShedCollapse">
+                                    <i class="bi bi-exclamation-octagon me-2"></i> Load Shedding
+                                </button>
+                            </h2>
+                            <div id="loadShedCollapse" class="accordion-collapse collapse" aria-labelledby="loadShedHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#mxbkbk" class="list-group-item list-group-item-action ps-4 small" data-section="mxbkbk">MXBKBK - Max Breakers per Load Shed Block</a>
+                                        <a href="#mxlsbk" class="list-group-item list-group-item-action ps-4 small" data-section="mxlsbk">MXLSBK - Max Load Shed Blocks</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 12: Scan Types -->
+                    <div class="accordion" id="scanAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="scanHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#scanCollapse" aria-expanded="false" aria-controls="scanCollapse">
+                                    <i class="bi bi-qr-code-scan me-2"></i> Scan Types
+                                </button>
+                            </h2>
+                            <div id="scanCollapse" class="accordion-collapse collapse" aria-labelledby="scanHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#nscant" class="list-group-item list-group-item-action ps-4 small" data-section="nscant">NSCANT - Max Scan Types</a>
+                                        <a href="#altset" class="list-group-item list-group-item-action ps-4 small" data-section="altset">ALTSET - Max Alternate Analog Limit Sets</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 13: CIS Specific -->
+                    <div class="accordion" id="cisAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="cisHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#cisCollapse" aria-expanded="false" aria-controls="cisCollapse">
+                                    <i class="bi bi-pc-display me-2"></i> CIS Specific
+                                </button>
+                            </h2>
+                            <div id="cisCollapse" class="accordion-collapse collapse" aria-labelledby="cisHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#wnccon" class="list-group-item list-group-item-action ps-4 small" data-section="wnccon">WNCCON - Max Dedicated Consoles</a>
+                                        <a href="#wninst" class="list-group-item list-group-item-action ps-4 small" data-section="wninst">WNINST - Max WS500 Instances per Console</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 14: ESA Specific -->
+                    <div class="accordion" id="esaSpecificAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="esaSpecificHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#esaSpecificCollapse" aria-expanded="false" aria-controls="esaSpecificCollapse">
+                                    <i class="bi bi-calculator me-2"></i> ESA Specific
+                                </button>
+                            </h2>
+                            <div id="esaSpecificCollapse" class="accordion-collapse collapse" aria-labelledby="esaSpecificHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#esfnsz" class="list-group-item list-group-item-action ps-4 small" data-section="esfnsz">ESFNSZ - ESA File Name Length</a>
+                                        <a href="#eskysz" class="list-group-item list-group-item-action ps-4 small" data-section="eskysz">ESKYSZ - ESA Account Name Key Length</a>
+                                        <a href="#esrpsz" class="list-group-item list-group-item-action ps-4 small" data-section="esrpsz">ESRPSZ - ESA Report Long Name Length</a>
+                                        <a href="#esvisiz" class="list-group-item list-group-item-action ps-4 small" data-section="esvisiz">ESVISIZ - ESA Account Name Length</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Text -->
+                <div class="mt-3 small text-muted">
+                    <i class="bi bi-info-circle"></i> SMPs size the system and are determined early in the project cycle.<br>
+                    <i class="bi bi-database"></i> All values include spares.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content Area -->
+        <div class="col-md-9 col-lg-10">
+            <div class="content-area p-3 bg-light rounded">
+                <h1 class="mb-3">@ViewData["Title"]</h1>
+
+                <!-- Document Info Bar -->
+                <div class="alert alert-secondary d-flex justify-content-between align-items-center py-2 mb-3" role="alert">
+                    <span><strong>Document:</strong> s0301500.pdf | Appendix C</span>
+                    <span><strong>Version:</strong> 6-Oct-04 (Rev. B)</span>
+                    <span><strong>System Master Parameters</strong></span>
+                </div>
+
+                <!-- Introduction -->
+                <div id="overview" class="content-section active">
+                    <div class="card mb-3">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">About System Master Parameters (SMPs)</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>System Master Parameters (SMPs) are constants used to set system options and size the system. They generally represent maximum numbers in the system, such as maximum number of RTUs, maximum number of analog points, etc.</p>
+                            <p class="mb-0"><strong>Key Characteristics:</strong></p>
+                            <ul>
+                                <li>Value reflects ultimate system size, including spares</li>
+                                <li>Determined early in the project cycle</li>
+                                <li>Not intended to change as software and database are rebuilt</li>
+                                <li>Referenced throughout the SDRM for maximum records and range checks</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Quick Reference Table - All SMPs -->
+                    <div class="card">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">All System Master Parameters - Quick Reference</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                                <table class="table table-striped table-hover">
+                                    <thead class="sticky-top bg-light">
+                                        <tr>
+                                            <th>SMP</th>
+                                            <th>Value</th>
+                                            <th>Subsystem</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>ALMCOL</td><td>128</td><td>ALL</td><td>Number of characters in a Network Manager message</td></tr>
+                                        <tr><td>ALTSET</td><td>4</td><td>RDA</td><td>Maximum number of alternate analog limit sets</td></tr>
+                                        <tr><td>COMSIZ</td><td>8</td><td>RS</td><td>Number of characters for the company name</td></tr>
+                                        <tr><td>EQPSIZ</td><td>24</td><td>DBG</td><td>Number of characters in an equipment name</td></tr>
+                                        <tr><td>ESFNSZ</td><td>32</td><td>ESA</td><td>Maximum number of characters in an ESA file name</td></tr>
+                                        <tr><td>ESKYSZ</td><td>12</td><td>ESA</td><td>Maximum number of characters in an ESA account name key</td></tr>
+                                        <tr><td>ESRPSZ</td><td>60</td><td>ESA</td><td>Maximum number of characters in an ESA report long name</td></tr>
+                                        <tr><td>ESVISIZ</td><td>SUBSIZ+SPTSIZ</td><td>ESA</td><td>Maximum number of characters in an ESA account name</td></tr>
+                                        <tr><td>LGMXBK</td><td>2</td><td>LOG</td><td>Maximum number of alternate loggers</td></tr>
+                                        <tr><td>LGMXQL</td><td>16</td><td>LOG</td><td>Maximum number of logging queues that can be specified in a logging request</td></tr>
+                                        <tr><td>MAXANA</td><td>750</td><td>DAL</td><td>Maximum number of analog points in a DAL analog scan list</td></tr>
+                                        <tr><td>MAXCON</td><td>6</td><td>SEA</td><td>Maximum number of consoles in the system</td></tr>
+                                        <tr><td>MAXCSS</td><td>8</td><td>SEA</td><td>Maximum number of Console Subsystems in the system</td></tr>
+                                        <tr><td>MAXEDB</td><td>200</td><td>ED</td><td>Maximum Number of Economic Dispatch Busses</td></tr>
+                                        <tr><td>MAXLOG</td><td>6</td><td>SEA</td><td>Maximum number of loggers in the system</td></tr>
+                                        <tr><td>MAXLQU</td><td>32</td><td>LOG</td><td>Maximum number of logging queues</td></tr>
+                                        <tr><td>MAXMMF</td><td>6</td><td>SEA</td><td>Maximum number of Man Machine Consoles in the system</td></tr>
+                                        <tr><td>MAXMSG</td><td>75</td><td>EXC</td><td>Maximum number of message types for RAS to RDAS I/O</td></tr>
+                                        <tr><td>MAXMSL</td><td>10</td><td>LOG</td><td>Maximum number of single-line logging queue tables</td></tr>
+                                        <tr><td>MAXPCP</td><td>MAXRCI*32</td><td>SEA</td><td>Maximum number of programmable channel processors (PCPs)</td></tr>
+                                        <tr><td>MAXRCI</td><td>2</td><td>SEA</td><td>Maximum number of Network Manager Communications Interfaces (RCI)</td></tr>
+                                        <tr><td>MAXRDV</td><td>1000</td><td>RDA</td><td>Maximum number of Redundant Data Values</td></tr>
+                                        <tr><td>MAXRTU</td><td>150</td><td>SEA</td><td>Maximum number of RTUs in the system</td></tr>
+                                        <tr><td>MAXSST</td><td>200</td><td>SEA</td><td>Maximum number of substations in the system</td></tr>
+                                        <tr><td>MAXSTS</td><td>750</td><td>DAL</td><td>Maximum number of status points in a DAL status scan list</td></tr>
+                                        <tr><td>MAXTRG</td><td>130</td><td>DAL</td><td>Maximum number of DAL trigger points</td></tr>
+                                        <tr><td>MAXUGR</td><td>4</td><td>APX</td><td>Maximum number of Dispatcher's Load Flow and Thermal Unit Commitment user groups</td></tr>
+                                        <tr><td>MBMXGP</td><td>256</td><td>MBD</td><td>Maximum number of mapboard test groups</td></tr>
+                                        <tr><td>MBMXPH</td><td>32</td><td>MBD</td><td>Maximum number of mapboard test phases</td></tr>
+                                        <tr><td>MBMXPT</td><td>16</td><td>MBD</td><td>Maximum unique lamp processing types</td></tr>
+                                        <tr><td>MBMXSG</td><td>32</td><td>MBD</td><td>Maximum number of lamp subgroups (consecutive lamps) per mapboard test group</td></tr>
+                                        <tr><td>MXATT1</td><td>60</td><td>DRU</td><td>Maximum number of one bit dynamic attributes</td></tr>
+                                        <tr><td>MXATT2</td><td>60</td><td>DRU</td><td>Maximum number of two bit dynamic attributes</td></tr>
+                                        <tr><td>MXATT3</td><td>30</td><td>DRU</td><td>Maximum number of three bit dynamic attributes</td></tr>
+                                        <tr><td>MXATT4</td><td>30</td><td>DRU</td><td>Maximum number of four bit dynamic attributes</td></tr>
+                                        <tr><td>MXAGBF</td><td>100</td><td>SCS</td><td>Maximum number of buffers in the Immediate Execute Control Buffers (IECBUF)</td></tr>
+                                        <tr><td>MXAPSM</td><td>16</td><td>DRU</td><td>Maximum number of conditions which can be defined for appended symbols for a point type</td></tr>
+                                        <tr><td>MXBKBK</td><td>50</td><td>LSR</td><td>Maximum number of breakers in a load shed block</td></tr>
+                                        <tr><td>MXCCL</td><td>256</td><td>EXC</td><td>Maximum CCL pseudo channel number</td></tr>
+                                        <tr><td>MXCCOV</td><td>16</td><td>DRU</td><td>Maximum number of conditions which can be defined for color code override for a point type</td></tr>
+                                        <tr><td>MXEFLS</td><td>50</td><td>ESA</td><td>Maximum number of ESA files</td></tr>
+                                        <tr><td>MXFGAT</td><td>500</td><td>OPF</td><td>Maximum number of flow gates in power system model</td></tr>
+                                        <tr><td>MXFLLW</td><td>100</td><td>ALL</td><td>Maximum number of follower points which can be defined in the system</td></tr>
+                                        <tr><td>MXLDAF</td><td>2</td><td>SEA</td><td>Maximum number of Network Manager Data Acquisition Servers</td></tr>
+                                        <tr><td>MXLDAR</td><td>500</td><td>DLF</td><td>Maximum number of load areas in power system model</td></tr>
+                                        <tr><td>MXLIOC</td><td>4</td><td>SEA</td><td>Maximum number of Local I/O Controllers (LIOCs) in the system</td></tr>
+                                        <tr><td>MXLSBK</td><td>50</td><td>LSR</td><td>Maximum number of load shed blocks</td></tr>
+                                        <tr><td>MXPPAR</td><td>50</td><td>AGC</td><td>Maximum number of Power Pool participants</td></tr>
+                                        <tr><td>MXPASP</td><td>5</td><td>INI</td><td>Maximum number of download pass programs</td></tr>
+                                        <tr><td>MXPRZN</td><td>4</td><td>AGC</td><td>Maximum number of forbidden zones</td></tr>
+                                        <tr><td>MXRANG</td><td>4</td><td>ED</td><td>Maximum number of fuel switching ranges</td></tr>
+                                        <tr><td>MXREPT</td><td>20</td><td>ESA</td><td>Maximum number of ESA reports</td></tr>
+                                        <tr><td>MXRGTX</td><td>7000</td><td>LOG</td><td>Maximum Network Manager text message index</td></tr>
+                                        <tr><td>MXSAC1</td><td>250</td><td>DRU</td><td>Maximum number of one bit status acronyms</td></tr>
+                                        <tr><td>MXSAC2</td><td>100</td><td>DRU</td><td>Maximum number of two bit status acronyms</td></tr>
+                                        <tr><td>MXSCBF</td><td>100</td><td>SCS</td><td>Maximum number of buffers in the Supervisory Control Buffers (SCBUF)</td></tr>
+                                        <tr><td>MXSLQN</td><td>64</td><td>LOG</td><td>Maximum number of single line logging queues</td></tr>
+                                        <tr><td>MXSTCH</td><td>10000</td><td>SE</td><td>Maximum number of switches/breakers that have schedules</td></tr>
+                                        <tr><td>MXSTTS</td><td>52113</td><td>RDA</td><td>Maximum number of status points in the RTDB</td></tr>
+                                        <tr><td>MXTPER</td><td>24</td><td>DBG</td><td>Maximum number of periods for voltage and BIG date data per day type</td></tr>
+                                        <tr><td>MXVARS</td><td>2000</td><td>ESA</td><td>Maximum number of variables in all history files</td></tr>
+                                        <tr><td>NALMS</td><td>1000</td><td>ALL</td><td>Maximum number of alarm directory entries</td></tr>
+                                        <tr><td>NCATAP</td><td>63</td><td>ALL</td><td>Maximum number of alarm categories including the log-only categories</td></tr>
+                                        <tr><td>NCATS</td><td>32</td><td>ALL</td><td>Maximum number of alarm categories excluding the log-only categories</td></tr>
+                                        <tr><td>NCLSS</td><td>32</td><td>ALL</td><td>Maximum number of alarm classes</td></tr>
+                                        <tr><td>NMBUFS</td><td>120</td><td>ALL</td><td>Maximum number of memory-resident alarm buffers</td></tr>
+                                        <tr><td>NPRTS</td><td>8</td><td>ALL</td><td>Maximum number of alarm priorities</td></tr>
+                                        <tr><td>NSCANT</td><td>32</td><td>RDA</td><td>Maximum number of scan types</td></tr>
+                                        <tr><td>RTUSIZ</td><td>8</td><td>DBG</td><td>Number of characters in an RTU name</td></tr>
+                                        <tr><td>SEQDSZ</td><td>24</td><td>SOE</td><td>Number of characters in an SOE device name</td></tr>
+                                        <tr><td>SPTSIZ</td><td>24</td><td>DBG</td><td>Number of characters in a point name</td></tr>
+                                        <tr><td>SUBSIZ</td><td>8</td><td>DBG</td><td>Number of characters in a substation name</td></tr>
+                                        <tr><td>WNCCON</td><td>Varies</td><td>CIS</td><td>Maximum number of dedicated (non-casual) consoles</td></tr>
+                                        <tr><td>WNINST</td><td>4</td><td>CIS</td><td>Maximum number of WS500 instances per console</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Individual sections for each SMP (dynamically shown via navigation) -->
+                <!-- System Configuration Sections -->
+                <div id="max-console" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXCON", Value = "6", Subsystem = "SEA", Description = "Maximum number of consoles in the system", Details = "Defines the ultimate number of operator consoles that can be connected to the system." })</div>
+                <div id="max-css" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXCSS", Value = "8", Subsystem = "SEA", Description = "Maximum number of Console Subsystems in the system", Details = "Console Subsystems represent logical groupings of console functionality." })</div>
+                <div id="max-mmf" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXMMF", Value = "6", Subsystem = "SEA", Description = "Maximum number of Man Machine Consoles in the system", Details = "Physical man-machine interface consoles for operator interaction." })</div>
+                <div id="max-pcp" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXPCP", Value = "MAXRCI*32", Subsystem = "SEA", Description = "Maximum number of programmable channel processors (PCPs)", Details = "Calculated as MAXRCI multiplied by 32. PCPs handle communication channel processing." })</div>
+                <div id="max-rci" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXRCI", Value = "2", Subsystem = "SEA", Description = "Maximum number of Network Manager Communications Interfaces (RCI)", Details = "RCI interfaces handle communication between system components." })</div>
+                <div id="max-lioc" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXLIOC", Value = "4", Subsystem = "SEA", Description = "Maximum number of Local I/O Controllers (LIOCs) in the system", Details = "LIOCs manage local input/output operations for the system." })</div>
+                <div id="max-ldaf" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXLDAF", Value = "2", Subsystem = "SEA", Description = "Maximum number of Network Manager Data Acquisition Servers", Details = "Servers responsible for acquiring data from various sources." })</div>
+
+                <!-- Database & Point Limits Sections -->
+                <div id="max-rtu" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXRTU", Value = "150", Subsystem = "SEA", Description = "Maximum number of RTUs in the system", Details = "Remote Terminal Units that interface with field equipment." })</div>
+                <div id="max-sst" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXSST", Value = "200", Subsystem = "SEA", Description = "Maximum number of substations in the system", Details = "Electrical substations modeled in the system." })</div>
+                <div id="max-ana" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXANA", Value = "750", Subsystem = "DAL", Description = "Maximum number of analog points in a DAL analog scan list", Details = "Analog measurements that can be included in a single scan cycle." })</div>
+                <div id="max-sts" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXSTS", Value = "750", Subsystem = "DAL", Description = "Maximum number of status points in a DAL status scan list", Details = "Status points (breaker states, etc.) that can be included in a single scan cycle." })</div>
+                <div id="max-rdv" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXRDV", Value = "1000", Subsystem = "RDA", Description = "Maximum number of Redundant Data Values", Details = "Data values that have redundancy for reliability." })</div>
+                <div id="max-stts" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXSTTS", Value = "52113", Subsystem = "RDA", Description = "Maximum number of status points in the RTDB", Details = "Total status points in the Real-Time Database." })</div>
+                <div id="max-trg" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXTRG", Value = "130", Subsystem = "DAL", Description = "Maximum number of DAL trigger points", Details = "Points that can trigger data acquisition events." })</div>
+                <div id="max-fllw" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXFLLW", Value = "100", Subsystem = "ALL", Description = "Maximum number of follower points which can be defined in the system", Details = "Points that follow or derive from other points." })</div>
+
+                <!-- Alarm System Sections -->
+                <div id="nalms" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NALMS", Value = "1000", Subsystem = "ALL", Description = "Maximum number of alarm directory entries", Details = "Total entries in the alarm directory structure." })</div>
+                <div id="ncatap" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NCATAP", Value = "63", Subsystem = "ALL", Description = "Maximum number of alarm categories including the log-only categories", Details = "Alarm categories that include those used only for logging purposes." })</div>
+                <div id="ncats" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NCATS", Value = "32", Subsystem = "ALL", Description = "Maximum number of alarm categories excluding the log-only categories", Details = "Active alarm categories that exclude log-only types." })</div>
+                <div id="nclss" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NCLSS", Value = "32", Subsystem = "ALL", Description = "Maximum number of alarm classes", Details = "Classifications for different types of alarms." })</div>
+                <div id="nmbufs" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NMBUFS", Value = "120", Subsystem = "ALL", Description = "Maximum number of memory-resident alarm buffers", Details = "Buffers in memory for temporary alarm storage." })</div>
+                <div id="nprts" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NPRTS", Value = "8", Subsystem = "ALL", Description = "Maximum number of alarm priorities", Details = "Priority levels for alarms (1-8)." })</div>
+
+                <!-- Logging System Sections -->
+                <div id="lgmxbk" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "LGMXBK", Value = "2", Subsystem = "LOG", Description = "Maximum number of alternate loggers", Details = "Backup logging destinations." })</div>
+                <div id="lgmxql" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "LGMXQL", Value = "16", Subsystem = "LOG", Description = "Maximum number of logging queues that can be specified in a logging request", Details = "Queues per individual logging operation." })</div>
+                <div id="maxlog" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXLOG", Value = "6", Subsystem = "SEA", Description = "Maximum number of loggers in the system", Details = "Total logging destinations available." })</div>
+                <div id="maxlqu" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXLQU", Value = "32", Subsystem = "LOG", Description = "Maximum number of logging queues", Details = "Total logging queues in the system." })</div>
+                <div id="maxmsl" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXMSL", Value = "10", Subsystem = "LOG", Description = "Maximum number of single-line logging queue tables", Details = "Tables for single-line log entries." })</div>
+                <div id="mxslqn" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXSLQN", Value = "64", Subsystem = "LOG", Description = "Maximum number of single line logging queues", Details = "Queues dedicated to single-line logging." })</div>
+                <div id="mxrgtx" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXRGTX", Value = "7000", Subsystem = "LOG", Description = "Maximum Network Manager text message index", Details = "Index for text messages in the logging system." })</div>
+
+                <!-- Application Limits Sections -->
+                <div id="max-edb" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXEDB", Value = "200", Subsystem = "ED", Description = "Maximum Number of Economic Dispatch Busses", Details = "Buses that can be included in Economic Dispatch calculations." })</div>
+                <div id="mxfgat" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXFGAT", Value = "500", Subsystem = "OPF", Description = "Maximum number of flow gates in power system model", Details = "Flow gates for transmission constraint monitoring." })</div>
+                <div id="mxldar" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXLDAR", Value = "500", Subsystem = "DLF", Description = "Maximum number of load areas in power system model", Details = "Areas for load aggregation in Dispatcher's Load Flow." })</div>
+                <div id="mxefls" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXEFLS", Value = "50", Subsystem = "ESA", Description = "Maximum number of ESA files", Details = "Energy Scheduling and Accounting files." })</div>
+                <div id="mxvars" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXVARS", Value = "2000", Subsystem = "ESA", Description = "Maximum number of variables in all history files", Details = "Total variables that can be stored in ESA history." })</div>
+                <div id="mxrept" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXREPT", Value = "20", Subsystem = "ESA", Description = "Maximum number of ESA reports", Details = "Predefined ESA report definitions." })</div>
+                <div id="mxppar" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXPPAR", Value = "50", Subsystem = "AGC", Description = "Maximum number of Power Pool participants", Details = "Entities participating in power pool operations." })</div>
+                <div id="mxpasp" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXPASP", Value = "5", Subsystem = "INI", Description = "Maximum number of download pass programs", Details = "Programs executed during system download." })</div>
+
+                <!-- AGC/ED Specific Sections -->
+                <div id="mxprzn" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXPRZN", Value = "4", Subsystem = "AGC", Description = "Maximum number of forbidden zones", Details = "Generator operating zones to avoid." })</div>
+                <div id="mxrang" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXRANG", Value = "4", Subsystem = "ED", Description = "Maximum number of fuel switching ranges", Details = "Ranges for fuel type switching in Economic Dispatch." })</div>
+                <div id="mxtper" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXTPER", Value = "24", Subsystem = "DBG", Description = "Maximum number of periods for voltage and BIG date data per day type", Details = "Time periods for scheduling data." })</div>
+                <div id="mxstch" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXSTCH", Value = "10000", Subsystem = "SE", Description = "Maximum number of switches/breakers that have schedules", Details = "Switches with predefined schedules." })</div>
+
+                <!-- Display & Naming Sections -->
+                <div id="almcol" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "ALMCOL", Value = "128", Subsystem = "ALL", Description = "Number of characters in a Network Manager message", Details = "Maximum length of system messages." })</div>
+                <div id="comsiz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "COMSIZ", Value = "8", Subsystem = "RS", Description = "Number of characters for the company name", Details = "Length of company name fields." })</div>
+                <div id="eqpsiz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "EQPSIZ", Value = "24", Subsystem = "DBG", Description = "Number of characters in an equipment name", Details = "Maximum equipment name length." })</div>
+                <div id="rtusiz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "RTUSIZ", Value = "8", Subsystem = "DBG", Description = "Number of characters in an RTU name", Details = "RTU identifier length." })</div>
+                <div id="subsiz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "SUBSIZ", Value = "8", Subsystem = "DBG", Description = "Number of characters in a substation name", Details = "Substation identifier length." })</div>
+                <div id="sptsiz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "SPTSIZ", Value = "24", Subsystem = "DBG", Description = "Number of characters in a point name", Details = "Point name length (analog, status, etc.)." })</div>
+                <div id="seqdsz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "SEQDSZ", Value = "24", Subsystem = "SOE", Description = "Number of characters in an SOE device name", Details = "Sequence of Events device name length." })</div>
+
+                <!-- Mapboard Sections -->
+                <div id="mbmxgp" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MBMXGP", Value = "256", Subsystem = "MBD", Description = "Maximum number of mapboard test groups", Details = "Groups for mapboard testing." })</div>
+                <div id="mbmxph" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MBMXPH", Value = "32", Subsystem = "MBD", Description = "Maximum number of mapboard test phases", Details = "Phases in mapboard testing." })</div>
+                <div id="mbmxpt" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MBMXPT", Value = "16", Subsystem = "MBD", Description = "Maximum unique lamp processing types", Details = "Types of lamp processing for mapboard displays." })</div>
+                <div id="mbmxsg" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MBMXSG", Value = "32", Subsystem = "MBD", Description = "Maximum number of lamp subgroups (consecutive lamps) per mapboard test group", Details = "Lamp groupings for testing." })</div>
+
+                <!-- Dynamic Attributes Sections -->
+                <div id="mxatt1" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXATT1", Value = "60", Subsystem = "DRU", Description = "Maximum number of one bit dynamic attributes", Details = "Single-bit dynamic display attributes." })</div>
+                <div id="mxatt2" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXATT2", Value = "60", Subsystem = "DRU", Description = "Maximum number of two bit dynamic attributes", Details = "Two-bit dynamic display attributes." })</div>
+                <div id="mxatt3" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXATT3", Value = "30", Subsystem = "DRU", Description = "Maximum number of three bit dynamic attributes", Details = "Three-bit dynamic display attributes." })</div>
+                <div id="mxatt4" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXATT4", Value = "30", Subsystem = "DRU", Description = "Maximum number of four bit dynamic attributes", Details = "Four-bit dynamic display attributes." })</div>
+                <div id="mxapsm" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXAPSM", Value = "16", Subsystem = "DRU", Description = "Maximum number of conditions which can be defined for appended symbols for a point type", Details = "Conditions for appended symbol display." })</div>
+                <div id="mxccov" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXCCOV", Value = "16", Subsystem = "DRU", Description = "Maximum number of conditions which can be defined for color code override for a point type", Details = "Conditions for color override on displays." })</div>
+                <div id="mxsac1" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXSAC1", Value = "250", Subsystem = "DRU", Description = "Maximum number of one bit status acronyms", Details = "Acronyms for single-bit status points." })</div>
+                <div id="mxsac2" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXSAC2", Value = "100", Subsystem = "DRU", Description = "Maximum number of two bit status acronyms", Details = "Acronyms for two-bit status points." })</div>
+
+                <!-- Communications Sections -->
+                <div id="mxcc256" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXCCL", Value = "256", Subsystem = "EXC", Description = "Maximum CCL pseudo channel number", Details = "Channel number limit for CCL communications." })</div>
+                <div id="maxmsg" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MAXMSG", Value = "75", Subsystem = "EXC", Description = "Maximum number of message types for RAS to RDAS I/O", Details = "Message types for RAS-RDAS communication." })</div>
+                <div id="mxagbf" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXAGBF", Value = "100", Subsystem = "SCS", Description = "Maximum number of buffers in the Immediate Execute Control Buffers (IECBUF)", Details = "Buffers for immediate command execution." })</div>
+                <div id="mxscbf" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXSCBF", Value = "100", Subsystem = "SCS", Description = "Maximum number of buffers in the Supervisory Control Buffers (SCBUF)", Details = "Buffers for supervisory control operations." })</div>
+
+                <!-- Load Shedding Sections -->
+                <div id="mxbkbk" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXBKBK", Value = "50", Subsystem = "LSR", Description = "Maximum number of breakers in a load shed block", Details = "Breakers per load shedding group." })</div>
+                <div id="mxlsbk" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "MXLSBK", Value = "50", Subsystem = "LSR", Description = "Maximum number of load shed blocks", Details = "Total load shedding groups." })</div>
+
+                <!-- Scan Types Sections -->
+                <div id="nscant" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "NSCANT", Value = "32", Subsystem = "RDA", Description = "Maximum number of scan types", Details = "Different data acquisition scan types." })</div>
+                <div id="altset" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "ALTSET", Value = "4", Subsystem = "RDA", Description = "Maximum number of alternate analog limit sets", Details = "Alternate limit sets for analog points." })</div>
+
+                <!-- CIS Specific Sections -->
+                <div id="wnccon" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "WNCCON", Value = "Varies by project", Subsystem = "CIS", Description = "Maximum number of dedicated (non-casual) consoles", Details = "Project-specific value for dedicated CIS consoles." })</div>
+                <div id="wninst" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "WNINST", Value = "4", Subsystem = "CIS", Description = "Maximum number of WS500 instances per console", Details = "WS500 application instances per console." })</div>
+
+                <!-- ESA Specific Sections -->
+                <div id="esfnsz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "ESFNSZ", Value = "32", Subsystem = "ESA", Description = "Maximum number of characters in an ESA file name", Details = "ESA file name length limit." })</div>
+                <div id="eskysz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "ESKYSZ", Value = "12", Subsystem = "ESA", Description = "Maximum number of characters in an ESA account name key", Details = "Key field length for ESA accounts." })</div>
+                <div id="esrpsz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "ESRPSZ", Value = "60", Subsystem = "ESA", Description = "Maximum number of characters in an ESA report long name", Details = "Long name length for ESA reports." })</div>
+                <div id="esvisiz" class="content-section">@await Html.PartialAsync("_SMPDetail", new SMPDetail { Name = "ESVISIZ", Value = "SUBSIZ+SPTSIZ", Subsystem = "ESA", Description = "Maximum number of characters in an ESA account name", Details = "Combined substation and point name length for ESA accounts." })</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Content Modal -->
+<div class="modal fade" id="pdfContentModal" tabindex="-1" aria-labelledby="pdfContentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-id" id="pdfContentModalLabel">
+                    <i class="bi bi-file-pdf me-2"></i>PDF Documentation: <span id="parameterName"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="pdfLoadingSpinner" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Searching PDF documentation...</p>
+                </div>
+                <div id="pdfContentDisplay">
+                    <!-- PDF content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <div id="resultNavigation" style="display: none;">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="prevResult" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                    <span class="mx-3" id="resultCounter">Result <span id="currentResult">1</span> of <span id="totalResults">1</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="nextResult">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-secondary ms-auto" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Section Navigation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('#smpSidebarNav a');
+        const sections = document.querySelectorAll('.content-section');
+
+        // Function to show selected section and hide others
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active state in sidebar
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`#smpSidebarNav a[data-section="${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Add click handlers to all sidebar links
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1); // Remove # from href
+                showSection(sectionId);
+                
+                // If this is inside an accordion, don't propagate to accordion toggle
+                e.stopPropagation();
+            });
+        });
+
+        // Show overview by default (the quick reference table)
+        showSection('overview');
+
+        // Make all parameter names in tables clickable
+        const parameterElements = document.querySelectorAll('table tbody tr td:first-child strong');
+        parameterElements.forEach(element => {
+            element.style.cursor = 'pointer';
+            element.style.color = '#0d6efd';
+            element.style.textDecoration = 'underline';
+            element.setAttribute('title', 'Click to view PDF documentation');
+            
+            element.addEventListener('click', function() {
+                const paramName = this.textContent.trim();
+                searchPdfForParameter(paramName);
+            });
+        });
+    });
+
+    // Global variable to store search results
+    let searchResults = [];
+    let currentResultIndex = 0;
+
+    // Function to search PDF for parameter documentation
+    function searchPdfForParameter(paramName) {
+        const modal = new bootstrap.Modal(document.getElementById('pdfContentModal'));
+        const modalTitle = document.getElementById('parameterName');
+        const loadingSpinner = document.getElementById('pdfLoadingSpinner');
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        const resultNav = document.getElementById('resultNavigation');
+        
+        // Reset results
+        searchResults = [];
+        currentResultIndex = 0;
+        
+        // Set parameter name in modal title
+        modalTitle.textContent = paramName;
+        
+        // Show modal with loading spinner
+        loadingSpinner.style.display = 'block';
+        contentDisplay.style.display = 'none';
+        contentDisplay.innerHTML = '';
+        resultNav.style.display = 'none';
+        modal.show();
+        
+        // Make AJAX call to search PDF
+        fetch('/SMP/SearchPdf', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                parameter: paramName,
+                pdfPath: '/pdf/s0301500.pdf'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            
+            if (data.success && data.results && data.results.length > 0) {
+                searchResults = data.results;
+                currentResultIndex = 0;
+                
+                // Show navigation if more than one result
+                if (searchResults.length > 1) {
+                    resultNav.style.display = 'block';
+                    document.getElementById('totalResults').textContent = searchResults.length;
+                }
+                
+                // Display first result
+                displayResult(0);
+            } else {
+                contentDisplay.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Not Found:</strong> No documentation found for parameter "${paramName}" in the PDF.
+                    </div>
+                    <p>The parameter may be documented elsewhere or under a different name.</p>
+                `;
+            }
+        })
+        .catch(error => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            contentDisplay.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle me-2"></i>
+                    <strong>Error:</strong> Failed to search PDF documentation.
+                </div>
+                <p>Please try again later or contact support.</p>
+            `;
+            console.error('PDF search error:', error);
+        });
+    }
+
+    // Function to display a specific result
+    function displayResult(index) {
+        if (index < 0 || index >= searchResults.length) return;
+        
+        currentResultIndex = index;
+        const result = searchResults[index];
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        
+        contentDisplay.innerHTML = `
+            <div class="alert alert-info">
+                <strong>Found in PDF:</strong> ${result.fileName}
+                <br><strong>Page:</strong> ${result.pageNumber}
+                ${searchResults.length > 1 ? `<br><span class="badge bg-primary">Result ${index + 1} of ${searchResults.length}</span>` : ''}
+            </div>
+            <div class="pdf-content">
+                <pre style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif;">${escapeHtml(result.content)}</pre>
+            </div>
+        `;
+        
+        // Update navigation buttons
+        document.getElementById('currentResult').textContent = index + 1;
+        document.getElementById('prevResult').disabled = (index === 0);
+        document.getElementById('nextResult').disabled = (index === searchResults.length - 1);
+    }
+
+    // Add event listeners for navigation buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('prevResult').addEventListener('click', function() {
+            if (currentResultIndex > 0) {
+                displayResult(currentResultIndex - 1);
+            }
+        });
+        
+        document.getElementById('nextResult').addEventListener('click', function() {
+            if (currentResultIndex < searchResults.length - 1) {
+                displayResult(currentResultIndex + 1);
+            }
+        });
+    });
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+
+
+<style>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    /* Sidebar styling */
+    .sidebar {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar .list-group-item {
+        border-left: none;
+        border-right: none;
+        cursor: pointer;
+    }
+
+    .sidebar .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .sidebar .accordion-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .sidebar .accordion-button:not(.collapsed) {
+        background-color: #e7f1ff;
+    }
+
+    /* Content area styling */
+    .content-area {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .content-section {
+        display: none;
+    }
+
+    .content-section.active {
+        display: block;
+    }
+
+    /* Card header styling */
+    .card-header h5 {
+        margin-bottom: 0;
+    }
+
+    /* Table styling */
+    table {
+        font-size: 0.9rem;
+    }
+
+    .table td, .table th {
+        padding: 0.5rem;
+    }
+
+    /* Clickable parameter names */
+    table tbody tr td:first-child strong {
+        transition: all 0.2s ease;
+    }
+
+    table tbody tr td:first-child strong:hover {
+        color: #0a58ca !important;
+        text-decoration: underline !important;
+        background-color: #f8f9fa;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    /* PDF Modal styling */
+    #pdfContentModal .modal-body {
+        max-height: 70vh;
+    }
+
+    .pdf-content {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .pdf-content pre {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #e9ecef;
+        line-height: 1.6;
+    }
+
+    /* Result navigation styling */
+    #resultCounter {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    #resultNavigation button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    #resultNavigation .btn {
+        min-width: 100px;
+    }
+
+    /* Sticky table header */
+    .sticky-top {
+        top: 0;
+        z-index: 10;
+    }
+
+</style>

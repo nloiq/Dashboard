@@ -1,0 +1,215 @@
+﻿@using Dashboard.Controllers
+@using Dashboard.ViewModels.Users
+@model PaginatedList<UserViewModels>
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["User Management"];
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center bg-transparent">
+            <h5 class="m-0 font-weight-bold text-primary">
+                <i class="fas fa-users me-2"></i>@ViewData["Title"]
+            </h5>
+            <div>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus-circle me-2"></i>@Localizer["Create New User"]
+                </a>
+                <a asp-action="Roles" class="btn btn-info ms-2">
+                    <i class="fas fa-shield-alt me-2"></i>@Localizer["Manage Roles"]
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Search Form -->
+            <form asp-action="Index" method="get" class="mb-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="searchString" value="@ViewData["CurrentFilter"]"
+                                   placeholder="@Localizer["Search by name or email..."]">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Users Table -->
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>
+                                <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]"
+                                   asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none">
+                                    @Localizer["Name"]
+                                    <i class="fas fa-sort ms-1"></i>
+                                </a>
+                            </th>
+                            <th>
+                                <a asp-action="Index" asp-route-sortOrder="@ViewData["EmailSortParm"]"
+                                   asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none">
+                                    @Localizer["Email"]
+                                    <i class="fas fa-sort ms-1"></i>
+                                </a>
+                            </th>
+                            <th>@Localizer["Phone"]</th>
+                            <th>@Localizer["Roles"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th>
+                                <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParm"]"
+                                   asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none">
+                                    @Localizer["Created"]
+                                    <i class="fas fa-sort ms-1"></i>
+                                </a>
+                            </th>
+                            <th>@Localizer["Last Login"]</th>
+                            <th class="text-center">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2">
+                                            <span class="initials">@user.FirstName?.Substring(0, 1)@user.LastName?.Substring(0, 1)</span>
+                                        </div>
+                                        @user.FirstName @user.LastName
+                                    </div>
+                                </td>
+                                <td>@user.Email</td>
+                                <td>@(user.PhoneNumber ?? "-")</td>
+                                <td>
+                                    @foreach (var role in user.Roles)
+                                    {
+                                        <span class="badge bg-info me-1">@role</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (user.IsActive)
+                                    {
+                                        <span class="badge bg-success">@Localizer["Active"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@Localizer["Inactive"]</span>
+                                    }
+                                </td>
+                                <td>@(user.CreatedAt?.ToString("yyyy-MM-dd") ?? "-")</td>
+                                <td>@(user.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@user.Id" class="btn btn-sm btn-info" title="@Localizer["Details"]">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-warning" title="@Localizer["Edit"]">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="ChangePassword" asp-route-id="@user.Id" class="btn btn-sm btn-secondary" title="@Localizer["Change Password"]">
+                                            <i class="fas fa-key"></i>
+                                        </a>
+                                        <form asp-action="ToggleStatus" asp-route-id="@user.Id" method="post" class="d-inline">
+                                            @if (user.IsActive)
+                                            {
+                                                <button type="submit" class="btn btn-sm btn-warning" title="@Localizer["Deactivate"]"
+                                                        onclick="return confirm('@Localizer["Are you sure you want to deactivate this user?"]')">
+                                                    <i class="fas fa-ban"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-sm btn-success" title="@Localizer["Activate"]"
+                                                        onclick="return confirm('@Localizer["Are you sure you want to activate this user?"]')">
+                                                    <i class="fas fa-check-circle"></i>
+                                                </button>
+                                            }
+                                        </form>
+                                        <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-sm btn-danger" title="@Localizer["Delete"]">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            @{
+                var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+                var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+            }
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <div>
+                    @Localizer["Page"] @Model.PageIndex @Localizer["of"] @Model.TotalPages
+                </div>
+                <div>
+                    <a asp-action="Index"
+                       asp-route-sortOrder="@ViewData["CurrentSort"]"
+                       asp-route-pageNumber="@(Model.PageIndex - 1)"
+                       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                       class="btn btn-outline-primary @prevDisabled">
+                        <i class="fas fa-chevron-left me-1"></i> @Localizer["Previous"]
+                    </a>
+                    <a asp-action="Index"
+                       asp-route-sortOrder="@ViewData["CurrentSort"]"
+                       asp-route-pageNumber="@(Model.PageIndex + 1)"
+                       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                       class="btn btn-outline-primary @nextDisabled">
+                        @Localizer["Next"] <i class="fas fa-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-circle {
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .initials {
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .btn-group .btn {
+        margin: 0 2px;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>

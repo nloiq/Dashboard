@@ -1,0 +1,404 @@
+@model Dashboard.ViewModels.SE.SETuningGuideModel
+@{
+    ViewData["Title"] = "State Estimation (SE) Tuning Guide";
+}
+
+<!--
+    ======================================================================
+    STATE ESTIMATION TUNING GUIDE - RAZOR PAGE (CONCEPTUAL)
+    ======================================================================
+    Description: This page serves as an interactive control center and
+                 reference for tuning the State Estimation (SE) function,
+                 based on the {OCO} Network Manager Tuning Guide.
+
+    Document Reference: s4850002_se_tuning.doc
+
+    Integration Notes:
+    - Model Properties (e.g., Model.GlobalParams) would be populated by
+      fetching data from your application's database/data structures
+      (e.g., APANMC, APSESC, AMFLTM tables).
+    - "Update" buttons would trigger POST handlers that save changes back
+      to the database.
+    - This view focuses on displaying key parameters and guidance.
+-->
+
+<!-- Main Container with Tabs for Navigation -->
+<div class="container-fluid mt-3">
+    <h1 class="mb-3">@ViewData["Title"]</h1>
+
+    <!-- Document Info Bar -->
+    <div class="alert alert-secondary d-flex justify-content-between align-items-center" role="alert">
+        <span><strong>Document:</strong> s4850002_se_tuning.doc (Release 2003, Rev. A)</span>
+        <span><strong>Proprietary:</strong> {OCO} Inc.</span>
+        <span><strong>Status:</strong> <span class="badge bg-warning text-dark">Tuning in Progress</span></span>
+    </div>
+
+    <!-- Tab Navigation -->
+    <ul class="nav nav-tabs" id="seTuningTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab" aria-controls="overview" aria-selected="true">1. Overview & Phases</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="global-tab" data-bs-toggle="tab" data-bs-target="#global" type="button" role="tab" aria-controls="global" aria-selected="false">2. Global Parameters</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="troubleshoot-tab" data-bs-toggle="tab" data-bs-target="#troubleshoot" type="button" role="tab" aria-controls="troubleshoot" aria-selected="false">3. Troubleshooting Alarms</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="displays-tab" data-bs-toggle="tab" data-bs-target="#displays" type="button" role="tab" aria-controls="displays" aria-selected="false">4. Tuning Displays</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="steps-tab" data-bs-toggle="tab" data-bs-target="#steps" type="button" role="tab" aria-controls="steps" aria-selected="false">5. Step-by-Step Tuning</button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content p-3 border border-top-0 bg-light" id="seTuningTabContent">
+
+        <!-- *************** TAB 1: OVERVIEW & PHASES *************** -->
+        <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+            <h2>Introduction & Tuning Phases</h2>
+            <p>SE tuning is an iterative process to bring up the State Estimation function with real-time data. The process is broken down into three main phases:</p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">Phase 1: Initial Bring-up</div>
+                        <div class="card-body">
+                            <p class="card-text"><small>Bring up SE with the latest database. Tune gross error detection. On-the-job training for customer personnel.</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">Phase 2: Systematic Tuning</div>
+                        <div class="card-body">
+                            <p class="card-text"><small>Conducted by the Customer. Systematic tuning of all SE control parameters for all possible power system conditions. Allocation files are smoothed.</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">Phase 3: System-wide Checkout</div>
+                        <div class="card-body">
+                            <p class="card-text"><small>Conducted by {OCO}. System-wide checkout of interfaces between SE and other power applications (DLF, CA, etc.).</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <h4 class="mt-3">Pre-Tuning Checklist</h4>
+            <ul>
+                <li><input type="checkbox" /> Source Data (SDBGEN) processed without errors.</li>
+                <li><input type="checkbox" /> One-line and application displays translated.</li>
+                <li><input type="checkbox" /> Sufficient RTUs are operational for observability.</li>
+                <li><input type="checkbox" /> System cutover complete: Data acquisition is scanning.</li>
+            </ul>
+            <p class="text-muted"><i>Refer to Sections 1.1 - 1.3 of the source document.</i></p>
+        </div>
+
+        <!-- *************** TAB 2: GLOBAL PARAMETERS *************** -->
+        <div class="tab-pane fade" id="global" role="tabpanel" aria-labelledby="global-tab">
+            <h2>Global Tuning Parameters</h2>
+            <p>These parameters control the core SE functions: pre-processing, solution convergence, and gross error detection.</p>
+
+            <!-- Card for Pre-Processing Parameters -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5>Pre-Processing (RTDBIF, BDPROC) - Ref: APANMC, AMFLTM</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="MEMPYS" class="form-label">MEMPYS (Error Multiplier for Load Change)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" step="0.1" class="form-control" id="MEMPYS" value="@Model.GlobalParams?.MEMPYS" />
+                                <button class="btn btn-outline-primary" type="button">Update</button>
+                            </div>
+                            <small class="text-muted">Multiplied by AERROR to detect significant load changes. (Doc: 3.2.3)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="MXSCYC" class="form-label">MXSCYC (Required Steady-State Cycles)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" class="form-control" id="MXSCYC" value="@Model.GlobalParams?.MXSCYC" />
+                                <button class="btn btn-outline-primary" type="button">Update</button>
+                            </div>
+                            <small class="text-muted">Number of cycles without a load change to declare steady-state. (Doc: 3.2.5)</small>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="AMSCT" class="form-label">AMSCT (Out-of-Service Error Multiplier)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" step="0.1" class="form-control" id="AMSCT" value="@Model.GlobalParams?.AMSCT" />
+                                <button class="btn btn-outline-primary" type="button">Update</button>
+                            </div>
+                            <small class="text-muted">For out-of-service equip, measurement must be < AMSCT * AERROR to be considered zero. (Doc: 4.2)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ALSCNT" class="form-label">ALSCNT (In-Service Error Multiplier)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" step="0.1" class="form-control" id="ALSCNT" value="@Model.GlobalParams?.ALSCNT" />
+                                <button class="btn btn-outline-primary" type="button">Update</button>
+                            </div>
+                            <small class="text-muted">For in-service equipment, to detect if flow is significantly zero. (Doc: 4.2)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card for Solution Convergence Parameters -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5>Solution Convergence (SDSOLN) - Ref: APSESC</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for="PTOL" class="form-label">PTOL (Internal MW Tolerance)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" step="0.001" class="form-control" id="PTOL" value="@Model.ConvergenceParams?.PTOL" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="QTOL" class="form-label">QTOL (Internal MVAR Tolerance)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" step="0.001" class="form-control" id="QTOL" value="@Model.ConvergenceParams?.QTOL" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="ITRLIM" class="form-label">ITRLIM (Max Iterations)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" class="form-control" id="ITRLIM" value="@Model.ConvergenceParams?.ITRLIM" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="DVLIM" class="form-label">DVLIM (Voltage Magnitude Change)</label>
+                            <div class="input-group mb-2">
+                                <input type="number" step="0.01" class="form-control" id="DVLIM" value="@Model.ConvergenceParams?.DVLIM" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card for Gross Error Detection Parameters -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5>Gross Error Detection (SDGMDA) - Ref: APSESC</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="CHITE" class="form-label">CHITE (Chi-Square Threshold Factor)</label>
+                            <div class="input-group mb-2">
+                            <input type="number" step="0.001" class="form-control" id="PTOL" value="@Model.ConvergenceParams?.PTOL" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="TCHEK" class="form-label">TCHEK (Student T Threshold)</label>
+                            <div class="input-group mb-2">
+                               <input type="number" step="0.001" class="form-control" id="CHITE" value="@Model.GrossErrorParams?.CHITE" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="NSIGMA" class="form-label">NSIGMA (Reactivation Deadband)</label>
+                            <div class="input-group mb-2">
+                              <input type="number" step="0.1" class="form-control" id="MEMPYS" value="@Model.GlobalParams?.MEMPYS" />
+                                <button class="btn btn-outline-primary btn-sm">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- *************** TAB 3: TROUBLESHOOTING ALARMS *************** -->
+        <div class="tab-pane fade" id="troubleshoot" role="tabpanel" aria-labelledby="troubleshoot-tab">
+            <h2>Troubleshooting Guide for SE Alarm Messages</h2>
+            <p>Select an alarm category or search for a specific message.</p>
+            <input class="form-control mb-3" id="alarmSearch" type="text" placeholder="Search Alarm Messages..." />
+
+            <!-- Accordion for Alarm Categories (Chapter 12) -->
+            <div class="accordion" id="alarmAccordion">
+                <!-- RTDBIF Alarms -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            12.1 Real-Time Database Interface (RTDBIF) Alarms
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#alarmAccordion">
+                        <div class="accordion-body">
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <strong>SE NOT RUN: NO STEADY STATE</strong>
+                                    <p class="mb-0 text-muted">Cause: RTDBIF could not find a steady-state set of A/D measurements within MXECYC cycles. Tune MEMPYS, MXSCYC, or individual AERROR.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>RTDB FETCH FOR A/D IN ERR: n</strong>
+                                    <p class="mb-0 text-muted">Cause: Error fetching data from RTDB. Check RTU, point definition, and communication links.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bad Data Detector Alarms -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            12.2 Bad Data Detector (BDPROC) Alarms
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#alarmAccordion">
+                        <div class="accordion-body">
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <strong>IN-SERVICE EQUIPMENT [name] HAS [value] MW FLOW</strong>
+                                    <p class="mb-0 text-muted">Cause: Equipment is in-service but flow is near zero. Check status (SSP), measurement error (AERROR), or ALSCNT multiplier.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>OUT-OF-SERVICE BUS [name] HAS [value] KV</strong>
+                                    <p class="mb-0 text-muted">Cause: Bus is out-of-service but has voltage. Check breaker statuses or adjust AMSCT multiplier.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>CIRCUIT [name] LOSS [value] MW > LIMIT [value]</strong>
+                                    <p class="mb-0 text-muted">Cause: MW loss > PDELTA. Check terminal measurements or increase the reasonability limit PDELTA.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Solution/Gross Error Alarms -->
+                 <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            12.3 - 12.4 Solution & Gross Error Alarms
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#alarmAccordion">
+                        <div class="accordion-body">
+                            <ul class="list-group">
+                                 <li class="list-group-item">
+                                    <strong>GROSS MEAS ERR DETECTED : [type]</strong>
+                                    <p class="mb-0 text-muted">A measurement has been rejected. Check the measurement and its associated equipment. May require tuning measurement error (SIGMA).</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>SE EXCEEDED ITERATION LIM : [n] : [p]</strong>
+                                    <p class="mb-0 text-muted">Solution did not converge. Check the bus with largest mismatch (B_SEBUSMIS). Consider adjusting PTOL, QTOL, or ITRLIM.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- *************** TAB 4: TUNING DISPLAYS (REFERENCE) *************** -->
+        <div class="tab-pane fade" id="displays" role="tabpanel" aria-labelledby="displays-tab">
+            <h2>SE Tuning Displays (Appendix B)</h2>
+            <p>These are the primary displays referenced in the guide for viewing and modifying tuning data.</p>
+            <table class="table table-sm table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Display ID</th>
+                        <th>Display Name</th>
+                        <th>Description / Key Parameters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>B_RTDATA</td><td>Analog Measurement Data</td><td>AERROR (Measurement Error), ALPHA, IMTYPE (Measurement Type)</td></tr>
+                    <tr><td>B_SEPREP</td><td>SE Tuning for Pre-processing</td><td>MEMPYS, MXSCYC, AMSCT, ALSCNT, BRFAC, BDFAC</td></tr>
+                    <tr><td>B_SESOLN</td><td>SE Tuning for Solution Convergence</td><td>PTOL, QTOL, ITRLIM, DVLIM, TAPFLG, BIGDOR</td></tr>
+                    <tr><td>B_SEGROS</td><td>SE Tuning for Gross Error Detection</td><td>CHITE, TCHEK, NSIGMA, REDNTH, DORMAN</td></tr>
+                    <tr><td>B_SEEBIG</td><td>Bus Injection Generation Point Parameters</td><td>PMEAS, QMEAS, BGPGME (SIGMA P), BGQGME (SIGMA Q)</td></tr>
+                    <tr><td>B_SECIRM</td><td>Circuit Measurement Sigma</td><td>FCPMER (From MW Sigma), FCQMER (From MVAR Sigma)</td></tr>
+                    <tr><td>B_SELFBR</td><td>Load Flow Bus Measurement Sigma</td><td>BKVMER (Voltage Sigma), BPGMER (Generation MW Sigma)</td></tr>
+                    <tr><td>B_SEBUSMIS</td><td>Bus Injection Mismatch Summary</td><td>Displays buses with largest MW/MVAR mismatches for debugging divergence.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- *************** TAB 5: STEP-BY-STEP TUNING *************** -->
+        <div class="tab-pane fade" id="steps" role="tabpanel" aria-labelledby="steps-tab">
+            <h2>Step-by-Step Tuning Process</h2>
+            <p>Based on Section 1.4 (State Estimation Tuning Steps) and Section 7 (Adjustment for Solution Convergence).</p>
+            <div class="list-group">
+                <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 1: Confidence Test</h5>
+                        <small>Initial</small>
+                    </div>
+                    <p class="mb-1">Execute SE with simulated data from a load flow solution to ensure programs and database are integrated correctly.</p>
+                </div>
+                <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 2: Review Standard Deviations (SIGMA)</h5>
+                        <small>Database Check</small>
+                    </div>
+                    <p class="mb-1">Ensure reliable measurements (gen MW) have small SIGMA. Pseudo measurements should have larger SIGMA. (Ref: B_RTDATA)</p>
+                </div>
+                <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 3: Isolate External Areas</h5>
+                        <small>Initial Execution</small>
+                    </div>
+                    <p class="mb-1">Disable use of external telemetered values and voltage regulation to prevent corruption from external model errors.</p>
+                </div>
+                 <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 4: Run SE & Check Preprocessor Alarms</h5>
+                        <small>Fix Obvious Errors</small>
+                    </div>
+                    <p class="mb-1">Execute SE and check alarms from BDPROC (e.g., energized equip with zero flow). Fix RTU/database issues. (Ref: Troubleshooting Tab)</p>
+                </div>
+                <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 5: Increase Tolerances for Initial Solution</h5>
+                        <small>Get First Solution</small>
+                    </div>
+                    <p class="mb-1">Increase PTOL, QTOL, CHITE, and measurement error multipliers to help SE obtain an initial, albeit rough, solution. (Ref: Global Params Tab)</p>
+                </div>
+                <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 6: Analyze Bad Data</h5>
+                        <small>Iterative Improvement</small>
+                    </div>
+                    <p class="mb-1">Check the Bad Data Summary. Starting with the largest residual, investigate and fix meter definitions, topology, and model parameters.</p>
+                </div>
+                 <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 7: Reduce Tolerances & Repeat</h5>
+                        <small>Iterative Improvement</small>
+                    </div>
+                    <p class="mb-1">Gradually reduce PTOL, QTOL, CHITE back to normal values, repeating Step 6 until all major errors are fixed.</p>
+                </div>
+                 <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Step 8-12: Final Integration</h5>
+                        <small>Completion</small>
+                    </div>
+                    <p class="mb-1">Restore load distribution factors, enable external areas, and inspect results for negative loads or "perfect bus" injection errors.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: Add some custom styling -->
+<style>
+    .card-header h5 {
+        margin-bottom: 0;
+    }
+    .nav-tabs .nav-link {
+        font-weight: 500;
+    }
+    .tab-content {
+        min-height: 400px;
+    }
+</style>

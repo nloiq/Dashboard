@@ -1,0 +1,489 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["System Architecture"];
+}
+
+<!-- CDN Links -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    .nav-menu {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        margin: 20px 0 40px;
+    }
+    .nav-item {
+        padding: 12px 24px; background: white; border-radius: 30px;
+        text-decoration: none; color: #003a70; font-weight: 500;
+        transition: all 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item:hover, .nav-item.active {
+        background: #003a70; color: white; transform: translateY(-2px);
+    }
+    
+    .page-header {
+        background: linear-gradient(135deg, #003a70 0%, #002244 100%);
+        color: white; padding: 40px; border-radius: 20px; margin-bottom: 40px;
+    }
+    .page-header h1 { font-size: 2.8em; margin-bottom: 10px; }
+    
+    .section {
+        background: white; border-radius: 20px; padding: 30px;
+        margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+        color: #003a70; border-bottom: 3px solid #e0e7f0;
+        padding-bottom: 15px; margin-bottom: 25px;
+    }
+    
+    .grid-2 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .grid-3 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .architecture-layer {
+        background: #f8faff;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 15px 0;
+        border-left: 5px solid #003a70;
+    }
+    
+    .layer-1 { border-left-color: #003a70; }
+    .layer-2 { border-left-color: #28a745; }
+    .layer-3 { border-left-color: #ffc107; }
+    .layer-4 { border-left-color: #dc3545; }
+    
+    .integration-box {
+        background: #1a2634;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        min-width: 150px;
+    }
+    
+    .flow-arrow {
+        font-size: 2em;
+        color: #003a70;
+        margin: 0 15px;
+    }
+    
+    .badge {
+        display: inline-block; background: #003a70; color: white;
+        padding: 5px 15px; border-radius: 20px; font-size: 0.8em; margin: 2px;
+    }
+    
+    .footer {
+        text-align: center; padding: 40px; color: #666;
+        border-top: 1px solid #ddd; margin-top: 50px;
+    }
+    
+    .diagram-container {
+        background: #f0f4f8;
+        padding: 40px;
+        border-radius: 20px;
+        margin: 30px 0;
+        overflow-x: auto;
+    }
+    
+    .server-rack {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .server {
+        background: #2c3e50;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        text-align: center;
+        border-bottom: 5px solid #003a70;
+    }
+    .server i { font-size: 2em; margin-bottom: 10px; }
+    
+    .database-icon {
+        background: #003a70;
+        color: white;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        margin: 0 auto 15px;
+    }
+    
+    .stat-value {
+        font-size: 2em; font-weight: 700; color: #003a70;
+    }
+</style>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="@Url.Action("Index", "Home")" class="nav-item">Home</a>
+       <a href="@Url.Action("AGC", "Home")" class="nav-item active">Generation Control</a>
+        <a href="@Url.Action("Scheduling", "Home")" class="nav-item">Scheduling</a>
+        <a href="@Url.Action("Network", "Home")" class="nav-item">Network Apps</a>
+        <a href="@Url.Action("DTS", "Home")" class="nav-item">Training Simulator</a>
+        <a href="@Url.Action("Architecture", "Home")" class="nav-item active">Architecture</a>
+        <a href="@Url.Action("CaseStudies", "Home")" class="nav-item">Case Studies</a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-sitemap"></i> System Architecture</h1>
+        <p>Three-Tier Architecture | Multi-User | Scalable | High Availability</p>
+    </div>
+
+    <!-- Three-Tier Overview -->
+    <div class="section">
+        <h2><i class="fas fa-layer-group"></i> Three-Tier Architecture</h2>
+        
+        <div style="display: flex; justify-content: space-around; align-items: stretch; margin: 40px 0; flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 250px; text-align: center;">
+                <div class="database-icon" style="background: #003a70;">
+                    <i class="fas fa-window-maximize"></i>
+                </div>
+                <h3>GUI Layer</h3>
+                <div class="architecture-layer layer-1" style="text-align: left;">
+                    <ul>
+                        <li>RS User Interface</li>
+                        <li>GUI Builder</li>
+                        <li>Database Xcessory</li>
+                        <li>One-Line Diagrams</li>
+                        <li>Tabular Displays</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="flex: 1; min-width: 250px; text-align: center;">
+                <div class="database-icon" style="background: #28a745;">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h3>Application Layer</h3>
+                <div class="architecture-layer layer-2" style="text-align: left;">
+                    <ul>
+                        <li>RS EXECUTABLE</li>
+                        <li>RDBSHL</li>
+                        <li>AGC/ED Processes</li>
+                        <li>State Estimation</li>
+                        <li>Contingency Analysis</li>
+                        <li>OPF Engine</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="flex: 1; min-width: 250px; text-align: center;">
+                <div class="database-icon" style="background: #ffc107; color: #333;">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Database Layer</h3>
+                <div class="architecture-layer layer-3" style="text-align: left;">
+                    <ul>
+                        <li>Oracle RDBMS</li>
+                        <li>RS Tables</li>
+                        <li>Historical Data</li>
+                        <li>Equipment Models</li>
+                        <li>SCADA Archive</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <p style="text-align: center; color: #666; margin-top: 20px;">
+            <i class="fas fa-check-circle" style="color: #28a745;"></i> 
+            Standard SQL access for easy data sharing across corporate LAN
+        </p>
+    </div>
+
+    <!-- Hardware Architecture -->
+    <div class="section">
+        <h2><i class="fas fa-server"></i> Hardware Architecture</h2>
+        
+        <div class="diagram-container">
+            <div class="server-rack">
+                <div class="server">
+                    <i class="fas fa-database"></i>
+                    <div>Primary EMS Server</div>
+                    <small>Production</small>
+                </div>
+                <div class="server">
+                    <i class="fas fa-database"></i>
+                    <div>Backup EMS Server</div>
+                    <small>Hot Standby</small>
+                </div>
+                <div class="server">
+                    <i class="fas fa-database"></i>
+                    <div>DTS Server</div>
+                    <small>Training</small>
+                </div>
+                <div class="server">
+                    <i class="fas fa-database"></i>
+                    <div>Historian</div>
+                    <small>Data Archive</small>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <i class="fas fa-network-wired" style="font-size: 3em; color: #003a70;"></i>
+                <div>Ethernet Backbone / Dual Redundant LAN</div>
+            </div>
+            
+            <div class="server-rack">
+                <div class="server">
+                    <i class="fas fa-desktop"></i>
+                    <div>Operator Console 1</div>
+                </div>
+                <div class="server">
+                    <i class="fas fa-desktop"></i>
+                    <div>Operator Console 2</div>
+                </div>
+                <div class="server">
+                    <i class="fas fa-desktop"></i>
+                    <div>Study Console</div>
+                </div>
+                <div class="server">
+                    <i class="fas fa-desktop"></i>
+                    <div>Instructor Console</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid-3" style="margin-top: 30px;">
+            <div>
+                <span class="badge">Redundant CPUs</span>
+                <span class="badge">Hot Swap</span>
+            </div>
+            <div>
+                <span class="badge">RAID Storage</span>
+                <span class="badge">Mirroring</span>
+            </div>
+            <div>
+                <span class="badge">UPS Backup</span>
+                <span class="badge">Dual Power</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integration Interfaces -->
+    <div class="section">
+        <h2><i class="fas fa-plug"></i> Integration Interfaces</h2>
+        
+        <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; margin: 40px 0;">
+            <div class="integration-box">
+                <i class="fas fa-tower-broadcast" style="font-size: 2em;"></i>
+                <div>RTU</div>
+                <small>Remote Terminal Units</small>
+            </div>
+            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="integration-box">
+                <i class="fas fa-shield-alt" style="font-size: 2em;"></i>
+                <div>Front-End</div>
+                <small>Protocol Conversion</small>
+            </div>
+            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="integration-box">
+                <i class="fas fa-server" style="font-size: 2em;"></i>
+                <div>EMS Core</div>
+                <small>Applications</small>
+            </div>
+            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="integration-box">
+                <i class="fas fa-chart-line" style="font-size: 2em;"></i>
+                <div>Historian</div>
+                <small>Long-term Storage</small>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 30px;">
+            <div>
+                <h3>External Interfaces</h3>
+                <ul>
+                    <li><strong>ICCP</strong> - Inter-control center communication</li>
+                    <li><strong>OASIS</strong> - Open Access Same-time Information System</li>
+                    <li><strong>E-Tagging</strong> - NERC Policy 3 electronic tagging</li>
+                    <li><strong>Weather Service</strong> - Automated forecast retrieval</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Internal Interfaces</h3>
+                <ul>
+                    <li><strong>SCADA</strong> - Real-time data acquisition</li>
+                    <li><strong>MMI</strong> - Man-machine interface</li>
+                    <li><strong>Historian</strong> - Data archiving and retrieval</li>
+                    <li><strong>Reporting</strong> - ODBC to Excel/Access</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Architecture -->
+    <div class="section">
+        <h2><i class="fas fa-database"></i> Database Architecture</h2>
+        
+        <div class="grid-2">
+            <div>
+                <div class="architecture-layer layer-4">
+                    <h3>Real-Time Database</h3>
+                    <ul>
+                        <li>In-memory for fast access</li>
+                        <li>Scan rates: 2-10 seconds</li>
+                        <li>Point-oriented structure</li>
+                        <li>50,000-500,000 points</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="architecture-layer layer-1">
+                    <h3>Historical Database (Oracle)</h3>
+                    <ul>
+                        <li>Long-term data retention</li>
+                        <li>ODBC access</li>
+                        <li>User-defined reports</li>
+                        <li>Automatic printing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #f0f4f8; padding: 30px; border-radius: 15px; margin-top: 30px;">
+            <div style="display: flex; align-items: center; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <i class="fas fa-table" style="font-size: 3em; color: #003a70;"></i>
+                <i class="fas fa-arrow-right"></i>
+                <div>
+                    <span class="badge">MS Excel</span>
+                    <span class="badge">MS Access</span>
+                    <span class="badge">4GL</span>
+                    <span class="badge">Custom Apps</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">ODBC interface for PC LAN connectivity</p>
+        </div>
+    </div>
+
+    <!-- Communication Protocols -->
+    <div class="section">
+        <h2><i class="fas fa-exchange-alt"></i> Communication Protocols</h2>
+        
+        <div class="grid-3">
+            <div>
+                <h4>SCADA Protocols</h4>
+                <ul>
+                    <li>DNP3</li>
+                    <li>Modbus</li>
+                    <li>IEC 60870-5-101</li>
+                    <li>IEC 60870-5-104</li>
+                    <li>RP-570</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Inter-Control Center</h4>
+                <ul>
+                    <li>ICCP (TASE.2)</li>
+                    <li>ELCOM</li>
+                    <li>Web Services</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Enterprise Integration</h4>
+                <ul>
+                    <li>ODBC/JDBC</li>
+                    <li>Web Services (SOAP/REST)</li>
+                    <li>MQ Series</li>
+                    <li>FTP/SFTP</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Architecture -->
+    <div class="section">
+        <h2><i class="fas fa-shield-alt"></i> Security Architecture</h2>
+        
+        <div style="display: flex; justify-content: center; gap: 30px; margin: 30px 0; flex-wrap: wrap;">
+            <div style="text-align: center;">
+                <i class="fas fa-firewall" style="font-size: 3em; color: #dc3545;"></i>
+                <div>Firewall</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-user-lock" style="font-size: 3em; color: #ffc107;"></i>
+                <div>Authentication</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-key" style="font-size: 3em; color: #28a745;"></i>
+                <div>Authorization</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-clipboard-list" style="font-size: 3em; color: #17a2b8;"></i>
+                <div>Audit Logs</div>
+            </div>
+        </div>
+        
+        <div class="grid-2">
+            <div>
+                <h4>Security Layers</h4>
+                <ul>
+                    <li>DMZ with firewalls</li>
+                    <li>Role-based access control</li>
+                    <li>Encrypted communications</li>
+                    <li>Intrusion detection</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Compliance</h4>
+                <ul>
+                    <li>NERC CIP</li>
+                    <li>FERC</li>
+                    <li>ISO 27001</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scalability -->
+    <div class="section">
+        <h2><i class="fas fa-chart-line"></i> Scalability</h2>
+        
+        <div class="grid-3">
+            <div style="text-align: center;">
+                <div class="stat-value">1,000</div>
+                <div>to</div>
+                <div class="stat-value">50,000+</div>
+                <div>SCADA Points</div>
+            </div>
+            <div style="text-align: center;">
+                <div class="stat-value">1</div>
+                <div>to</div>
+                <div class="stat-value">100+</div>
+                <div>Operator Consoles</div>
+            </div>
+            <div style="text-align: center;">
+                <div class="stat-value">1</div>
+                <div>to</div>
+                <div class="stat-value">50+</div>
+                <div>Application Servers</div>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px;">Distributed architecture allows incremental growth</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>{OCO} Network Manager - System Architecture</p>
+        <p>Three-Tier | Scalable | Secure | High Availability</p>
+    </div>
+</div>

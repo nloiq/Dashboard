@@ -1,0 +1,2484 @@
+
+@model Dashboard.ViewModels.CA.SecurityAnalysisGuideModel
+@{
+    ViewData["Title"] = "Security Analysis (SA) - Reference Guide";
+}
+
+<!--
+    ======================================================================
+    SECURITY ANALYSIS (SA) - RAZOR PAGE
+    ======================================================================
+    Description: This page serves as an interactive reference for Security
+                 Analysis subsystems including real-time and study mode
+                 functions for power system network analysis.
+
+    Document Reference: s0301100.pdf
+    Version: 1-Dec-04 (Rev. C)
+-->
+
+<!-- Main Container with Sidebar Layout -->
+<div class="container-fluid mt-3">
+    <div class="row">
+        <!-- Left Sidebar Navigation -->
+        <div class="col-md-3 col-lg-2 px-0">
+            <div class="sidebar bg-light p-3 rounded">
+                <h5 class="text-primary mb-3">
+                    <i class="bi bi-shield-lock"></i> Security Analysis Navigation
+                </h5>
+                
+                <!-- Document Info in Sidebar -->
+                <div class="alert alert-secondary py-2 small" role="alert">
+                    <strong>s0301100.pdf</strong><br>
+                    Version: 1-Dec-04 (Rev. C)
+                </div>
+
+                <!-- Navigation Menu with Categories -->
+                <div class="list-group list-group-flush" id="saSidebarNav">
+                    
+                    <!-- Category 1: Overview -->
+                    <a href="#overview" class="list-group-item list-group-item-action active" data-section="overview">
+                        <i class="bi bi-info-circle"></i> 1. Overview
+                    </a>
+
+                    <!-- Category 2: Power System Equipment -->
+                    <div class="accordion" id="equipmentAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="equipmentHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#equipmentCollapse" aria-expanded="false" aria-controls="equipmentCollapse">
+                                    <i class="bi bi-diagram-3 me-2"></i> 2. Power System Equipment
+                                </button>
+                            </h2>
+                            <div id="equipmentCollapse" class="accordion-collapse collapse" aria-labelledby="equipmentHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#equipment-overview" class="list-group-item list-group-item-action ps-4 small" data-section="equipment-overview">2.1 Equipment & Elements</a>
+                                        <a href="#unified-switch" class="list-group-item list-group-item-action ps-4 small" data-section="unified-switch">2.2 Unified Switch Model</a>
+                                        <a href="#dummy-bus" class="list-group-item list-group-item-action ps-4 small" data-section="dummy-bus">2.3 Dummy Bus Bars</a>
+                                        <a href="#bus-coupler" class="list-group-item list-group-item-action ps-4 small" data-section="bus-coupler">2.4 Bus Bar Coupler</a>
+                                        <a href="#config-examples" class="list-group-item list-group-item-action ps-4 small" data-section="config-examples">2.5 Configuration Examples</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Applications Executive -->
+                    <div class="accordion" id="apxAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="apxHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#apxCollapse" aria-expanded="false" aria-controls="apxCollapse">
+                                    <i class="bi bi-play-circle me-2"></i> 3. Applications Executive
+                                </button>
+                            </h2>
+                            <div id="apxCollapse" class="accordion-collapse collapse" aria-labelledby="apxHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#soaxpa" class="list-group-item list-group-item-action ps-4 small" data-section="soaxpa">3.1 SOAXPA - Misc Parameters</a>
+                                        <a href="#socatb" class="list-group-item list-group-item-action ps-4 small" data-section="socatb">3.2 SOCATB - Category Control</a>
+                                        <a href="#sofunc" class="list-group-item list-group-item-action ps-4 small" data-section="sofunc">3.3 SOFUNC - Function Table</a>
+                                        <a href="#sosmel" class="list-group-item list-group-item-action ps-4 small" data-section="sosmel">3.4 SOSMEL - Study Mode List</a>
+                                        <a href="#soxlst" class="list-group-item list-group-item-action ps-4 small" data-section="soxlst">3.5 SOXLST - Real-Time List</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Bus Bars -->
+                    <div class="accordion" id="busbarsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="busbarsHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#busbarsCollapse" aria-expanded="false" aria-controls="busbarsCollapse">
+                                    <i class="bi bi-grid-3x3 me-2"></i> 4. Bus Bars
+                                </button>
+                            </h2>
+                            <div id="busbarsCollapse" class="accordion-collapse collapse" aria-labelledby="busbarsHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sobusb" class="list-group-item list-group-item-action ps-4 small" data-section="sobusb">4.1 SOBUSB - Bus Bars</a>
+                                        <a href="#sorbus" class="list-group-item list-group-item-action ps-4 small" data-section="sorbus">4.2 SORBUS - Regulated Bus Bars</a>
+                                        <a href="#sorbvx" class="list-group-item list-group-item-action ps-4 small" data-section="sorbvx">4.3 SORBVX - Voltage Schedule</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 5: Generation Equipment -->
+                    <div class="accordion" id="generationAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="generationHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#generationCollapse" aria-expanded="false" aria-controls="generationCollapse">
+                                    <i class="bi bi-lightning-charge me-2"></i> 5. Generation Equipment
+                                </button>
+                            </h2>
+                            <div id="generationCollapse" class="accordion-collapse collapse" aria-labelledby="generationHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sogen" class="list-group-item list-group-item-action ps-4 small" data-section="sogen">5.1 SOGEN - Generating Units</a>
+                                        <a href="#sogen1" class="list-group-item list-group-item-action ps-4 small" data-section="sogen1">5.2 SOGEN1 - Regulated Bus Bar</a>
+                                        <a href="#sogalx" class="list-group-item list-group-item-action ps-4 small" data-section="sogalx">5.3 SOGALX - Generation Allocation</a>
+                                        <a href="#sobgen" class="list-group-item list-group-item-action ps-4 small" data-section="sobgen">5.4 SOBGEN - BIG Points</a>
+                                        <a href="#sobgex" class="list-group-item list-group-item-action ps-4 small" data-section="sobgex">5.5 SOBGEX - BIG Allocation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 6: Load Equipment -->
+                    <div class="accordion" id="loadAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="loadHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#loadCollapse" aria-expanded="false" aria-controls="loadCollapse">
+                                    <i class="bi bi-bar-chart me-2"></i> 6. Load Equipment
+                                </button>
+                            </h2>
+                            <div id="loadCollapse" class="accordion-collapse collapse" aria-labelledby="loadHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#soload" class="list-group-item list-group-item-action ps-4 small" data-section="soload">6.1 SOLOAD - Load Points</a>
+                                        <a href="#soloax" class="list-group-item list-group-item-action ps-4 small" data-section="soloax">6.2 SOLOAX - Load Allocation</a>
+                                        <a href="#soaxld" class="list-group-item list-group-item-action ps-4 small" data-section="soaxld">6.3 SOAXLD - Auxiliary Load</a>
+                                        <a href="#socldm" class="list-group-item list-group-item-action ps-4 small" data-section="socldm">6.4 SOCLDM - Load Model</a>
+                                        <a href="#soldtr" class="list-group-item list-group-item-action ps-4 small" data-section="soldtr">6.5 SOLDTR - Load Transfer</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 7: Circuits & Transformers -->
+                    <div class="accordion" id="circuitsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="circuitsHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#circuitsCollapse" aria-expanded="false" aria-controls="circuitsCollapse">
+                                    <i class="bi bi-node-plus me-2"></i> 7. Circuits & Transformers
+                                </button>
+                            </h2>
+                            <div id="circuitsCollapse" class="accordion-collapse collapse" aria-labelledby="circuitsHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#socirc" class="list-group-item list-group-item-action ps-4 small" data-section="socirc">7.1 SOCIRC - Circuits</a>
+                                        <a href="#sotran" class="list-group-item list-group-item-action ps-4 small" data-section="sotran">7.2 SOTRAN - Transformers</a>
+                                        <a href="#sotrnp" class="list-group-item list-group-item-action ps-4 small" data-section="sotrnp">7.3 SOTRNP - Tap Data</a>
+                                        <a href="#sotrn3" class="list-group-item list-group-item-action ps-4 small" data-section="sotrn3">7.4 SOTRN3 - 3-Winding Tap Data</a>
+                                        <a href="#sotrtx" class="list-group-item list-group-item-action ps-4 small" data-section="sotrtx">7.5 SOTRTX - Tap Schedules</a>
+                                        <a href="#sophsx" class="list-group-item list-group-item-action ps-4 small" data-section="sophsx">7.6 SOPHSX - Phase Shifter MW</a>
+                                        <a href="#somult" class="list-group-item list-group-item-action ps-4 small" data-section="somult">7.7 SOMULT - Multiple Section Lines</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 8: Shunt Equipment -->
+                    <div class="accordion" id="shuntAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="shuntHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#shuntCollapse" aria-expanded="false" aria-controls="shuntCollapse">
+                                    <i class="bi bi-capacitor me-2"></i> 8. Shunt Equipment
+                                </button>
+                            </h2>
+                            <div id="shuntCollapse" class="accordion-collapse collapse" aria-labelledby="shuntHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#soshun" class="list-group-item list-group-item-action ps-4 small" data-section="soshun">8.1 SOSHUN - Shunt Reactors/Capacitors</a>
+                                        <a href="#socapb" class="list-group-item list-group-item-action ps-4 small" data-section="socapb">8.2 SOCAPB - Capacitor/Reactor Banks</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 9: Switchgear -->
+                    <div class="accordion" id="switchgearAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="switchgearHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#switchgearCollapse" aria-expanded="false" aria-controls="switchgearCollapse">
+                                    <i class="bi bi-toggle-on me-2"></i> 9. Switchgear
+                                </button>
+                            </h2>
+                            <div id="switchgearCollapse" class="accordion-collapse collapse" aria-labelledby="switchgearHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#soswch" class="list-group-item list-group-item-action ps-4 small" data-section="soswch">9.1 SOSWCH - Status Points</a>
+                                        <a href="#sobrkx" class="list-group-item list-group-item-action ps-4 small" data-section="sobrkx">9.2 SOBRKX - Breaker Schedules</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 10: Flow Gates & Areas -->
+                    <div class="accordion" id="flowAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="flowHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#flowCollapse" aria-expanded="false" aria-controls="flowCollapse">
+                                    <i class="bi bi-diagram-2 me-2"></i> 10. Flow Gates & Areas
+                                </button>
+                            </h2>
+                            <div id="flowCollapse" class="accordion-collapse collapse" aria-labelledby="flowHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sofnem" class="list-group-item list-group-item-action ps-4 small" data-section="sofnem">10.1 SOFNAM - Flow Gate Names</a>
+                                        <a href="#sofgat" class="list-group-item list-group-item-action ps-4 small" data-section="sofgat">10.2 SOFGAT - Flow Gates</a>
+                                        <a href="#soldar" class="list-group-item list-group-item-action ps-4 small" data-section="soldar">10.3 SOLDAR - Load Areas</a>
+                                        <a href="#sogcon" class="list-group-item list-group-item-action ps-4 small" data-section="sogcon">10.4 SOGCON - Control Areas</a>
+                                        <a href="#sorzon" class="list-group-item list-group-item-action ps-4 small" data-section="sorzon">10.5 SORZON - Reserve Zones</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 11: Protection & Relays -->
+                    <div class="accordion" id="protectionAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="protectionHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#protectionCollapse" aria-expanded="false" aria-controls="protectionCollapse">
+                                    <i class="bi bi-exclamation-triangle me-2"></i> 11. Protection & Relays
+                                </button>
+                            </h2>
+                            <div id="protectionCollapse" class="accordion-collapse collapse" aria-labelledby="protectionHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sofrel" class="list-group-item list-group-item-action ps-4 small" data-section="sofrel">11.1 SOFREL - Frequency Relays</a>
+                                        <a href="#socary" class="list-group-item list-group-item-action ps-4 small" data-section="socary">11.2 SOCARY - MW Relays</a>
+                                        <a href="#soefcb" class="list-group-item list-group-item-action ps-4 small" data-section="soefcb">11.3 SOEFCB - Fault Current Correction</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 12: Contingency Analysis -->
+                    <div class="accordion" id="contingencyAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="contingencyHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#contingencyCollapse" aria-expanded="false" aria-controls="contingencyCollapse">
+                                    <i class="bi bi-exclamation-octagon me-2"></i> 12. Contingency Analysis
+                                </button>
+                            </h2>
+                            <div id="contingencyCollapse" class="accordion-collapse collapse" aria-labelledby="contingencyHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#socast" class="list-group-item list-group-item-action ps-4 small" data-section="socast">12.1 SOCAST - Contingency Definitions</a>
+                                        <a href="#dsa-contingency" class="list-group-item list-group-item-action ps-4 small" data-section="dsa-contingency">12.2 SODSAC - DSA Contingency</a>
+                                        <a href="#test-data" class="list-group-item list-group-item-action ps-4 small" data-section="test-data">12.3 Contingency Test Data</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 13: Optimal Power Flow -->
+                    <div class="accordion" id="opfAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="opfHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#opfCollapse" aria-expanded="false" aria-controls="opfCollapse">
+                                    <i class="bi bi-graph-up-arrow me-2"></i> 13. Optimal Power Flow
+                                </button>
+                            </h2>
+                            <div id="opfCollapse" class="accordion-collapse collapse" aria-labelledby="opfHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#soappc" class="list-group-item list-group-item-action ps-4 small" data-section="soappc">13.1 SOAPPC - Analysis & Control</a>
+                                        <a href="#soappx" class="list-group-item list-group-item-action ps-4 small" data-section="soappx">13.2 SOAPPX - Control Sequencing</a>
+                                        <a href="#soisud" class="list-group-item list-group-item-action ps-4 small" data-section="soisud">13.3 SOISUD - Non-Separable Controls</a>
+                                        <a href="#soucar" class="list-group-item list-group-item-action ps-4 small" data-section="soucar">13.4 SOUCAR - Area Import/Export</a>
+                                        <a href="#soucck" class="list-group-item list-group-item-action ps-4 small" data-section="soucck">13.5 SOUCCK - Boundary Circuits</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 14: Advanced Analysis -->
+                    <div class="accordion" id="advancedAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header" id="advancedHeading">
+                                <button class="accordion-button collapsed bg-light p-2" type="button" data-bs-toggle="collapse" data-bs-target="#advancedCollapse" aria-expanded="false" aria-controls="advancedCollapse">
+                                    <i class="bi bi-cpu me-2"></i> 14. Advanced Analysis
+                                </button>
+                            </h2>
+                            <div id="advancedCollapse" class="accordion-collapse collapse" aria-labelledby="advancedHeading">
+                                <div class="accordion-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#sostes" class="list-group-item list-group-item-action ps-4 small" data-section="sostes">14.1 SOSTES - State Estimator Params</a>
+                                        <a href="#sorasc" class="list-group-item list-group-item-action ps-4 small" data-section="sorasc">14.2 SORASC - Remedial Action</a>
+                                        <a href="#sotrpa" class="list-group-item list-group-item-action ps-4 small" data-section="sotrpa">14.3 SOTRPA - Transfer Paths</a>
+                                        <a href="#sohvdcc" class="list-group-item list-group-item-action ps-4 small" data-section="sohvdcc">14.4 SOHVDC - HVDC Systems</a>
+                                        <a href="#sosvc" class="list-group-item list-group-item-action ps-4 small" data-section="sosvc">14.5 SOSVC - Static Var Compensator</a>
+                                        <a href="#somotr" class="list-group-item list-group-item-action ps-4 small" data-section="somotr">14.6 SOMOTR - Motor Data</a>
+                                        <a href="#somodl" class="list-group-item list-group-item-action ps-4 small" data-section="somodl">14.7 SOMODL - Model Type ID</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 15: Load Flow Verification -->
+                    <a href="#loadflow-verification" class="list-group-item list-group-item-action" data-section="loadflow-verification">
+                        <i class="bi bi-check-circle"></i> 15. Load Flow Verification
+                    </a>
+                </div>
+
+                <!-- Help Text -->
+                <div class="mt-3 small text-muted">
+                    <i class="bi bi-info-circle"></i> Click section to view details<br>
+                    Confidential - ABB Inc.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content Area -->
+        <div class="col-md-9 col-lg-10">
+            <div class="content-area p-3 bg-light rounded">
+                <h1 class="mb-3">@ViewData["Title"]</h1>
+
+                <!-- Document Info Bar -->
+                <div class="alert alert-secondary d-flex justify-content-between align-items-center py-2 mb-3" role="alert">
+                    <span><strong>Document:</strong> s0301100.pdf | Section 11</span>
+                    <span><strong>Version:</strong> 1-Dec-04 (Rev. C)</span>
+                    <span><strong>Security Analysis</strong></span>
+                </div>
+
+                <!-- Dynamic Content Sections -->
+                <div class="content-sections">
+                    
+                    <!-- ========== SECTION 1: OVERVIEW ========== -->
+                    <div id="overview" class="content-section active">
+                        <h2>Security Analysis Overview</h2>
+                        <p>Security Analysis contains both real-time and study mode programs concerned with steady state analysis of the electric power system network, with primary emphasis on network integrity and security.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">Real-Time Security Analysis Subsystems</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul>
+                                            <li><strong>SSP</strong> - System Status Processor</li>
+                                            <li><strong>SE</strong> - State Estimation</li>
+                                            <li><strong>PFC</strong> - Penalty Factors Calculation</li>
+                                            <li><strong>CA</strong> - Contingency Analysis</li>
+                                            <li><strong>OPF</strong> - Optimal Power Flow</li>
+                                            <li><strong>SM</strong> - Security Monitoring</li>
+                                            <li><strong>OUS</strong> - Outage Scheduler</li>
+                                            <li><strong>EFC</strong> - EMS Fault Calculation</li>
+                                            <li><strong>RPS</strong> - Reactive Power Scheduling</li>
+                                            <li><strong>QSA</strong> - Quick Stability Assessment</li>
+                                            <li><strong>VSA</strong> - Voltage Security Assessment</li>
+                                            <li><strong>DSA</strong> - Dynamic Security Assessment</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-success text-white">
+                                        <h5 class="mb-0">Study Mode & Other Subsystems</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p><strong>Study Mode:</strong></p>
+                                        <ul>
+                                            <li>SSP - System Status Processor</li>
+                                            <li>DLF - Dispatcher's Load Flow</li>
+                                            <li>CA - Contingency Analysis</li>
+                                            <li>OPF - Optimal Power Flow</li>
+                                            <li>EFC - EMS Fault Calculation</li>
+                                            <li>RPS - Reactive Power Scheduling</li>
+                                            <li>QSA - Quick Stability Assessment</li>
+                                            <li>VSA - Voltage Security Assessment</li>
+                                            <li>DSA - Dynamic Security Assessment</li>
+                                        </ul>
+                                        <p><strong>Other:</strong> APX, ESP, MPS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Source Data Structures Summary -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Key Source Data Structures</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h6>Applications Executive</h6>
+                                        <ul class="small">
+                                            <li>SOAXPA - Misc Parameters</li>
+                                            <li>SOCATB - Category Control</li>
+                                            <li>SOFUNC - Function Table</li>
+                                            <li>SOSMEL - Study Mode List</li>
+                                            <li>SOXLST - Real-Time List</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6>Network Model Equipment</h6>
+                                        <ul class="small">
+                                            <li>SOBUSB - Bus Bars</li>
+                                            <li>SORBUS - Regulated Bus Bars</li>
+                                            <li>SOGEN - Generating Units</li>
+                                            <li>SOLOAD - Bus Injection Loads</li>
+                                            <li>SOCIRC - Circuits</li>
+                                            <li>SOTRAN - Transformers</li>
+                                            <li>SOSHUN - Shunt Reactors</li>
+                                            <li>SOSWCH - Status Points</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6>Allocation & Scheduling</h6>
+                                        <ul class="small">
+                                            <li>SOBGEX - BIG Allocation</li>
+                                            <li>SOLOAX - Load Allocation</li>
+                                            <li>SORBVX - Voltage Schedule</li>
+                                            <li>SOBRKX - Breaker Schedules</li>
+                                            <li>SOTRTX - Tap Schedules</li>
+                                            <li>SOPHSX - Phase Shifter MW</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.1: EQUIPMENT & ELEMENTS ========== -->
+                    <div id="equipment-overview" class="content-section">
+                        <h2>Power System Equipment and Elements</h2>
+                        <p>An <strong>equipment</strong> is a major component of the power system (bus bars, circuits, generating units). An <strong>element</strong> is either a discrete state device or a measured quantity associated with equipment.</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Equipment Groups</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Group</th>
+                                            <th>Description</th>
+                                            <th>Examples</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Bus Bars</strong></td>
+                                            <td>Nodes of the electrical network model</td>
+                                            <td>Real bus bars, regulated bus bars, dummy bus bars</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>One-Terminal Equipment</strong></td>
+                                            <td>Injections into nodes</td>
+                                            <td>Generating units, BIG points, shunt compensators, load points</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Two-Terminal Equipment</strong></td>
+                                            <td>Branches connecting nodes</td>
+                                            <td>Circuits, transformers, bus bar couplers</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Capacitor Bank Switching Configuration -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Reactor or Capacitor Bank Switching Configuration</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Shunt units connected in parallel or single terminal step pattern to a bus bar for voltage regulation.</p>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <th>Bus Bar Elements:</th>
+                                        <td>Bus Bar A, Bus Bar B, Bus Bar C, Dummy Bus D, E, F, G</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Shunt Units:</th>
+                                        <td>Unit 1, Unit 2, Unit 3</td>
+                                    </tr>
+                                </table>
+                                <p class="text-muted small">Unit switching sequence: 1 → 2 → 3 → 2 → 1</p>
+                            </div>
+                        </div>
+
+                        <!-- Generation 3-Winding Transformer -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Generation 3-Winding Transformer</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Configuration where voltage of low voltage legs are identical.</p>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <th>Bus Bars:</th>
+                                        <td>A, B, C, D, E, F, G</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Transformers:</th>
+                                        <td>Transformer 1 (B-C), Transformer 2 (D-C), Transformer 3 (F-C)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Generators:</th>
+                                        <td>Unit 1 (Bus E), Unit 2 (Bus G)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.2: UNIFIED SWITCH MODEL ========== -->
+                    <div id="unified-switch" class="content-section">
+                        <h2>Unified Switch Model</h2>
+                        <p>Any power system may be modeled by inserting dummy bus bars at each electrical node. Every equipment is directly connected to a bus bar and every switch connects two bus bars.</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Modeling Steps</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li>Identify all real, regulating and dummy bus bars</li>
+                                    <li>Provide names for each bus bar (SOBUSB or SORBUS)</li>
+                                    <li>Identify and name all switches (SOSWCH with FBBNAM, TBBNAM)</li>
+                                    <li>Identify one-terminal equipment and connection bus bars</li>
+                                    <li>Identify two-terminal equipment and connection bus bars</li>
+                                    <li>Identify all status points in SOSWCH</li>
+                                    <li>Identify measurements in SOANLG with EQNAME and EQTYPE</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Mapping Diagram Reference -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Source Data Structure Mapping</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Figure 11.1.2-2 provides mapping of Network Analysis Source Data Structures.</p>
+                                <ul>
+                                    <li><strong>Equipment Tables:</strong> SOBUSB, SORBUS, SOGEN, SOBGEN, SOLOAD, SOCIRC, SOTRAN, SOSHUN</li>
+                                    <li><strong>Connectivity Tables:</strong> SOSWCH (switches/breakers)</li>
+                                    <li><strong>Measurement Tables:</strong> SOANLG (analog points)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.3: DUMMY BUS BARS ========== -->
+                    <div id="dummy-bus" class="content-section">
+                        <h2>Dummy Bus Bars</h2>
+                        <p>Every junction point of any two equipment including switches must be modeled as a bus bar. If a real bus bar does not exist, a dummy bus bar must be introduced.</p>
+                        
+                        <div class="alert alert-info">
+                            <strong>Key Principle:</strong> Dummy bus bars must be defined at each terminal of all equipment unless the equipment is directly connected to a real bus.
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.4: BUS BAR COUPLER ========== -->
+                    <div id="bus-coupler" class="content-section">
+                        <h2>Bus Bar Coupler Configuration</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Simple Bus Bar Coupler</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>For a simple bus bar coupler between Bus Bar G and Bus Bar H:</p>
+                                <table class="table">
+                                    <tr>
+                                        <th>SOSWCH Entry:</th>
+                                        <td>CBCFNA="Bus Bar Coupler 1", FBBNAM="Bus Bar G", TBBNAM="Bus Bar H"</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Two Bus Bar Configuration with Dummy Buses</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Switch</th>
+                                            <th>From Bus</th>
+                                            <th>To Bus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Bus Bar Coupler 1</td><td>Bus Bar A</td><td>Bus Bar 1 (dummy)</td></tr>
+                                        <tr><td>Bus Bar Coupler 2</td><td>Bus Bar 1</td><td>Bus Bar 2 (dummy)</td></tr>
+                                        <tr><td>Bus Bar Coupler 3</td><td>Bus Bar 2</td><td>Bus Bar C</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 2.5: CONFIGURATION EXAMPLES ========== -->
+                    <div id="config-examples" class="content-section">
+                        <h2>Configuration Examples</h2>
+                        
+                        <!-- Direct Connection -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Generator Directly Connected to Load and Transformer</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>SOBUSB</strong></td><td>Bus Bar A, Bus Bar 1</td></tr>
+                                    <tr><td><strong>SOLOAD</strong></td><td>Load 1 connected to Bus Bar 1</td></tr>
+                                    <tr><td><strong>SOGEN</strong></td><td>Unit 1 connected to Bus Bar 1</td></tr>
+                                    <tr><td><strong>SOTRAN</strong></td><td>Transformer 1 (Bus Bar 1 to Bus Bar A)</td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Circuit Between Substations -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Circuit Between Two Substations with Analog Measurements</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Substation Houston and Austin with transmission line:</p>
+                                <table class="table table-sm">
+                                    <tr><td><strong>Bus Bars:</strong></td><td>A, 1, 2, 3, B (Houston) and a, b, c (Austin)</td></tr>
+                                    <tr><td><strong>Circuit:</strong></td><td>Circuit 1 (Bus 3 to Bus a)</td></tr>
+                                    <tr><td><strong>Switches:</strong></td><td>Couplers between bus bars at each substation</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.1: SOAXPA ========== -->
+                    <div id="soaxpa" class="content-section">
+                        <h2>Applications Executive Miscellaneous Parameters (SOAXPA)</h2>
+                        <p class="text-muted">Key Element: RECORD (always 1) | Single record only</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOAXPA Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                            <th>Updateable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>AXSTAT</strong></td>
+                                            <td>APX Exec on/off initial status</td>
+                                            <td>4 char</td>
+                                            <td>"N"</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MSGSTA</strong></td>
+                                            <td>Debug messages generation status</td>
+                                            <td>4 char</td>
+                                            <td>"N"</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>RERATE</strong></td>
+                                            <td>Contingency Analysis repeat rate (SE executions)</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>RESULT</strong></td>
+                                            <td>Save SE results status (INVL/ALL)</td>
+                                            <td>4 char</td>
+                                            <td>"INVL"</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>SEDLAY</strong></td>
+                                            <td>Time delay to schedule SE after SSP (seconds)</td>
+                                            <td>INTEGER</td>
+                                            <td>1</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>SESTAT</strong></td>
+                                            <td>R-T Security Analysis initial status</td>
+                                            <td>4 char</td>
+                                            <td>"N"</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>SEWAIT</strong></td>
+                                            <td>Minimum time delay after SE completion (seconds)</td>
+                                            <td>INTEGER</td>
+                                            <td>10</td>
+                                            <td>Operator</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.2: SOCATB ========== -->
+                    <div id="socatb" class="content-section">
+                        <h2>Category Control Parameters (SOCATB)</h2>
+                        <p class="text-muted">Key Element: ECATNO (Execution Category Number) | Max: SMP NUMCAT</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOCATB Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>ECATNO</strong></td>
+                                            <td>Execution category number (0 to SMP NUMCAT-1)</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>EXECUT</strong></td>
+                                            <td>Multiple function execution (ONLY ONE/MULTIPLE)</td>
+                                            <td>8 char</td>
+                                            <td>"ONLY ONE"</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>PRIOR</strong></td>
+                                            <td>Start of priority list for each category</td>
+                                            <td>INTEGER</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.3: SOFUNC ========== -->
+                    <div id="sofunc" class="content-section">
+                        <h2>Application Executive Function Table (SOFUNC)</h2>
+                        <p class="text-muted">Key Element: FUNCNO (Function Number) | Max: SMP MXFUNC</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOFUNC Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>FUNCNO</strong></td><td>Function number (1 to MAXFNO)</td><td>1</td></tr>
+                                        <tr><td><strong>FNAME</strong></td><td>Function name</td><td>" "</td></tr>
+                                        <tr><td><strong>CATNUM</strong></td><td>Category number</td><td>0</td></tr>
+                                        <tr><td><strong>PRGNAM</strong></td><td>Program name (matches SOTASK.NAME)</td><td>" "</td></tr>
+                                        <tr><td><strong>PRILST</strong></td><td>Next lower priority function number</td><td>0</td></tr>
+                                        <tr><td><strong>BEFORE</strong></td><td>Before execution logic pointer</td><td>1</td></tr>
+                                        <tr><td><strong>AFTER</strong></td><td>After execution logic pointer</td><td>1</td></tr>
+                                        <tr><td><strong>DEFDB</strong></td><td>Default database number</td><td>0</td></tr>
+                                        <tr><td><strong>DEFMOD</strong></td><td>Default mode number</td><td>0</td></tr>
+                                        <tr><td><strong>DISABL</strong></td><td>Disabled status (Y/N)</td><td>"N"</td></tr>
+                                        <tr><td><strong>DTIME</strong></td><td>Delay schedule time (seconds)</td><td>0</td></tr>
+                                        <tr><td><strong>DTSEXC</strong></td><td>DTS execution allowed (Y/N)</td><td>"Y"</td></tr>
+                                        <tr><td><strong>GRPFLG</strong></td><td>Group function flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>IMPLM</strong></td><td>Implemented status</td><td>"N"</td></tr>
+                                        <tr><td><strong>MSGSUP</strong></td><td>Message suppress status</td><td>"N"</td></tr>
+                                        <tr><td><strong>PFFUNC</strong></td><td>Power flow function flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>RSTFLG</strong></td><td>Auto reschedule after restart</td><td>"N"</td></tr>
+                                        <tr><td><strong>SECREQ</strong></td><td>Permit second request</td><td>"N"</td></tr>
+                                        <tr><td><strong>UCFUNC</strong></td><td>Unit commitment function flag</td><td>"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.4: SOSMEL ========== -->
+                    <div id="sosmel" class="content-section">
+                        <h2>Study Mode Applications Execution List (SOSMEL)</h2>
+                        <p class="text-muted">Key Element: EXECNO | Max: SMP APXEXF</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOSMEL Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>EXECNO</strong></td><td>Order of execution number</td><td>0</td></tr>
+                                        <tr><td><strong>SMFUNC</strong></td><td>Study mode function number</td><td>0</td></tr>
+                                        <tr><td><strong>INHIB1-5</strong></td><td>Inhibited status for list 1-5</td><td>"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 3.5: SOXLST ========== -->
+                    <div id="soxlst" class="content-section">
+                        <h2>Real Time Function Execution List (SOXLST)</h2>
+                        <p class="text-muted">Key Element: EXECNO | Max: SMP APXEXF</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOXLST Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>EXECNO</strong></td><td>Order of execution number</td><td>1</td></tr>
+                                        <tr><td><strong>SELIST</strong></td><td>Real-time function number</td><td>0</td></tr>
+                                        <tr><td><strong>INHIB</strong></td><td>Inhibited status</td><td>"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.1: SOBUSB ========== -->
+                    <div id="sobusb" class="content-section">
+                        <h2>Bus Bars (SOBUSB)</h2>
+                        <p class="text-muted">Key Element: CBBNAM | Max: SMP MXBBAR</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">SOBUSB Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Format</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CBBNAM</strong></td><td>Bus bar customer name</td><td>EQPSIZ</td><td>Required</td></tr>
+                                        <tr><td><strong>SUBNAM</strong></td><td>Substation name</td><td>SUBSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>BSVNOM</strong></td><td>Nominal voltage magnitude (KV)</td><td>REAL</td><td>Required</td></tr>
+                                        <tr><td><strong>BDFVOL</strong></td><td>Default bus bar voltage (KV)</td><td>REAL</td><td>Required</td></tr>
+                                        <tr><td><strong>BSVMIN</strong></td><td>Voltage magnitude lower limit (KV)</td><td>REAL</td><td>0.0</td></tr>
+                                        <tr><td><strong>BSVMAX</strong></td><td>Voltage magnitude upper limit (KV)</td><td>REAL</td><td>0.0</td></tr>
+                                        <tr><td><strong>BTVMIN</strong></td><td>Post contingency lower limit (KV)</td><td>REAL</td><td>0.0</td></tr>
+                                        <tr><td><strong>BTVMAX</strong></td><td>Post contingency upper limit (KV)</td><td>REAL</td><td>0.0</td></tr>
+                                        <tr><td><strong>PSEUDO</strong></td><td>Pseudo (dummy) bus bar flag</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>CBNAME</strong></td><td>Directly connected bus bar name</td><td>EQPSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>IPSARN</strong></td><td>Pseudo subnetwork sequence number</td><td>INTEGER</td><td>0</td></tr>
+                                        <tr><td><strong>VALPHA</strong></td><td>Smoothing constant for voltage</td><td>REAL</td><td>1.0</td></tr>
+                                        <tr><td><strong>VERROR</strong></td><td>Measurement error for voltage</td><td>REAL</td><td>1.0</td></tr>
+                                        <tr><td><strong>ELCODv</strong></td><td>Voltage measurement definition flag</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>BVWFAC</strong></td><td>Bus bar voltage weighting factor</td><td>INTEGER</td><td>0</td></tr>
+                                        <tr><td><strong>BVDWFC</strong></td><td>Bus bar voltage deviation weighting factor</td><td>INTEGER</td><td>0</td></tr>
+                                        <tr><td><strong>DELTAV</strong></td><td>Maximum voltage variation</td><td>REAL</td><td>6.0</td></tr>
+                                        <tr><td><strong>ALMCAT</strong></td><td>Voltage monitoring alarm category</td><td>INTEGER</td><td>0</td></tr>
+                                        <tr><td><strong>PROTECT</strong></td><td>OPF protected bus bar flag</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>SMCATE</strong></td><td>Security Monitor category flag</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>SMSYST</strong></td><td>Security Monitor system flag</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>SMRTFL</strong></td><td>Security Monitor real-time data flag</td><td>4 char</td><td>"N"</td></tr>
+                                        <tr><td><strong>CATTYP</strong></td><td>Bus bar category type</td><td>8 char</td><td>"TRN"</td></tr>
+                                        <tr><td><strong>ALTNAM</strong></td><td>Bus bar alternate name (IEEE format)</td><td>EQPSIZ</td><td>" "</td></tr>
+                                        <tr><td><strong>SRCUPD</strong></td><td>Source update flag</td><td>4 char</td><td>"NO"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.2: SORBUS ========== -->
+                    <div id="sorbus" class="content-section">
+                        <h2>Regulated Bus Bars (SORBUS)</h2>
+                        <p class="text-muted">Key Element: CBBNAM | Max: SMP MXRBB</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">SORBUS Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Similar to SOBUSB with additional voltage regulation parameters:</p>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>ISSPL</strong></td><td>Swing bus priority level (1-99)</td><td>99</td></tr>
+                                        <tr><td><strong>VRANGE</strong></td><td>Voltage control range (KV)</td><td>0.0</td></tr>
+                                        <tr><td><strong>RBVER</strong></td><td>Pseudo measurement error (KV)</td><td>0.0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 4.3: SORBVX ========== -->
+                    <div id="sorbvx" class="content-section">
+                        <h2>Regulated Bus Bar Voltage Schedule (SORBVX)</h2>
+                        <p class="text-muted">Key Element: CBBNAM | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Voltage Schedule Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Element naming:</strong> VSiHjj where i = day type (1-MXDAYT), jj = period (00-MXTPER)</p>
+                                <table class="table">
+                                    <tr>
+                                        <th>Day Type Number</th>
+                                        <th>Description</th>
+                                    </tr>
+                                    <tr><td>1</td><td>Weekday (Tue, Wed, Thu, Fri)</td></tr>
+                                    <tr><td>2</td><td>Holiday or Sunday</td></tr>
+                                    <tr><td>3</td><td>Day before holiday or Saturday</td></tr>
+                                    <tr><td>4</td><td>Day after holiday or Monday</td></tr>
+                                    <tr><td>5</td><td>Day between holiday and weekend</td></tr>
+                                </table>
+                                <p class="mt-2"><strong>VSiHjj:</strong> Scheduled voltage in KV for day type i, period jj. Must be between BSVMIN and BSVMAX.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.1: SOGEN ========== -->
+                    <div id="sogen" class="content-section">
+                        <h2>Generating Units (SOGEN)</h2>
+                        <p class="text-muted">Key Element: CGENUN | Max: SMP MXGENU</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Basic Generator Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CGENUN</strong></td><td>Generator customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>CBBNAM</strong></td><td>Directly connected bus bar</td><td>Required</td></tr>
+                                        <tr><td><strong>HLIMH</strong></td><td>Hard high limit (MW)</td><td>Required</td></tr>
+                                        <tr><td><strong>HLIML</strong></td><td>Hard low limit (MW)</td><td>0</td></tr>
+                                        <tr><td><strong>MVARAT</strong></td><td>MVA rating</td><td>0.0</td></tr>
+                                        <tr><td><strong>DISFAC</strong></td><td>Generation distribution factor (0-100)</td><td>0</td></tr>
+                                        <tr><td><strong>SEDSFC</strong></td><td>Alternative distribution factor</td><td>0</td></tr>
+                                        <tr><td><strong>RPWFAC</strong></td><td>Reactive power weighting factor</td><td>0</td></tr>
+                                        <tr><td><strong>QFACTR</strong></td><td>Reactive power reserve parameter</td><td>1.0</td></tr>
+                                        <tr><td><strong>VOLTRG</strong></td><td>Voltage regulation code (Y/N)</td><td>"Y"</td></tr>
+                                        <tr><td><strong>OPFEQP</strong></td><td>OPF control ID flag</td><td>"Y"</td></tr>
+                                        <tr><td><strong>OPFMOD</strong></td><td>OPF control mode flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>RPSEQP</strong></td><td>RPS control ID flag</td><td>"Y"</td></tr>
+                                        <tr><td><strong>RPSMOD</strong></td><td>RPS control mode flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>IDEALY</strong></td><td>OPF voltage setpoint delay (sec)</td><td>10</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Capability Curves -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">MW/MVAR Capability Curves</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Breakpoints for reactive power limits as function of active power output:</p>
+                                <table class="table">
+                                    <tr><td><strong>Active Power Breakpoints</strong></td><td>GMW1, GMW2, ... GMWi</td></tr>
+                                    <tr><td><strong>Max Reactive Power Limits</strong></td><td>QMAX1, QMAX2, ... QMAXi (monotonically decreasing)</td></tr>
+                                    <tr><td><strong>Min Reactive Power Limits</strong></td><td>QMIN1, QMIN2, ... QMINi (monotonically increasing)</td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Sequence Impedances -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Sequence Impedances (for Fault Calculation)</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><th>Element</th><th>Description</th><th>Requirement</th></tr>
+                                    <tr><td>X0, X2, XD, XDD</td><td>Zero, negative, transient, subtransient reactance</td><td>Required (p.u.)</td></tr>
+                                    <tr><td>R0, R2, RD, RDD</td><td>Corresponding resistances</td><td>Default 0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.2: SOGEN1 ========== -->
+                    <div id="sogen1" class="content-section">
+                        <h2>Generating Unit Regulated Bus Bar (SOGEN1)</h2>
+                        <p class="text-muted">Key Element: CGENUN | Max: SMP MXGENU</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">SOGEN1 Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CGENUN</strong></td><td>Generator customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>CBBNM1</strong></td><td>First regulated bus bar name</td><td>Required</td></tr>
+                                        <tr><td><strong>CBBNM2</strong></td><td>Second regulated bus bar name</td><td>Required</td></tr>
+                                        <tr><td><strong>PG, QG</strong></td><td>Load flow test case values</td><td>0.0</td></tr>
+                                        <tr><td><strong>RZONNM</strong></td><td>Reserve zone name</td><td>" "</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- DSA Model Data -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Dynamic Security Assessment (DSA) Model Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>MODELD</strong></td><td>Generator model (GENCLS/GENDET)</td><td>"GENCLS"</td></tr>
+                                    <tr><td><strong>INETIM</strong></td><td>Inertia time constant (seconds)</td><td>50.0</td></tr>
+                                    <tr><td><strong>DMCOEF</strong></td><td>Damping coefficient (p.u.)</td><td>0.0</td></tr>
+                                    <tr><td><strong>DSYNCX, QSYNCX</strong></td><td>D/Q-axis synchronous reactance (p.u.)</td><td>0.0</td></tr>
+                                    <tr><td><strong>DTRANX, QTRANX</strong></td><td>D/Q-axis transient reactance (p.u.)</td><td>0.0</td></tr>
+                                    <tr><td><strong>DSUBTX, QSUBTX</strong></td><td>D/Q-axis subtransient reactance (p.u.)</td><td>0.0</td></tr>
+                                    <tr><td><strong>TDTRAN, TQTRAN</strong></td><td>Transient open circuit time constants (sec)</td><td>0.0</td></tr>
+                                    <tr><td><strong>AVRKE, AVRTE</strong></td><td>Exciter gain and time constant</td><td>0.0</td></tr>
+                                    <tr><td><strong>EFDMAX, EFDMIN</strong></td><td>Exciter voltage limits</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.3: SOGALX ========== -->
+                    <div id="sogalx" class="content-section">
+                        <h2>Generation Allocation (SOGALX)</h2>
+                        <p class="text-muted">Key Element: CGENUN | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Allocation Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>GPIHjj:</strong> Active power output (MW) for day type i, period jj</p>
+                                <p><strong>GQIhjj:</strong> Reactive power output (Mvar) for day type i, period jj</p>
+                                <p>Values must be within generator limits (HLIML to HLIMH, QMIN1 to QMAX1).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.4: SOBGEN ========== -->
+                    <div id="sobgen" class="content-section">
+                        <h2>Bus Injection Generation Points (SOBGEN)</h2>
+                        <p class="text-muted">Key Element: CBGNAM | Max: SMP MAXBGN</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">SOBGEN Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CBGNAM</strong></td><td>BIG point customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>CBBNAM</strong></td><td>Directly connected bus bar</td><td>Required</td></tr>
+                                        <tr><td><strong>BIGTYP</strong></td><td>BIG type (GEN/SYNC/SVC)</td><td>"GEN"</td></tr>
+                                        <tr><td><strong>GPMAX, GPMIN</strong></td><td>Active power limits (MW)</td><td>1.0/0.0</td></tr>
+                                        <tr><td><strong>BGMAXR, BGMINR</strong></td><td>Reactive power limits (Mvar)</td><td>Required</td></tr>
+                                        <tr><td><strong>VOLTRG</strong></td><td>Voltage regulation code</td><td>"Y"</td></tr>
+                                        <tr><td><strong>CBBNM1, CBBNM2</strong></td><td>Regulated bus bar names</td><td>Required</td></tr>
+                                        <tr><td><strong>DISFAC</strong></td><td>Generation distribution factor</td><td>0</td></tr>
+                                        <tr><td><strong>SECSFC</strong></td><td>Alternative distribution factor</td><td>0</td></tr>
+                                        <tr><td><strong>RPWFAC</strong></td><td>Reactive power weighting factor</td><td>0</td></tr>
+                                        <tr><td><strong>QFACTR</strong></td><td>Reactive power reserve parameter</td><td>1.0</td></tr>
+                                        <tr><td><strong>PUMP</strong></td><td>Pump unit flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>OPFEQP, OPFMOD</strong></td><td>OPF control flags</td><td>"Y"/"N"</td></tr>
+                                        <tr><td><strong>RPSEQP, RPSMOD</strong></td><td>RPS control flags</td><td>"Y"/"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- DSA Model Data for BIG -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">DSA Model Data for BIG</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>MODELD</strong></td><td>Generator model (GENCLS/GENDET)</td><td>"GENCLS"</td></tr>
+                                    <tr><td><strong>INETIM</strong></td><td>Inertia time constant (seconds)</td><td>50.0</td></tr>
+                                    <tr><td><strong>DSYNCX, QSYNCX</strong></td><td>Synchronous reactances (p.u.)</td><td>0.0</td></tr>
+                                    <tr><td><strong>DTRANX, QTRANX</strong></td><td>Transient reactances (p.u.)</td><td>0.0</td></tr>
+                                    <tr><td><strong>DSUBTX, QSUBTX</strong></td><td>Subtransient reactances (p.u.)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 5.5: SOBGEX ========== -->
+                    <div id="sobgex" class="content-section">
+                        <h2>Bus Injection Generation Allocation (SOBGEX)</h2>
+                        <p class="text-muted">Key Element: CBGNAM | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Allocation Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>GPiHjj:</strong> Active power output (MW) for day type i, period jj</p>
+                                <p><strong>GQiHjj:</strong> Reactive power output (Mvar) for day type i, period jj</p>
+                                <p>Values must be within BIG limits (GPMIN to GPMAX, BGMINR to BGMAXR).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.1: SOLOAD ========== -->
+                    <div id="soload" class="content-section">
+                        <h2>Bus Injection Load Points (SOLOAD)</h2>
+                        <p class="text-muted">Key Element: CBLNAM | Max: SMP MXBLD</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOLOAD Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CBLNAM</strong></td><td>Load point customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>CBBNAM</strong></td><td>Directly connected bus bar</td><td>Required</td></tr>
+                                        <tr><td><strong>LDTYPE</strong></td><td>Load type (CONF/NONC/AUX)</td><td>"CONF"</td></tr>
+                                        <tr><td><strong>CLTNAM</strong></td><td>Conforming load type name</td><td>"GENERAL"</td></tr>
+                                        <tr><td><strong>LDARNA</strong></td><td>Load area name</td><td>" "</td></tr>
+                                        <tr><td><strong>BLCOEF</strong></td><td>Load update coefficient</td><td>0.0</td></tr>
+                                        <tr><td><strong>PLPERR, PLQERR</strong></td><td>Pseudo measurement errors</td><td>1.0</td></tr>
+                                        <tr><td><strong>ELCODp, ELCODQ</strong></td><td>Measurement definition flags</td><td>"Y"/"N"</td></tr>
+                                        <tr><td><strong>PALPHA, QALPHA</strong></td><td>Smoothing constants</td><td>1.0</td></tr>
+                                        <tr><td><strong>PERROR, QERROR</strong></td><td>Measurement errors</td><td>2.0/1.0</td></tr>
+                                        <tr><td><strong>PSIGN, QSIGN</strong></td><td>Sign reversal flags</td><td>"N"</td></tr>
+                                        <tr><td><strong>OPFEQP, OPFMOD</strong></td><td>OPF control flags</td><td>"Y"/"N"</td></tr>
+                                        <tr><td><strong>MOTNAM</strong></td><td>Motor model name</td><td>" "</td></tr>
+                                        <tr><td><strong>LODTYP</strong></td><td>Load type (1=line-ground, 2=line-line)</td><td>1</td></tr>
+                                        <tr><td><strong>EBRCN1, EBRCN2</strong></td><td>Connecting breaker names</td><td>" "</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.2: SOLOAX ========== -->
+                    <div id="soloax" class="content-section">
+                        <h2>Bus Injection Load Allocation (SOLOAX)</h2>
+                        <p class="text-muted">Key Element: CBLNAM | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Allocation Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>PiHjj:</strong> Active power (MW) for day type i, period jj</p>
+                                <p><strong>QiHjj:</strong> Reactive power (Mvar) for day type i, period jj</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.3: SOAXLD ========== -->
+                    <div id="soaxld" class="content-section">
+                        <h2>Generation Source Auxiliary Load Information (SOAXLD)</h2>
+                        <p class="text-muted">Key Element: CBLNAM | Max: SMP MXAXL</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOAXLD Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CBLNAM</strong></td><td>Auxiliary load point name (matches SOLOAD with LDTYPE="AUX")</td><td>Required</td></tr>
+                                    <tr><td><strong>GSNAME</strong></td><td>Generating unit or BIG name</td><td>Required</td></tr>
+                                    <tr><td><strong>ACOEF</strong></td><td>Coefficient A for auxiliary load calculation</td><td>0.0</td></tr>
+                                    <tr><td><strong>BCOEF</strong></td><td>Coefficient B for auxiliary load (MW)</td><td>Required</td></tr>
+                                    <tr><td><strong>PRATIO</strong></td><td>Power ratio (reactive/active)</td><td>0.0</td></tr>
+                                </table>
+                                <p class="mt-2">Auxiliary Load = ACOEF * Generation Source Gross Active Power + BCOEF</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.4: SOCLDM ========== -->
+                    <div id="socldm" class="content-section">
+                        <h2>Load Model Data (SOCLDM)</h2>
+                        <p class="text-muted">Key Element: CLTNAM | Max: SMP MXLDTY</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Load Model Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Load model equation: P = Po[αp(V/Vo)+βp+γp(V/Vo)²], Q = Qo[αq(V/Vo)+βq+γq(V/Vo)²]</p>
+                                <table class="table">
+                                    <tr><td><strong>CPV1, CPV2</strong></td><td>Voltage change coefficients for active power</td><td>0.0</td></tr>
+                                    <tr><td><strong>CQV1, CQV2</strong></td><td>Voltage change coefficients for reactive power</td><td>0.0</td></tr>
+                                    <tr><td><strong>CPF, CQF</strong></td><td>Frequency change coefficients</td><td>0.0</td></tr>
+                                    <tr><td><strong>VLOW</strong></td><td>Constant impedance voltage threshold</td><td>0.5</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 6.5: SOLDTR ========== -->
+                    <div id="soldtr" class="content-section">
+                        <h2>Load Transfer Data (SOLDTR)</h2>
+                        <p class="text-muted">Key Elements: TRLDNM, TGLDNM | Max: MXLDTR*AVLDTG</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOLDTR Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>TRLDNM</strong></td><td>Transferred load name</td><td>Required</td></tr>
+                                    <tr><td><strong>TGLDNM</strong></td><td>Target load name</td><td>Required</td></tr>
+                                    <tr><td><strong>TRPERT</strong></td><td>Load transfer percentage</td><td>100.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.1: SOCIRC ========== -->
+                    <div id="socirc" class="content-section">
+                        <h2>Circuits (SOCIRC)</h2>
+                        <p class="text-muted">Key Element: CFCTNA | Max: SMP MAXLIN - SMP MAXTRN</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOCIRC Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CFCTNA</strong></td><td>Circuit customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>BBNAMF, BBNAMT</strong></td><td>From/To end bus names</td><td>Required</td></tr>
+                                        <tr><td><strong>RESIST, REACT</strong></td><td>Resistance, reactance (p.u.)</td><td>Required</td></tr>
+                                        <tr><td><strong>RES0, REACT0</strong></td><td>Zero-sequence values (p.u.)</td><td>Required</td></tr>
+                                        <tr><td><strong>LNCHRG</strong></td><td>Line charging susceptance</td><td>0.0</td></tr>
+                                        <tr><td><strong>FMWL, TMWL</strong></td><td>Active power limits (MW)</td><td>0.0</td></tr>
+                                        <tr><td><strong>FMVARL, TMVARL</strong></td><td>Reactive power limits (Mvar)</td><td>0.0</td></tr>
+                                        <tr><td><strong>FCIRL1-4, TCIRL1-4</strong></td><td>MVA/Ampere limits</td><td>0.0</td></tr>
+                                        <tr><td><strong>PDELTA</strong></td><td>MW loss reasonability limit</td><td>0.0</td></tr>
+                                        <tr><td><strong>VANGLM</strong></td><td>Voltage angle difference limit</td><td>0.0</td></tr>
+                                        <tr><td><strong>ELCOPF, ELCOPT</strong></td><td>Active power measurement flags</td><td>"N"</td></tr>
+                                        <tr><td><strong>ELCOQF, ELCOQT</strong></td><td>Reactive power measurement flags</td><td>"N"</td></tr>
+                                        <tr><td><strong>PALPHF, PALPHT</strong></td><td>Smoothing constants (active)</td><td>1.0</td></tr>
+                                        <tr><td><strong>QALPHF, QALPHT</strong></td><td>Smoothing constants (reactive)</td><td>1.0</td></tr>
+                                        <tr><td><strong>PERROF, PERROT</strong></td><td>Active power measurement errors</td><td>1.0</td></tr>
+                                        <tr><td><strong>QERROF, QERROT</strong></td><td>Reactive power measurement errors</td><td>1.0</td></tr>
+                                        <tr><td><strong>PSIGNF, PSIGNT</strong></td><td>Active power sign reversal</td><td>"N"</td></tr>
+                                        <tr><td><strong>QSIGNF, QSIGNT</strong></td><td>Reactive power sign reversal</td><td>"N"</td></tr>
+                                        <tr><td><strong>FEBCN1-2, TEBCN1-2</strong></td><td>Connecting breaker names</td><td>" "</td></tr>
+                                        <tr><td><strong>CFWFAC</strong></td><td>Flow weighting factor (0-100)</td><td>0</td></tr>
+                                        <tr><td><strong>PSSBNO</strong></td><td>Pseudo subnetwork number</td><td>0</td></tr>
+                                        <tr><td><strong>STLFLG</strong></td><td>Security tie line flag</td><td>" "</td></tr>
+                                        <tr><td><strong>PROTEC</strong></td><td>OPF protected flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>SMCATE, SMSYST</strong></td><td>Security Monitor flags</td><td>"N"</td></tr>
+                                        <tr><td><strong>SMRTFL</strong></td><td>Real-time data flag</td><td>"N"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Load Rollover Model -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Load Rollover Model</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>LOADRV</strong></td><td>Rollover load name</td><td>" "</td></tr>
+                                    <tr><td><strong>LBLRV1</strong></td><td>Breaker that opens (normally closed)</td><td>" "</td></tr>
+                                    <tr><td><strong>LBLRV2</strong></td><td>Breaker that closes (normally open)</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.2: SOTRAN ========== -->
+                    <div id="sotran" class="content-section">
+                        <h2>Transformers and Phase Shifters (SOTRAN)</h2>
+                        <p class="text-muted">Key Element: CFTRNA | Max: SMP MAXTRN</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOTRAN Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CFTRNA</strong></td><td>Transformer customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>BBNAMF, BBNAMT</strong></td><td>From/To end bus names</td><td>Required</td></tr>
+                                        <tr><td><strong>TRTYPE</strong></td><td>Transformer type (INPH/PHAS)</td><td>"INPH"</td></tr>
+                                        <tr><td><strong>ICBUS</strong></td><td>Load flow regulation code (T/P/X/N)</td><td>"X"</td></tr>
+                                        <tr><td><strong>RESIST, REACT</strong></td><td>Resistance, reactance (p.u.)</td><td>Required</td></tr>
+                                        <tr><td><strong>FIXVR, FIXPH</strong></td><td>Fixed voltage ratio/phase angle</td><td>1.0/0.0</td></tr>
+                                        <tr><td><strong>LNCHRG</strong></td><td>Line charging susceptance</td><td>0.0</td></tr>
+                                        <tr><td><strong>TAPMIN, TAPMAX, TAPINI</strong></td><td>Tap position limits and initial</td><td>0/MAXTPOS/0</td></tr>
+                                        <tr><td><strong>STPPVR, STPPPH</strong></td><td>Change per tap step</td><td>0.0</td></tr>
+                                        <tr><td><strong>PCONDT</strong></td><td>Constant tap data indicator</td><td>"N"</td></tr>
+                                        <tr><td><strong>VRANGE</strong></td><td>Voltage control range (KV)</td><td>0.0</td></tr>
+                                        <tr><td><strong>PRANGE, PSCH</strong></td><td>Phase shifter MW range/schedule</td><td>0.0</td></tr>
+                                        <tr><td><strong>TCULON, PSHION</strong></td><td>Controller status indicators</td><td>"N"</td></tr>
+                                        <tr><td><strong>CBBNAM</strong></td><td>Regulated bus bar name</td><td>" "</td></tr>
+                                        <tr><td><strong>TR3FLG</strong></td><td>Three-winding transformer flag</td><td>"N"</td></tr>
+                                        <tr><td><strong>VCOMLG, VREMLG</strong></td><td>Voltage codes for 3-winding</td><td>" "</td></tr>
+                                        <tr><td><strong>MASFLF, MASFLN</strong></td><td>Master-follower flags</td><td>" "/" "</td></tr>
+                                        <tr><td><strong>MASPNT</strong></td><td>Master-follower control point</td><td>" "</td></tr>
+                                        <tr><td><strong>WINDCF</strong></td><td>Winding configuration</td><td>"YEYE"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.3: SOTRNP ========== -->
+                    <div id="sotrnp" class="content-section">
+                        <h2>Transformer Tap Data (SOTRNP)</h2>
+                        <p class="text-muted">Key Elements: CFTRNA, PTAP | Max: SMP MAXTRN * SMP MXTPOS</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Tap Breakpoint Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>PTAP</strong></td><td>Tap position breakpoint</td><td>Required</td></tr>
+                                    <tr><td><strong>PVOLRT</strong></td><td>Off-nominal voltage ratio (0.7-1.3)</td><td>1.0</td></tr>
+                                    <tr><td><strong>PPHASE</strong></td><td>Phase angle (-45 to 45 degrees)</td><td>0.0</td></tr>
+                                    <tr><td><strong>PRESIS, PREACT</strong></td><td>Resistance, reactance at tap</td><td>0.0</td></tr>
+                                </table>
+                                <p class="mt-2">First breakpoint = TAPMIN, last = TAPMAX. Values must be monotonic.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.4: SOTRN3 ========== -->
+                    <div id="sotrn3" class="content-section">
+                        <h2>Three-Winding Transformer Tap Data (SOTRN3)</h2>
+                        <p class="text-muted">Key Element: TR3NAM | Max: SMP MX3WAD</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">3-Winding Tap Data</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>TR3NAM</strong></td><td>Main leg transformer element code</td><td>Required</td></tr>
+                                    <tr><td><strong>TAP1, TAP2</strong></td><td>Main leg and remaining leg tap positions</td><td>0</td></tr>
+                                    <tr><td><strong>TRESHI, TRECHI</strong></td><td>High voltage leg R, X</td><td>0.0001</td></tr>
+                                    <tr><td><strong>TRESME, TRECME</strong></td><td>Medium voltage leg R, X</td><td>0.0001</td></tr>
+                                    <tr><td><strong>TRESLO, TRECLO</strong></td><td>Low voltage leg R, X</td><td>0.0001</td></tr>
+                                </table>
+                                <p class="mt-2">For each remaining leg tap position, data required with main leg at min and max.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.5: SOTRTX ========== -->
+                    <div id="sotrtx" class="content-section">
+                        <h2>Transformer Tap Schedules (SOTRTX)</h2>
+                        <p class="text-muted">Key Element: CFTRNA | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Schedule Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>TPiHjj:</strong> Tap value for day type i, period jj</p>
+                                <p>Must be between TAPMIN and TAPMAX.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.6: SOPHSX ========== -->
+                    <div id="sophsx" class="content-section">
+                        <h2>Phase Shifter MW Schedules (SOPHSX)</h2>
+                        <p class="text-muted">Key Element: CFTRNA | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Schedule Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>MWiHjj:</strong> Active power flow (MW) for day type i, period jj</p>
+                                <p>Must be ≤ FMWL or TMWL.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 7.7: SOMULT ========== -->
+                    <div id="somult" class="content-section">
+                        <h2>Multiple Section AC Line Group (SOMULT)</h2>
+                        <p class="text-muted">Key Elements: CFMTNA, SEQNO | Max: MXACLG*MXLSEC</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">SOMULT Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CFMTNA</strong></td><td>Multiple section AC line name</td><td>Required</td></tr>
+                                    <tr><td><strong>CFCTNA</strong></td><td>Circuit name (from SOCIRC)</td><td>Required</td></tr>
+                                    <tr><td><strong>SEQNO</strong></td><td>Section sequence number (1-99)</td><td>Required</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 8.1: SOSHUN ========== -->
+                    <div id="soshun" class="content-section">
+                        <h2>Shunt Reactors and Capacitors (SOSHUN)</h2>
+                        <p class="text-muted">Key Element: CSRNAM | Max: SMP MAXSR</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOSHUN Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CSRNAM</strong></td><td>Shunt unit customer name</td><td>Required</td></tr>
+                                        <tr><td><strong>CBBNAM</strong></td><td>Directly connected bus bar</td><td>Required</td></tr>
+                                        <tr><td><strong>SRSUS</strong></td><td>Susceptance (p.u.)</td><td>0.0</td></tr>
+                                        <tr><td><strong>QVALUE</strong></td><td>Rated reactive power capacity (Mvar)</td><td>0.0</td></tr>
+                                        <tr><td><strong>QFACTR</strong></td><td>Reactive power reserve parameter</td><td>1.0</td></tr>
+                                        <tr><td><strong>XZERO</strong></td><td>Zero sequence reactance (p.u.)</td><td>1.0</td></tr>
+                                        <tr><td><strong>IDELAY</strong></td><td>OPF voltage setpoint delay (sec)</td><td>10</td></tr>
+                                        <tr><td><strong>BREAK1</strong></td><td>Disconnecting breaker name</td><td>" "</td></tr>
+                                        <tr><td><strong>VCONTL</strong></td><td>Voltage control mode point</td><td>" "</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 8.2: SOCAPB ========== -->
+                    <div id="socapb" class="content-section">
+                        <h2>Shunt Capacitor and Reactor Banks (SOCAPB)</h2>
+                        <p class="text-muted">Key Element: CCAPNA | Max: SMP MXCBNK</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOCAPB Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CCAPNA</strong></td><td>Shunt bank customer name</td><td>Required</td></tr>
+                                    <tr><td><strong>CBBNAM</strong></td><td>Regulated bus bar name</td><td>Required</td></tr>
+                                    <tr><td><strong>UNIT1-UNITi</strong></td><td>Switched unit names (from SOSHUN)</td><td>Required</td></tr>
+                                    <tr><td><strong>VOLTRG</strong></td><td>Voltage regulation code</td><td>"Y"</td></tr>
+                                    <tr><td><strong>VRANGE</strong></td><td>Voltage control range (KV)</td><td>0.0</td></tr>
+                                    <tr><td><strong>OPFEQP, OPFMOD</strong></td><td>OPF control flags</td><td>"Y"/"N"</td></tr>
+                                    <tr><td><strong>RPSEQP, RPSMOD</strong></td><td>RPS control flags</td><td>"Y"/"N"</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 9.1: SOSWCH ========== -->
+                    <div id="soswch" class="content-section">
+                        <h2>Security Analysis Status Point Switch Identification (SOSWCH)</h2>
+                        <p class="text-muted">Key Element: CBCFNA | Max: SMP MXSTAT</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0">SOSWCH Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Description</th>
+                                            <th>Default</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>CBCFNA</strong></td><td>Bus bar coupler/switch name</td><td>Required</td></tr>
+                                        <tr><td><strong>SUBNAM, PNTNAM</strong></td><td>Substation and point name</td><td>Required</td></tr>
+                                        <tr><td><strong>FBBNAM, TBBNAM</strong></td><td>From/To bus names</td><td>Required</td></tr>
+                                        <tr><td><strong>SWTTYP</strong></td><td>Switch type (1-8)</td><td>1</td></tr>
+                                        <tr><td><strong>BRKTYP</strong></td><td>Breaker type (2,3,5,8 cycle)</td><td>2</td></tr>
+                                        <tr><td><strong>INTRAT</strong></td><td>Current interruption rating (A)</td><td>0.0</td></tr>
+                                        <tr><td><strong>VMAX</strong></td><td>Breaker maximum rated voltage</td><td>0.0</td></tr>
+                                        <tr><td><strong>VRNGFC</strong></td><td>Voltage range factor (1-1.5)</td><td>1.0</td></tr>
+                                        <tr><td><strong>CONTIM</strong></td><td>Contact parting time (cycles)</td><td>2</td></tr>
+                                        <tr><td><strong>KCB</strong></td><td>Capability margin (0.5-5)</td><td>1.0</td></tr>
+                                        <tr><td><strong>KRCLOS</strong></td><td>Reclose derating factor</td><td>1.0</td></tr>
+                                        <tr><td><strong>STATE</strong></td><td>Load flow case switch state</td><td>"OPEN"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 9.2: SOBRKX ========== -->
+                    <div id="sobrkx" class="content-section">
+                        <h2>Breaker Schedules (SOBRKX)</h2>
+                        <p class="text-muted">Key Element: BRKNAM | Sets: SMP MXASET | Periods: SMP MXTPER</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0">Schedule Format</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>STiHjj:</strong> Breaker status for day type i, period jj</p>
+                                <p>Valid values: "OPEN" or "CLOS"</p>
+                                <p>Default: "CLOS"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 10.1: SOFNAM ========== -->
+                    <div id="sofnem" class="content-section">
+                        <h2>Transmission Flow Gates Names (SOFNAM)</h2>
+                        <p class="text-muted">Key Element: FLGTNA | Max: SMP MXFGAT</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOFNAM Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>FLGTNA</strong></td><td>Flow gate name</td><td>Required</td></tr>
+                                    <tr><td><strong>PEXPL, PIMPL</strong></td><td>Active export/import limits</td><td>0.0</td></tr>
+                                    <tr><td><strong>QEXPL, QIMPL</strong></td><td>Reactive export/import limits</td><td>0.0</td></tr>
+                                    <tr><td><strong>ADJFLG</strong></td><td>Limit adjustable flag (YES/NO)</td><td>"YES"</td></tr>
+                                    <tr><td><strong>RSFLAG, SECFLG</strong></td><td>RS and Security flags</td><td>"N"</td></tr>
+                                    <tr><td><strong>SUBNMW, PNTNMW</strong></td><td>MW RT calc point</td><td>" "</td></tr>
+                                    <tr><td><strong>SUBNMV, PNTNMV</strong></td><td>MVAR RT calc point</td><td>" "</td></tr>
+                                    <tr><td><strong>MVALM1-8</strong></td><td>MVA limit sets (GE PSLF)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 10.2: SOFGAT ========== -->
+                    <div id="sofgat" class="content-section">
+                        <h2>Transmission Flow Gates (SOFGAT)</h2>
+                        <p class="text-muted">Key Element: FLGTNA, CKTNAM | Max: SMP MXFGAT*MAXLIN</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOFGAT Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>FLGTNA</strong></td><td>Flow gate name</td><td>Required</td></tr>
+                                    <tr><td><strong>CKTNAM</strong></td><td>Circuit name (from SOCIRC)</td><td>Required</td></tr>
+                                    <tr><td><strong>SUMEND</strong></td><td>End for flow calculation (F/T)</td><td>"F"</td></tr>
+                                    <tr><td><strong>RSIGN</strong></td><td>Reverse sign flag (Y/N)</td><td>"N"</td></tr>
+                                    <tr><td><strong>MVAFRA</strong></td><td>Branch MVA fraction</td><td>1.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 10.3: SOLDAR ========== -->
+                    <div id="soldar" class="content-section">
+                        <h2>Load Area (SOLDAR)</h2>
+                        <p class="text-muted">Key Element: LDARNA | Max: SMP MXLDAR</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOLDAR Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>LDARNA</strong> - Load area name (unique)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 10.4: SOGCON ========== -->
+                    <div id="sogcon" class="content-section">
+                        <h2>Generation Control Areas (SOGCON)</h2>
+                        <p class="text-muted">Key Element: ENNAME | Max: SMP MXENET</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SOGCON Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>ENNAME</strong></td><td>Area name</td><td>Required</td></tr>
+                                    <tr><td><strong>EXARNO</strong></td><td>Area number (consecutive)</td><td>0</td></tr>
+                                    <tr><td><strong>EXTERN</strong></td><td>External area flag</td><td>"Y"</td></tr>
+                                    <tr><td><strong>OUSCAT</strong></td><td>Outage scheduler category</td><td>" "</td></tr>
+                                    <tr><td><strong>QRESLM</strong></td><td>Reactive power reserve limit</td><td>0.0</td></tr>
+                                    <tr><td><strong>DATFLG</strong></td><td>Metered data flag</td><td>"Y"</td></tr>
+                                    <tr><td><strong>XNLOAD</strong></td><td>Metered external area load point</td><td>" "</td></tr>
+                                    <tr><td><strong>XNALPH, XNRROR</strong></td><td>Smoothing constant, error</td><td>0.0/0.0</td></tr>
+                                    <tr><td><strong>PARTID</strong></td><td>Participant company name</td><td>Required</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 10.5: SORZON ========== -->
+                    <div id="sorzon" class="content-section">
+                        <h2>Reserve Zones (SORZON)</h2>
+                        <p class="text-muted">Key Element: RZONNM | Max: SMP MXRZON</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">SORZON Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>RZONNM</strong></td><td>Reserve zone name</td><td>Required</td></tr>
+                                    <tr><td><strong>RZONNO</strong></td><td>Reserve zone number</td><td>Required</td></tr>
+                                    <tr><td><strong>ENNAME</strong></td><td>Generation control area name</td><td>Required</td></tr>
+                                    <tr><td><strong>SPNRS1, SPNRS2</strong></td><td>Spinning reserve requirements</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 11.1: SOFREL ========== -->
+                    <div id="sofrel" class="content-section">
+                        <h2>Overfrequency and Underfrequency Relay (SOFREL)</h2>
+                        <p class="text-muted">Key Elements: CBLNAM, FREQRY | Max: SMP MDTSRF</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">SOFREL Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CBXNAM</strong></td><td>Bus bar or load point name</td><td>Required</td></tr>
+                                    <tr><td><strong>UFTVAL, OFTVAL</strong></td><td>Under/Over frequency pickup (Hz)</td><td>0.0</td></tr>
+                                    <tr><td><strong>BK1NAM-BK5NAM</strong></td><td>Breaker names to operate</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 11.2: SOCARY ========== -->
+                    <div id="socary" class="content-section">
+                        <h2>MW Relays (SOCARY)</h2>
+                        <p class="text-muted">Key Elements: CIRCNM, OCURRY | Max: SMP MXCARY</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">SOCARY Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CIRCNM</strong></td><td>Monitored circuit name</td><td>Required</td></tr>
+                                    <tr><td><strong>CIREND</strong></td><td>Monitored end (FROM/TO)</td><td>"FROM"</td></tr>
+                                    <tr><td><strong>RPKTHD</strong></td><td>Relay threshold (MW)</td><td>Required</td></tr>
+                                    <tr><td><strong>EQNM01-EQNM10</strong></td><td>Facilities to trip</td><td>Required</td></tr>
+                                    <tr><td><strong>EQTP01-EQTP10</strong></td><td>Facility types</td><td>Required</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 11.3: SOEFCB ========== -->
+                    <div id="soefcb" class="content-section">
+                        <h2>Short Circuit Fault Current Correction Table (SOEFCB)</h2>
+                        <p class="text-muted">Key Elements: BRKTYP, CONTIM, CURTYP | Max: MXEFCB</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">IEEE C37.010-1999 Correction Curves</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>BRKTYP</strong></td><td>Breaker type (2,3,5,8 cycle)</td><td>2</td></tr>
+                                    <tr><td><strong>CONTIM</strong></td><td>Contact parting time (cycles)</td><td>2</td></tr>
+                                    <tr><td><strong>CURTYP</strong></td><td>Curve type (3PH/L-G/Tran)</td><td>"3PH"</td></tr>
+                                    <tr><td><strong>X2RT1-10</strong></td><td>X/R ratio breakpoints</td><td>0.0</td></tr>
+                                    <tr><td><strong>CORF1-10</strong></td><td>Correction factors (1-1.6)</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 12.1: SOCAST ========== -->
+                    <div id="socast" class="content-section">
+                        <h2>Contingency Definition List (SOCAST)</h2>
+                        <p class="text-muted">Key Element: CONTNM | Max: SMP MXCLST | Equipment per contingency: SMP MXMCON</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">SOCAST Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CONTNM</strong></td><td>Contingency name (24 char)</td><td>" "</td></tr>
+                                    <tr><td><strong>CGROUP</strong></td><td>Contingency group number (1-32)</td><td>1</td></tr>
+                                    <tr><td><strong>EQNM01-EQNMxx</strong></td><td>Equipment names to outage</td><td>" "</td></tr>
+                                    <tr><td><strong>BKST01-BKSTxx</strong></td><td>Breaker status (OPEN/CLOS)</td><td>" "</td></tr>
+                                    <tr><td><strong>COMMNT</strong></td><td>Comments (64 char)</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 12.2: SODSAC ========== -->
+                    <div id="dsa-contingency" class="content-section">
+                        <h2>DSA Contingency Definition List (SODSAC)</h2>
+                        <p class="text-muted">Key Element: CONTNM | Max: MXDSCA | Equipment per contingency: MSWTCH</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">SODSAC Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CONTNM</strong></td><td>Contingency case name</td><td>Required</td></tr>
+                                    <tr><td><strong>CACATG</strong></td><td>Category (ALWAYS/NORMAL)</td><td>"NORMAL"</td></tr>
+                                    <tr><td><strong>CBBNAM</strong></td><td>Faulted bus bar name</td><td>" "</td></tr>
+                                    <tr><td><strong>FLTCLR</strong></td><td>Fault clearing time (sec)</td><td>0.0</td></tr>
+                                    <tr><td><strong>SWEQ01-ii, SWET01-ii</strong></td><td>Switched equipment names and types</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 12.3: TEST DATA ========== -->
+                    <div id="test-data" class="content-section">
+                        <h2>Contingency Analysis Test Data</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Test Data Requirements</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li><strong>Contingency Name:</strong> 24 characters, unique</li>
+                                    <li><strong>Contingency Group Number:</strong> 1-32 for group inhibit/restore</li>
+                                    <li><strong>Equipment/Status Point Names:</strong> Equipment to be outaged or breakers to open</li>
+                                    <li>Single contingency: outage of single equipment</li>
+                                    <li>Multiple contingency: 2 to SMP MXMCON equipment</li>
+                                </ul>
+                                <p>Up to SMP MXCLST contingencies for Selection function.<br>
+                                SMP MXWCON processed by Detailed Analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 13.1: SOAPPC ========== -->
+                    <div id="soappc" class="content-section">
+                        <h2>OPF Analysis and Control Parameters (SOAPPC)</h2>
+                        <p class="text-muted">Key Element: RECORD | Single record</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">SOAPPC Weighting Factors</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>PGENWT</strong></td><td>Generator/BIG active power weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>CGENWT</strong></td><td>Generator reactive power weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>VGENWT</strong></td><td>Generator voltage weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>CVLTWT</strong></td><td>Bus voltage/delta voltage weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>CAMPWT</strong></td><td>Ampere flow in circuit weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>LSHDWT</strong></td><td>Load shed active power weighting</td><td>10.0</td></tr>
+                                    <tr><td><strong>CMWIWT</strong></td><td>Area active interchange weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>CMVIWT</strong></td><td>Area reactive interchange weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>CSVRWT</strong></td><td>System reactive reserve weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>TVRPWT, TRAPWT, TVAPWT</strong></td><td>Transformer tap weightings</td><td>1.0</td></tr>
+                                    <tr><td><strong>YPSOWT</strong></td><td>Shunt susceptance weighting</td><td>1.0</td></tr>
+                                    <tr><td><strong>RMWMIN, RMWMAX</strong></td><td>Active power reserve limits (MW)</td><td>0.0/10000.0</td></tr>
+                                    <tr><td><strong>RSMVAR, RXMVAR</strong></td><td>Reactive power reserve limits (Mvar)</td><td>0.0/10000.0</td></tr>
+                                    <tr><td><strong>JTAP</strong></td><td>Max tap changes per execution</td><td>6</td></tr>
+                                    <tr><td><strong>LOGNUM</strong></td><td>Control output log queue</td><td>1</td></tr>
+                                    <tr><td><strong>CNTP01-CNTP09</strong></td><td>Loss function control type status</td><td>"N"</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 13.2: SOAPPX ========== -->
+                    <div id="soappx" class="content-section">
+                        <h2>OPF Control Sequencing (SOAPPX)</h2>
+                        <p class="text-muted">Key Element: RECORD | Single record</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Control Sequencing Weighting Factors</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>PGENWS</strong></td><td>Generator/BIG active power</td><td>1.0</td></tr>
+                                    <tr><td><strong>CGENWS</strong></td><td>Generator reactive power</td><td>1.0</td></tr>
+                                    <tr><td><strong>VGENWS</strong></td><td>Generator voltage setpoint</td><td>1.0</td></tr>
+                                    <tr><td><strong>CVLTWS</strong></td><td>Bus voltage/delta voltage</td><td>1.0</td></tr>
+                                    <tr><td><strong>CAMPWS</strong></td><td>Ampere flow</td><td>1.0</td></tr>
+                                    <tr><td><strong>LSHDWS</strong></td><td>Load shed</td><td>10.0</td></tr>
+                                    <tr><td><strong>CMWIWS</strong></td><td>Area active interchange</td><td>1.0</td></tr>
+                                    <tr><td><strong>CMVIWS</strong></td><td>Area reactive interchange</td><td>1.0</td></tr>
+                                    <tr><td><strong>CSVRWS</strong></td><td>System reactive reserve</td><td>1.0</td></tr>
+                                    <tr><td><strong>TVRPWS, TRAPWS, TVAPWS</strong></td><td>Transformer tap controls</td><td>1.0</td></tr>
+                                    <tr><td><strong>YPSOWS</strong></td><td>Shunt susceptance</td><td>1.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 13.3: SOISUD ========== -->
+                    <div id="soisud" class="content-section">
+                        <h2>OPF Non-Separable Controls (SOISUD)</h2>
+                        <p class="text-muted">Key Elements: ISETNO, EQPNAM | Max: SMP MXSIMD | Groups: 16 | Devices per group: 8</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">SOISUD Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>ISETNO</strong></td><td>Control group number (0-16)</td><td>0</td></tr>
+                                    <tr><td><strong>EQPNAM</strong></td><td>Equipment customer name</td><td>Required</td></tr>
+                                    <tr><td><strong>IDTYPE</strong></td><td>Control device type</td><td>"VLTS"</td></tr>
+                                    <tr><td colspan="3">IDTYPE values: VRPA (combined VR-PA), TRVR (voltage ratio), TRPA (phase angle), MWSP (active power), VLTS (voltage), SHNT (shunt)</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 13.4: SOUCAR ========== -->
+                    <div id="soucar" class="content-section">
+                        <h2>OPF Internal Area Import/Export Limits (SOUCAR)</h2>
+                        <p class="text-muted">Key Element: UCNAME | Max: SMP MAXUCA</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">SOUCAR Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>UCNAME</strong></td><td>OPF internal area name</td><td>Required</td></tr>
+                                    <tr><td><strong>SEQNUM</strong></td><td>Area number (1-MAXUCA)</td><td>1</td></tr>
+                                    <tr><td><strong>PHIGHL, PLOWLI</strong></td><td>Active import/export limits (MW)</td><td>99999.0</td></tr>
+                                    <tr><td><strong>QHIGHL, QLOWLI</strong></td><td>Reactive import/export limits (Mvar)</td><td>99999.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 13.5: SOUCCK ========== -->
+                    <div id="soucck" class="content-section">
+                        <h2>OPF Internal Area Boundary Circuit Data (SOUCCK)</h2>
+                        <p class="text-muted">Key Element: CKTNAM | Max: SMP MAXLIN</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">SOUCCK Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CKTNAM</strong></td><td>Boundary circuit name</td><td>Required</td></tr>
+                                    <tr><td><strong>UCARNO</strong></td><td>OPF internal area number</td><td>0</td></tr>
+                                    <tr><td><strong>UCFLAG</strong></td><td>In area flag (Y/N)</td><td>"N"</td></tr>
+                                    <tr><td><strong>FTFLAG</strong></td><td>Metered end (F/T)</td><td>"F"</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.1: SOSTES ========== -->
+                    <div id="sostes" class="content-section">
+                        <h2>State Estimator Parameters (SOSTES)</h2>
+                        <p class="text-muted">Key Element: RECORD | Single record</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Allocation Set Start Dates</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>Set 1 (Spring)</strong></td><td>SPRMON, SPRDAY</td><td>3, 21</td></tr>
+                                    <tr><td><strong>Set 2 (Summer)</strong></td><td>SUMMON, SUMDAY</td><td>6, 21</td></tr>
+                                    <tr><td><strong>Set 3 (Fall)</strong></td><td>FALMON, FALDAY</td><td>9, 21</td></tr>
+                                    <tr><td><strong>Set 4 (Winter)</strong></td><td>WINMON, WINDAY</td><td>12, 12</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.2: SORASC ========== -->
+                    <div id="sorasc" class="content-section">
+                        <h2>Remedial Action Scheme (SORASC)</h2>
+                        <p class="text-muted">Key Element: RASNAM | Max: MXRASC</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SORASC Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>RASNAM</strong></td><td>RAS name</td><td>Required</td></tr>
+                                    <tr><td><strong>SUBNAM, PNTNAM</strong></td><td>SCADA arming status point</td><td>" "</td></tr>
+                                    <tr><td><strong>STRMNT, STRDAY</strong></td><td>Arming period start</td><td>1, 1</td></tr>
+                                    <tr><td><strong>ENDMNT, ENDDAY</strong></td><td>Arming period end</td><td>12, 31</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.3: SOTRPA ========== -->
+                    <div id="sotrpa" class="content-section">
+                        <h2>Transfer Paths (SOTRPA)</h2>
+                        <p class="text-muted">Key Element: PANAME | Max: SMP MXTRPA</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SOTRPA Parameters</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>PANAME</strong></td><td>Transfer path name</td><td>Required</td></tr>
+                                    <tr><td><strong>FRARNM, TOARNM</strong></td><td>From/To control area names</td><td>" "</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.4: SOHVDC ========== -->
+                    <div id="sohvdcc" class="content-section">
+                        <h2>HVDC System (SOHVDC)</h2>
+                        <p class="text-muted">Key Elements: DCNAME, SETNO | Max: MXHVDC systems, MXDCSET sets</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">HVDC Model</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Q = a|P|² + b|P| + c (different coefficients for rectifier/inverter)</p>
+                                <table class="table">
+                                    <tr><td><strong>DCNAME</strong></td><td>HVDC system name</td><td>Required</td></tr>
+                                    <tr><td><strong>SETNO</strong></td><td>Coefficient set number (1-MXDCSET)</td><td>Required</td></tr>
+                                    <tr><td><strong>CBLNMF, CBLNMT</strong></td><td>Load names at from/to ends</td><td>Required</td></tr>
+                                    <tr><td><strong>FRA, FRB, FRC</strong></td><td>From end rectifier coefficients</td><td>Required</td></tr>
+                                    <tr><td><strong>FIA, FIB, FIC</strong></td><td>From end inverter coefficients</td><td>Required</td></tr>
+                                    <tr><td><strong>TRA, TRB, TRC</strong></td><td>To end rectifier coefficients</td><td>Required</td></tr>
+                                    <tr><td><strong>TIA, TIB, TIC</strong></td><td>To end inverter coefficients</td><td>Required</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.5: SOSVC ========== -->
+                    <div id="sosvc" class="content-section">
+                        <h2>Static Var Compensator Model Data (SOSVC)</h2>
+                        <p class="text-muted">Key Element: CBGNAM | Max: MXNSVC</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">SVC Model</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>CBGNAM</strong></td><td>SVC name (from SOBGEN)</td><td>Required</td></tr>
+                                    <tr><td><strong>BSVCMX, BSVCMN</strong></td><td>SVC max/min susceptance</td><td>999.0/-999.0</td></tr>
+                                    <tr><td><strong>BFC</strong></td><td>Fixed shunt capacitor susceptance</td><td>0.0</td></tr>
+                                    <tr><td><strong>BTSC, NTSC</strong></td><td>TSC unit susceptance and count</td><td>0.0/0</td></tr>
+                                    <tr><td><strong>SVCKV1, SVCTV1-3</strong></td><td>Gain and time constants</td><td>1.0/0.0</td></tr>
+                                    <tr><td><strong>VTHOLD</strong></td><td>TSC control voltage threshold</td><td>0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.6: SOMOTR ========== -->
+                    <div id="somotr" class="content-section">
+                        <h2>Motor Data (SOMOTR)</h2>
+                        <p class="text-muted">Key Element: MOTNAM | Max: SMP MXMOTOR</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Motor Model for Fault Calculation</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>MOTNAM</strong></td><td>Motor model name</td><td>Required</td></tr>
+                                    <tr><td><strong>TYPE</strong></td><td>Motor type (1=induction, 2=synchronous)</td><td>1</td></tr>
+                                    <tr><td><strong>RATING</strong></td><td>Motor rating (MVA)</td><td>Required</td></tr>
+                                    <tr><td><strong>VNOM</strong></td><td>Nominal voltage (KV)</td><td>Required</td></tr>
+                                    <tr><td><strong>XSUBT, RSUBT</strong></td><td>Subtransient reactance/resistance</td><td>Required/0.0</td></tr>
+                                    <tr><td><strong>XTRAN, RTRAN</strong></td><td>Transient reactance/resistance</td><td>Required/0.0</td></tr>
+                                    <tr><td><strong>X2, R2</strong></td><td>Negative sequence</td><td>Required/0.0</td></tr>
+                                    <tr><td><strong>X0, R0</strong></td><td>Zero sequence</td><td>BIGREAL/0.0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 14.7: SOMODL ========== -->
+                    <div id="somodl" class="content-section">
+                        <h2>Model Type Identification (SOMODL)</h2>
+                        <p class="text-muted">Key Element: MDLMNE | Max: SMP MXMODL</p>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Model Type Definition</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr><td><strong>MDLMNE</strong></td><td>Model mnemonic (8 char)</td><td>" "</td></tr>
+                                    <tr><td><strong>MDLNAM</strong></td><td>Long model name (40 char)</td><td>" "</td></tr>
+                                    <tr><td><strong>KEYNAM</strong></td><td>Key data structure mnemonic</td><td>" "</td></tr>
+                                    <tr><td><strong>KEYTYP</strong></td><td>Key type (0=record, 1=bank)</td><td>0</td></tr>
+                                    <tr><td><strong>NPARLL</strong></td><td>Number of parallel data structures</td><td>0</td></tr>
+                                    <tr><td><strong>DSNM01-DSNM30</strong></td><td>Parallel data structure mnemonics</td><td>" "</td></tr>
+                                    <tr><td><strong>NOINOX</strong></td><td>Indexing requirement flag</td><td>0</td></tr>
+                                    <tr><td><strong>ILARGE</strong></td><td>Large event code flag</td><td>0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== SECTION 15: LOAD FLOW VERIFICATION ========== -->
+                    <div id="loadflow-verification" class="content-section">
+                        <h2>Load Flow Solution Verification</h2>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Verification Methods</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Default Method:</h6>
+                                <ul>
+                                    <li>SOGEN1.PG, QG - Generator outputs</li>
+                                    <li>SOBGEX - BIG allocation sets</li>
+                                    <li>SOLOAX - Load allocation sets</li>
+                                    <li>SORBVX - Regulated bus voltages</li>
+                                    <li>SOTRAN.TAPINI, FIXPH, FIXVR - Transformer settings</li>
+                                </ul>
+                                
+                                <h6 class="mt-3">IEEE Method:</h6>
+                                <p>ASCII file in IEEE Common Format (1973). Must specify allocation set, day type, hour for case.</p>
+                                <p>Bus data mapping uses SOBUSB.ALTNAM or SORBUS.ALTNAM.</p>
+                                
+                                <h6 class="mt-3">PSSE Method:</h6>
+                                <p>Similar restrictions to IEEE format.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Content Modal -->
+<div class="modal fade" id="pdfContentModal" tabindex="-1" aria-labelledby="pdfContentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-id" id="pdfContentModalLabel">
+                    <i class="bi bi-file-pdf me-2"></i>PDF Documentation: <span id="parameterName"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="pdfLoadingSpinner" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Searching PDF documentation...</p>
+                </div>
+                <div id="pdfContentDisplay">
+                    <!-- PDF content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <div id="resultNavigation" style="display: none;">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="prevResult" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                    <span class="mx-3" id="resultCounter">Result <span id="currentResult">1</span> of <span id="totalResults">1</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="nextResult">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-secondary ms-auto" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Section Navigation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('#saSidebarNav a');
+        const sections = document.querySelectorAll('.content-section');
+
+        // Function to show selected section and hide others
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active state in sidebar
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`#saSidebarNav a[data-section="${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Add click handlers to all sidebar links
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1); // Remove # from href
+                showSection(sectionId);
+                
+                // If this is inside an accordion, don't propagate to accordion toggle
+                e.stopPropagation();
+            });
+        });
+
+        // Show overview by default
+        showSection('overview');
+
+        // Make all parameter names in tables clickable
+        const parameterElements = document.querySelectorAll('table tbody tr td:first-child strong');
+        parameterElements.forEach(element => {
+            element.style.cursor = 'pointer';
+            element.style.color = '#0d6efd';
+            element.style.textDecoration = 'underline';
+            element.setAttribute('title', 'Click to view PDF documentation');
+            
+            element.addEventListener('click', function() {
+                const paramName = this.textContent.trim();
+                searchPdfForParameter(paramName);
+            });
+        });
+    });
+
+    // Global variable to store search results
+    let searchResults = [];
+    let currentResultIndex = 0;
+
+    // Function to search PDF for parameter documentation
+    function searchPdfForParameter(paramName) {
+        const modal = new bootstrap.Modal(document.getElementById('pdfContentModal'));
+        const modalTitle = document.getElementById('parameterName');
+        const loadingSpinner = document.getElementById('pdfLoadingSpinner');
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        const resultNav = document.getElementById('resultNavigation');
+        
+        // Reset results
+        searchResults = [];
+        currentResultIndex = 0;
+        
+        // Set parameter name in modal title
+        modalTitle.textContent = paramName;
+        
+        // Show modal with loading spinner
+        loadingSpinner.style.display = 'block';
+        contentDisplay.style.display = 'none';
+        contentDisplay.innerHTML = '';
+        resultNav.style.display = 'none';
+        modal.show();
+        
+        // Make AJAX call to search PDF
+        fetch('/CA/SearchPdf', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                parameter: paramName,
+                pdfPath: '/pdf/s0301100.pdf'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            
+            if (data.success && data.results && data.results.length > 0) {
+                searchResults = data.results;
+                currentResultIndex = 0;
+                
+                // Show navigation if more than one result
+                if (searchResults.length > 1) {
+                    resultNav.style.display = 'block';
+                    document.getElementById('totalResults').textContent = searchResults.length;
+                }
+                
+                // Display first result
+                displayResult(0);
+            } else {
+                contentDisplay.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Not Found:</strong> No documentation found for parameter "${paramName}" in the PDF.
+                    </div>
+                    <p>The parameter may be documented elsewhere or under a different name.</p>
+                `;
+            }
+        })
+        .catch(error => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            contentDisplay.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle me-2"></i>
+                    <strong>Error:</strong> Failed to search PDF documentation.
+                </div>
+                <p>Please try again later or contact support.</p>
+            `;
+            console.error('PDF search error:', error);
+        });
+    }
+
+    // Function to display a specific result
+    function displayResult(index) {
+        if (index < 0 || index >= searchResults.length) return;
+        
+        currentResultIndex = index;
+        const result = searchResults[index];
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        
+        contentDisplay.innerHTML = `
+            <div class="alert alert-info">
+                <strong>Found in PDF:</strong> ${result.fileName}
+                <br><strong>Page:</strong> ${result.pageNumber}
+                ${searchResults.length > 1 ? `<br><span class="badge bg-primary">Result ${index + 1} of ${searchResults.length}</span>` : ''}
+            </div>
+            <div class="pdf-content">
+                <pre style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif;">${escapeHtml(result.content)}</pre>
+            </div>
+        `;
+        
+        // Update navigation buttons
+        document.getElementById('currentResult').textContent = index + 1;
+        document.getElementById('prevResult').disabled = (index === 0);
+        document.getElementById('nextResult').disabled = (index === searchResults.length - 1);
+    }
+
+    // Add event listeners for navigation buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('prevResult').addEventListener('click', function() {
+            if (currentResultIndex > 0) {
+                displayResult(currentResultIndex - 1);
+            }
+        });
+        
+        document.getElementById('nextResult').addEventListener('click', function() {
+            if (currentResultIndex < searchResults.length - 1) {
+                displayResult(currentResultIndex + 1);
+            }
+        });
+    });
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+  /* Bootstrap Icons CDN */
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+    /* Sidebar styling */
+    .sidebar {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar .list-group-item {
+        border-left: none;
+        border-right: none;
+        cursor: pointer;
+    }
+
+    .sidebar .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .sidebar .accordion-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .sidebar .accordion-button:not(.collapsed) {
+        background-color: #e7f1ff;
+    }
+
+    /* Content area styling */
+    .content-area {
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .content-section {
+        display: none;
+    }
+
+    .content-section.active {
+        display: block;
+    }
+
+    /* Card header styling */
+    .card-header h5 {
+        margin-bottom: 0;
+    }
+
+    /* Table styling */
+    table {
+        font-size: 0.9rem;
+    }
+
+    .table td, .table th {
+        padding: 0.5rem;
+    }
+
+    /* Clickable parameter names */
+    table tbody tr td:first-child strong {
+        transition: all 0.2s ease;
+    }
+
+    table tbody tr td:first-child strong:hover {
+        color: #0a58ca !important;
+        text-decoration: underline !important;
+        background-color: #f8f9fa;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    /* PDF Modal styling */
+    #pdfContentModal .modal-body {
+        max-height: 70vh;
+    }
+
+    .pdf-content {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .pdf-content pre {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #e9ecef;
+        line-height: 1.6;
+    }
+
+    /* Result navigation styling */
+    #resultCounter {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    #resultNavigation button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    #resultNavigation .btn {
+        min-width: 100px;
+    }
+
+  
+</style>

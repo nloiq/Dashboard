@@ -1,0 +1,515 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Admin Dashboard"];
+}
+
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">
+            <i class="fas fa-tachometer-alt me-2"></i>@ViewData["Title"]
+        </h1>
+        <div>
+            <button class="btn btn-primary" onclick="location.reload()">
+                <i class="fas fa-sync-alt me-2"></i>@Localizer["Refresh"]
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row">
+        <!-- Total Users Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                @Localizer["Total Users"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalUsers">-</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Sessions Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                @Localizer["Active Sessions"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeSessions">-</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-plug fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Users Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                @Localizer["Active Users"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeUsers">-</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sessions Today Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                @Localizer["Sessions Today"]
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="sessionsToday">-</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-day fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Row -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-bolt me-2"></i>@Localizer["Quick Actions"]
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <a asp-controller="Admin" asp-action="UserSessions" class="btn btn-primary w-100 py-3">
+                                <i class="fas fa-users-cog me-2"></i>@Localizer["Manage Sessions"]
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a asp-controller="Admin" asp-action="LiveSessions" class="btn btn-success w-100 py-3">
+                                <i class="fas fa-broadcast-tower me-2"></i>@Localizer["Live Sessions"]
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a asp-controller="Admin" asp-action="SessionStatistics" class="btn btn-info w-100 py-3">
+                                <i class="fas fa-chart-pie me-2"></i>@Localizer["Statistics"]
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <form asp-action="CleanupExpiredSessions" method="post">
+                                <button type="submit" class="btn btn-warning w-100 py-3" 
+                                        onclick="return confirm('@Localizer["This will remove all expired sessions. Continue?"]')">
+                                    <i class="fas fa-broom me-2"></i>@Localizer["Cleanup Sessions"]
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity & Top Users Row -->
+    <div class="row">
+        <!-- Recent Active Sessions -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-history me-2"></i>@Localizer["Recent Active Sessions"]
+                    </h6>
+                    <a asp-action="LiveSessions" class="btn btn-sm btn-primary">@Localizer["View All"]</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="recentSessionsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@Localizer["User"]</th>
+                                    <th>@Localizer["Device"]</th>
+                                    <th>@Localizer["IP"]</th>
+                                    <th>@Localizer["Last Activity"]</th>
+                                    <th>@Localizer["Status"]</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentSessionsBody">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">@Localizer["Loading..."]</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Active Users -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-trophy me-2"></i>@Localizer["Most Active Users"]
+                    </h6>
+                    <a asp-action="UserSessions" class="btn btn-sm btn-primary">@Localizer["View All"]</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="topUsersTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@Localizer["User"]</th>
+                                    <th>@Localizer["Active Sessions"]</th>
+                                    <th>@Localizer["Total Sessions"]</th>
+                                    <th>@Localizer["Last Seen"]</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topUsersBody">
+                                <tr>
+                                    <td colspan="4" class="text-center py-4">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">@Localizer["Loading..."]</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Trends Chart -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-chart-line me-2"></i>@Localizer["Session Trends (Last 7 Days)"]
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="sessionTrendsChart" style="height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDashboardData();
+        loadRecentSessions();
+        loadTopUsers();
+        loadSessionTrends();
+        
+        // Refresh data every 30 seconds
+        setInterval(function() {
+            if (!document.hidden) {
+                loadDashboardData();
+                loadRecentSessions();
+                loadTopUsers();
+            }
+        }, 30000);
+    });
+
+    function loadDashboardData() {
+        fetch('/Admin/GetDashboardStats')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('totalUsers').textContent = data.totalUsers;
+                document.getElementById('activeSessions').textContent = data.activeSessions;
+                document.getElementById('activeUsers').textContent = data.activeUsers;
+                document.getElementById('sessionsToday').textContent = data.sessionsToday;
+            })
+            .catch(error => {
+                console.error('Error loading dashboard stats:', error);
+                setDefaultValues();
+            });
+    }
+
+    function setDefaultValues() {
+        document.getElementById('totalUsers').textContent = '0';
+        document.getElementById('activeSessions').textContent = '0';
+        document.getElementById('activeUsers').textContent = '0';
+        document.getElementById('sessionsToday').textContent = '0';
+    }
+
+    function loadRecentSessions() {
+        fetch('/Admin/GetRecentSessions')
+            .then(response => response.json())
+            .then(sessions => {
+                const tbody = document.getElementById('recentSessionsBody');
+                
+                if (!sessions || sessions.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                <i class="fas fa-info-circle me-2"></i>@Localizer["No recent sessions"]
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                sessions.slice(0, 5).forEach(session => {
+                    const lastActivity = new Date(session.lastActivity);
+                    const timeAgo = getTimeAgo(lastActivity);
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle-xs me-2">
+                                        <span class="initials-xs">${session.userName?.charAt(0) || '?'}</span>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">${session.userName || 'Unknown'}</div>
+                                        <small class="text-muted">${session.email || ''}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <i class="fas fa-${session.isMobile ? 'mobile-alt' : 'desktop'} me-1"></i>
+                                ${session.browser || 'Unknown'}
+                            </td>
+                            <td><span class="font-monospace">${session.ipAddress || 'Unknown'}</span></td>
+                            <td title="${lastActivity.toLocaleString()}">
+                                <div>${timeAgo}</div>
+                                <small class="text-muted">${lastActivity.toLocaleTimeString()}</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">
+                                    <i class="fas fa-circle me-1"></i>@Localizer["Active"]
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tbody.innerHTML = html;
+            })
+            .catch(error => {
+                console.error('Error loading recent sessions:', error);
+                document.getElementById('recentSessionsBody').innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>@Localizer["Error loading data"]
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+
+    function loadTopUsers() {
+        fetch('/Admin/GetTopUsers')
+            .then(response => response.json())
+            .then(users => {
+                const tbody = document.getElementById('topUsersBody');
+                
+                if (!users || users.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center py-4">
+                                <i class="fas fa-info-circle me-2"></i>@Localizer["No user data"]
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                users.slice(0, 5).forEach(user => {
+                    const lastSeen = user.lastSeen ? new Date(user.lastSeen) : null;
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle-xs me-2">
+                                        <span class="initials-xs">${user.firstName?.charAt(0) || ''}${user.lastName?.charAt(0) || ''}</span>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">${user.fullName || 'Unknown'}</div>
+                                        <small class="text-muted">${user.email || ''}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">${user.activeSessions}</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">${user.totalSessions}</span>
+                            </td>
+                            <td>
+                                ${lastSeen ? getTimeAgo(lastSeen) : 'Never'}
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tbody.innerHTML = html;
+            })
+            .catch(error => {
+                console.error('Error loading top users:', error);
+                document.getElementById('topUsersBody').innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>@Localizer["Error loading data"]
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+
+    function loadSessionTrends() {
+        fetch('/Admin/GetSessionTrends')
+            .then(response => response.json())
+            .then(data => {
+                const ctx = document.getElementById('sessionTrendsChart').getContext('2d');
+                
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.labels || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: '@Localizer["Active Sessions"]',
+                            data: data.sessions || [0, 0, 0, 0, 0, 0, 0],
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.1,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error loading session trends:', error);
+            });
+    }
+
+    function getTimeAgo(date) {
+        const seconds = Math.floor((new Date() - date) / 1000);
+        
+        let interval = seconds / 31536000;
+        if (interval > 1) return Math.floor(interval) + ' years ago';
+        
+        interval = seconds / 2592000;
+        if (interval > 1) return Math.floor(interval) + ' months ago';
+        
+        interval = seconds / 86400;
+        if (interval > 1) return Math.floor(interval) + ' days ago';
+        
+        interval = seconds / 3600;
+        if (interval > 1) return Math.floor(interval) + ' hours ago';
+        
+        interval = seconds / 60;
+        if (interval > 1) return Math.floor(interval) + ' minutes ago';
+        
+        return Math.floor(seconds) + ' seconds ago';
+    }
+</script>
+
+<style>
+    .border-left-primary { border-left: 4px solid #4e73df !important; }
+    .border-left-success { border-left: 4px solid #1cc88a !important; }
+    .border-left-info { border-left: 4px solid #36b9cc !important; }
+    .border-left-warning { border-left: 4px solid #f6c23e !important; }
+    
+    .avatar-circle-xs {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .initials-xs {
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    
+    .card {
+        border-radius: 15px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    }
+    
+    .btn {
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .font-monospace {
+        font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Consolas', monospace;
+    }
+    
+    .table td {
+        vertical-align: middle;
+    }
+</style>

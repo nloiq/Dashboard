@@ -1,0 +1,445 @@
+@model Dashboard.ViewModels.SE.SETuningGuideModel
+@{
+    ViewData["Title"] = "State Estimator (SE) - Integrated Functions";
+}
+
+<!--
+    ======================================================================
+    STATE ESTIMATOR (SE) - INTEGRATED FUNCTIONS
+    ======================================================================
+    Description: This page informs clients that State Estimator functionality
+                 is built-in and integrated into multiple system modules
+                 (CA, AGC, ESA, DTS, SMP, PP) for seamless operation.
+-->
+
+<!-- Main Container -->
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header Section with Icon and Title -->
+            <div class="text-center mb-5">
+                <div class="display-1 mb-3">
+                    <i class="fas fa-project-diagram text-primary" style="font-size: 4rem;"></i>
+                </div>
+                <h1 class="display-4 fw-bold text-dark mb-3">State Estimator (SE)</h1>
+                <h3 class="text-muted mb-4">Integrated into Multiple System Functions</h3>
+            </div>
+
+            <!-- Main Alert Card -->
+            <div class="card border-primary bg-light mb-5 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="alert alert-info border-0" role="alert">
+                        <div class="d-flex align-items-start">
+                            <div class="me-3">
+                                <i class="fas fa-lightbulb" style="font-size: 2rem; color: #0c5460;"></i>
+                            </div>
+                            <div>
+                                <h5 class="alert-heading fw-bold">Built-in Functionality</h5>
+                                <p class="mb-0">
+                                    The State Estimator (SE) is a core component that has been seamlessly integrated into multiple 
+                                    system applications. Rather than existing as a standalone module, SE functionality is embedded 
+                                    within other system functions to provide real-time system state monitoring and analysis capabilities 
+                                    across the entire platform.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integration Details Section -->
+            <h2 class="fw-bold text-primary mb-4">
+                <i class="fas fa-cube me-2"></i>Where SE is Integrated
+            </h2>
+
+            <div class="row g-4 mb-5">
+                <!-- CA Module -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-left border-warning" style="border-left: 4px solid #ffc107;">
+                        <div class="card-body">
+                            <h5 class="card-title text-warning">
+                                <i class="fas fa-shield-alt me-2"></i>CA (Contingency Analysis)
+                            </h5>
+                            <p class="card-text">
+                                Uses SE results for accurate system state assessment to perform contingency analysis and 
+                                identify potential network vulnerabilities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AGC Module -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-left border-success" style="border-left: 4px solid #28a745;">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">
+                                <i class="fas fa-bolt me-2"></i>AGC (Automatic Generation Control)
+                            </h5>
+                            <p class="card-text">
+                                Leverages SE for accurate frequency support and generation control based on real-time 
+                                system state data.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESA Module -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-left border-danger" style="border-left: 4px solid #dc3545;">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger">
+                                <i class="fas fa-calendar-check me-2"></i>ESA (Energy System Analysis)
+                            </h5>
+                            <p class="card-text">
+                                Integrates SE data for energy analysis, stability assessment, and system performance 
+                                evaluation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DTS Module -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-left border-info" style="border-left: 4px solid #17a2b8;">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">
+                                <i class="fas fa-graduation-cap me-2"></i>DTS (Dispatchers Training Simulator)
+                            </h5>
+                            <p class="card-text">
+                                Provides realistic SE simulation data for training operators on state estimation techniques 
+                                and system monitoring.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMP Module -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-left border-purple" style="border-left: 4px solid #6f42c1;">
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: #6f42c1;">
+                                <i class="fas fa-chart-line me-2"></i>SMP (Security Monitoring Platform)
+                            </h5>
+                            <p class="card-text">
+                                Enables comprehensive security monitoring by utilizing SE estimates for continuous 
+                                system state awareness.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PP Module -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-left border-secondary" style="border-left: 4px solid #6c757d;">
+                        <div class="card-body">
+                            <h5 class="card-title text-secondary">
+                                <i class="fas fa-tasks me-2"></i>PP (Production Planning)
+                            </h5>
+                            <p class="card-text">
+                                Incorporates SE estimates for optimal production planning and resource allocation 
+                                decisions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Benefits Section -->
+            <h2 class="fw-bold text-primary mb-4">
+                <i class="fas fa-check-circle me-2"></i>Key Benefits
+            </h2>
+
+            <div class="row g-3 mb-5">
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="display-6 text-success">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold">Seamless Integration</h5>
+                            <p class="text-muted">Complete integration across all system modules ensures consistent state estimation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="display-6 text-info">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold">Real-Time Performance</h5>
+                            <p class="text-muted">Provides accurate, real-time system state data for operational decisions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="display-6 text-warning">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold">Enhanced Reliability</h5>
+                            <p class="text-muted">Improves system reliability through accurate state assessment and monitoring.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="display-6 text-danger">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold">Data Consistency</h5>
+                            <p class="text-muted">Ensures consistent and reliable state data across all system functions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Info Card -->
+            <div class="card bg-primary text-white shadow-lg">
+                <div class="card-body p-5 text-center">
+                    <h4 class="fw-bold mb-3">
+                        <i class="fas fa-info-circle me-2"></i>For More Information
+                    </h4>
+                    <p class="mb-3 lead">
+                        Please refer to the specific modules above to see how SE functionality is utilized within each system application.
+                    </p>
+                    <p class="text-white-50 small mb-0">
+                        State Estimator is a core component designed to work seamlessly with all system modules for optimal performance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Content Modal -->
+<div class="modal fade" id="pdfContentModal" tabindex="-1" aria-labelledby="pdfContentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-id" id="pdfContentModalLabel">
+                    <i class="bi bi-file-pdf me-2"></i>PDF Documentation: <span id="parameterName"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="pdfLoadingSpinner" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Searching PDF documentation...</p>
+                </div>
+                <div id="pdfContentDisplay">
+                    <!-- PDF content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <div id="resultNavigation" style="display: none;">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="prevResult" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                    <span class="mx-3" id="resultCounter">Result <span id="currentResult">1</span> of <span id="totalResults">1</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="nextResult">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-secondary ms-auto" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for PDF Search -->
+<script>
+    // Global variable to store search results
+    let searchResults = [];
+    let currentResultIndex = 0;
+
+    // Function to search PDF for parameter documentation
+    function searchPdfForParameter(paramName) {
+        const modal = new bootstrap.Modal(document.getElementById('pdfContentModal'));
+        const modalTitle = document.getElementById('parameterName');
+        const loadingSpinner = document.getElementById('pdfLoadingSpinner');
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        const resultNav = document.getElementById('resultNavigation');
+        
+        // Reset results
+        searchResults = [];
+        currentResultIndex = 0;
+        
+        // Set parameter name in modal title
+        modalTitle.textContent = paramName;
+        
+        // Show modal with loading spinner
+        loadingSpinner.style.display = 'block';
+        contentDisplay.style.display = 'none';
+        contentDisplay.innerHTML = '';
+        resultNav.style.display = 'none';
+        modal.show();
+        
+        // Make AJAX call to search PDF
+        fetch('/SE/SearchPdf', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                parameter: paramName,
+                pdfPath: '/pdf/s0301100.pdf'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            
+            if (data.success && data.results && data.results.length > 0) {
+                searchResults = data.results;
+                currentResultIndex = 0;
+                
+                // Show navigation if more than one result
+                if (searchResults.length > 1) {
+                    resultNav.style.display = 'block';
+                    document.getElementById('totalResults').textContent = searchResults.length;
+                }
+                
+                // Display first result
+                displayResult(0);
+            } else {
+                contentDisplay.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Not Found:</strong> No documentation found for parameter "${paramName}" in the PDF.
+                    </div>
+                    <p>The parameter may be documented elsewhere or under a different name.</p>
+                `;
+            }
+        })
+        .catch(error => {
+            loadingSpinner.style.display = 'none';
+            contentDisplay.style.display = 'block';
+            contentDisplay.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle me-2"></i>
+                    <strong>Error:</strong> Failed to search PDF documentation.
+                </div>
+                <p>Please try again later or contact support.</p>
+            `;
+            console.error('PDF search error:', error);
+        });
+    }
+
+    // Function to display a specific result
+    function displayResult(index) {
+        if (index < 0 || index >= searchResults.length) return;
+        
+        currentResultIndex = index;
+        const result = searchResults[index];
+        const contentDisplay = document.getElementById('pdfContentDisplay');
+        
+        contentDisplay.innerHTML = `
+            <div class="alert alert-info">
+                <strong>Found in PDF:</strong> ${result.fileName}
+                <br><strong>Page:</strong> ${result.pageNumber}
+                ${searchResults.length > 1 ? `<br><span class="badge bg-primary">Result ${index + 1} of ${searchResults.length}</span>` : ''}
+            </div>
+            <div class="pdf-content">
+                <pre style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif;">${escapeHtml(result.content)}</pre>
+            </div>
+        `;
+        
+        // Update navigation buttons
+        document.getElementById('currentResult').textContent = index + 1;
+        document.getElementById('prevResult').disabled = (index === 0);
+        document.getElementById('nextResult').disabled = (index === searchResults.length - 1);
+    }
+
+    // Add event listeners for navigation buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('prevResult').addEventListener('click', function() {
+            if (currentResultIndex > 0) {
+                displayResult(currentResultIndex - 1);
+            }
+        });
+        
+        document.getElementById('nextResult').addEventListener('click', function() {
+            if (currentResultIndex < searchResults.length - 1) {
+                displayResult(currentResultIndex + 1);
+            }
+        });
+    });
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+<style>
+    .border-left {
+        border-left: 4px solid;
+    }
+
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .display-6 {
+        font-size: 2.5rem;
+    }
+
+    /* PDF Modal styling */
+    #pdfContentModal .modal-body {
+        max-height: 70vh;
+    }
+
+    .pdf-content {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .pdf-content pre {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #e9ecef;
+        line-height: 1.6;
+    }
+
+    /* Result navigation styling */
+    #resultCounter {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    #resultNavigation button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    #resultNavigation .btn {
+        min-width: 100px;
+    }
+</style>

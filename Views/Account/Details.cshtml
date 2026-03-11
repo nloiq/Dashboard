@@ -1,0 +1,150 @@
+﻿@using Dashboard.ViewModels.Users
+@model UserDetailsViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["User Details"];
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-transparent d-flex justify-content-between align-items-center">
+            <h5 class="m-0 font-weight-bold text-primary">
+                <i class="fas fa-user-circle me-2"></i>@ViewData["Title"]
+            </h5>
+            <div>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="fas fa-edit me-2"></i>@Localizer["Edit"]
+                </a>
+                <a asp-action="Index" class="btn btn-secondary ms-2">
+                    <i class="fas fa-arrow-left me-2"></i>@Localizer["Back"]
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th class="w-25">@Localizer["Name"]:</th>
+                            <td>@Model.FirstName @Model.LastName</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Email"]:</th>
+                            <td>
+                                @Model.Email
+                                @if (Model.EmailConfirmed)
+                                {
+                                    <span class="badge bg-success ms-2">@Localizer["Confirmed"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning ms-2">@Localizer["Not Confirmed"]</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Phone"]:</th>
+                            <td>
+                                @(Model.PhoneNumber ?? "-")
+                                @if (Model.PhoneNumberConfirmed)
+                                {
+                                    <span class="badge bg-success ms-2">@Localizer["Confirmed"]</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Address"]:</th>
+                            <td>@(Model.Address ?? "-")</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["City"]:</th>
+                            <td>@(Model.City ?? "-")</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Country"]:</th>
+                            <td>@(Model.Country ?? "-")</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Date of Birth"]:</th>
+                            <td>@(Model.DateOfBirth?.ToString("yyyy-MM-dd") ?? "-")</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Status"]:</th>
+                            <td>
+                                @if (Model.IsActive)
+                                {
+                                    <span class="badge bg-success">@Localizer["Active"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@Localizer["Inactive"]</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Roles"]:</th>
+                            <td>
+                                @foreach (var role in Model.Roles)
+                                {
+                                    <span class="badge bg-info me-1">@role</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Created At"]:</th>
+                            <td>@(Model.CreatedAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Last Login"]:</th>
+                            <td>@(Model.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Two Factor"]:</th>
+                            <td>
+                                @if (Model.TwoFactorEnabled)
+                                {
+                                    <span class="badge bg-success">@Localizer["Enabled"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@Localizer["Disabled"]</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>@Localizer["Access Failed Count"]:</th>
+                            <td>@Model.AccessFailedCount</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="profile-avatar mx-auto mb-3">
+                            <span class="display-1">@Model.FirstName?.Substring(0, 1)@Model.LastName?.Substring(0, 1)</span>
+                        </div>
+                        <h5>@Model.FirstName @Model.LastName</h5>
+                        <p class="text-muted">@Model.Email</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-avatar {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+
+    .table th {
+        background-color: #f8f9fc;
+    }
+</style>

@@ -1,0 +1,575 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Generation Control - AGC Deep Dive"];
+}
+
+<!-- CDN Links -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    .nav-menu {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        margin: 20px 0 40px;
+    }
+    .nav-item {
+        padding: 12px 24px; background: white; border-radius: 30px;
+        text-decoration: none; color: #003a70; font-weight: 500;
+        transition: all 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item:hover, .nav-item.active {
+        background: #003a70; color: white; transform: translateY(-2px);
+    }
+    
+    .page-header {
+        background: linear-gradient(135deg, #003a70 0%, #002244 100%);
+        color: white; padding: 40px; border-radius: 20px; margin-bottom: 40px;
+    }
+    .page-header h1 { font-size: 2.8em; margin-bottom: 10px; }
+    .page-header .subtitle { font-size: 1.3em; opacity: 0.9; }
+    
+    .section {
+        background: white; border-radius: 20px; padding: 30px;
+        margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+        color: #003a70; border-bottom: 3px solid #e0e7f0;
+        padding-bottom: 15px; margin-bottom: 25px; font-size: 1.8em;
+    }
+    .section h3 {
+        color: #003a70; margin: 25px 0 15px; font-size: 1.4em;
+    }
+    
+    .formula-box {
+        background: #f8faff; padding: 25px; border-radius: 15px;
+        font-family: monospace; font-size: 1.2em; border-left: 5px solid #003a70;
+        margin: 20px 0; overflow-x: auto;
+    }
+    
+    .grid-2 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .grid-3 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px; margin: 25px 0;
+    }
+    
+    .mode-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px; margin: 15px 0;
+    }
+    .mode-item {
+        background: #f0f4f8; padding: 12px; text-align: center;
+        border-radius: 8px; font-weight: 500; color: #003a70;
+        border: 1px solid #dde7f0;
+    }
+    
+    .limit-diagram {
+        background: #f0f4f8; padding: 20px; border-radius: 10px;
+        margin: 20px 0; position: relative; height: 200px;
+    }
+    .limit-bar {
+        width: 100%; height: 40px; background: linear-gradient(90deg, 
+            #28a745 0%, #ffc107 50%, #dc3545 100%);
+        border-radius: 20px; margin: 30px 0; position: relative;
+    }
+    .limit-marker {
+        position: absolute; top: -30px; transform: translateX(-50%);
+        background: #003a70; color: white; padding: 5px 10px;
+        border-radius: 5px; font-size: 0.8em; white-space: nowrap;
+    }
+    
+    .table {
+        width: 100%; border-collapse: collapse; margin: 20px 0;
+    }
+    .table th {
+        background: #003a70; color: white; padding: 12px;
+        text-align: left; font-weight: 500;
+    }
+    .table td, .table th {
+        padding: 12px; border: 1px solid #dee2e6;
+    }
+    .table tr:nth-child(even) { background: #f8f9fa; }
+    .table tr:hover { background: #e9ecef; }
+    
+    .footer {
+        text-align: center; padding: 40px; color: #666;
+        border-top: 1px solid #ddd; margin-top: 50px;
+    }
+    
+    .code-block {
+        background: #1e1e1e; color: #d4d4d4; padding: 20px;
+        border-radius: 10px; font-family: 'Courier New', monospace;
+        overflow-x: auto; margin: 20px 0;
+    }
+    
+    .info-card {
+        background: #e8f4fd; border-left: 5px solid #003a70;
+        padding: 20px; border-radius: 10px; margin: 20px 0;
+    }
+    
+    .badge {
+        display: inline-block; background: #003a70; color: white;
+        padding: 5px 15px; border-radius: 20px; font-size: 0.8em;
+        margin-right: 5px;
+    }
+</style>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="@Url.Action("Index", "Home")" class="nav-item">Home</a>
+        <a href="@Url.Action("AGC", "Home")" class="nav-item active">Generation Control</a>
+        <a href="@Url.Action("Scheduling", "Home")" class="nav-item">Scheduling</a>
+        <a href="@Url.Action("Network", "Home")" class="nav-item">Network Apps</a>
+        <a href="@Url.Action("DTS", "Home")" class="nav-item">Training Simulator</a>
+        <a href="@Url.Action("Architecture", "Home")" class="nav-item">Architecture</a>
+        <a href="@Url.Action("CaseStudies", "Home")" class="nav-item">Case Studies</a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-tachometer-alt"></i> Generation Control</h1>
+        <div class="subtitle">Automatic Generation Control (AGC) - Deep Dive Technical Reference</div>
+        <div style="margin-top: 20px;">
+            <span class="badge">NERC CPS1/CPS2</span>
+            <span class="badge">Real-Time Control</span>
+            <span class="badge">Economic Dispatch</span>
+            <span class="badge">Reserve Monitoring</span>
+        </div>
+    </div>
+
+    <!-- Section 1: AGC Overview -->
+    <div class="section">
+        <h2><i class="fas fa-robot"></i> Automatic Generation Control (AGC) Overview</h2>
+        <p>AGC is the cornerstone of generation control, providing closed-loop regulation of system frequency and net interchange to scheduled values. It operates on 2-6 second cycles, continuously adjusting generator outputs.</p>
+        
+        <div class="info-card animate__animated animate__fadeInUp" style="margin-bottom: 25px; background: #f0f8ff; border-left: 5px solid #ffc107;">
+            <strong style="color: #003a70;">AGC Logic & Control Approaches</strong><br>
+            <p style="margin-top: 12px;">All of these should be reviewed and set to reasonable values prior to the start of generating unit tuning. AGC allows the user to control the system using one of two different approaches:</p>
+            <ol style="margin: 12px 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Traditional AGC Control</strong></li>
+                <li style="margin-bottom: 8px;"><strong>Short Term CPS Control</strong></li>
+            </ol>
+            <p style="margin-top: 12px;"><strong>Traditional AGC Control:</strong> The main goal is to control the filtered ACE signal calculated depending upon operator selected method: Constant Net Interchange (CNI), Constant Frequency (CF), Constant Frequency and Time Control (CFT), Tie-line Bias Control (TLB), Tie-line Time Bias (TLTB), or Constant Power Production (CPP). Therefore, if traditional AGC control is selected, ACE filter in particular may require tuning and may need to be adjusted throughout the tuning process.</p>
+            <p style="margin-top: 12px;"><strong>Short-Term CPS Logic:</strong> Computes the portion of the MW Requirement that is calculated based on a permissible operating region defined in terms of the system frequency error and the tie line error, which is defined by the intersection of the CPS1 and CPS2 operating limits (the Green Zone). The CPS logic computes the MW needed to fix the most restrictive problem with the CPS2, CPS1, Inadvertent Pay Back (PYBK) and Green Zone (GNZN) control drivers, in that priority order.</p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-around; align-items: center; margin: 40px 0; flex-wrap: wrap;">
+            <div style="text-align: center; min-width: 200px;">
+                <div style="font-size: 3em; color: #003a70;"><i class="fas fa-wave-square"></i></div>
+                <div style="font-weight: bold;">Frequency</div>
+                <div>±0.02 Hz typical</div>
+            </div>
+            <div style="font-size: 2em; color: #999;"><i class="fas fa-plus"></i></div>
+            <div style="text-align: center; min-width: 200px;">
+                <div style="font-size: 3em; color: #003a70;"><i class="fas fa-exchange-alt"></i></div>
+                <div style="font-weight: bold;">Interchange</div>
+                <div>MW schedule tracking</div>
+            </div>
+            <div style="font-size: 2em; color: #999;"><i class="fas fa-equals"></i></div>
+            <div style="text-align: center; min-width: 200px;">
+                <div style="font-size: 3em; color: #003a70;"><i class="fas fa-balance-scale"></i></div>
+                <div style="font-weight: bold;">ACE</div>
+                <div>Error signal</div>
+            </div>
+        </div>
+
+        <!-- AGC Control Loop Flowchart -->
+        <canvas id="controlLoopChart" style="height: 300px; width: 100%; margin: 30px 0;"></canvas>
+    </div>
+
+    <!-- Section 2: ACE Calculation Methods -->
+    <div class="section">
+        <h2><i class="fas fa-calculator"></i> ACE Calculation Methods</h2>
+        <p>Area Control Error (ACE) is the driving signal for AGC. Multiple calculation methods available for different operating modes:</p>
+        
+        <div class="grid-2">
+            <div>
+                <table class="table">
+                    <tr><th>Method</th><th>Formula</th></tr>
+                    <tr><td>CF</td><td>ACE = -10Bf × (fa - fs)</td></tr>
+                    <tr><td>CNI</td><td>ACE = Ia - (Is + Iic + Ids) + Ime</td></tr>
+                    <tr><td>TLB</td><td>ACE = (Ia - Is) + (-10Bf)(fa - fs)</td></tr>
+                    <tr><td>TLTB</td><td>ACE = TLB + 10Bt × Dt</td></tr>
+                    <tr><td>CFT</td><td>ACE = CF + 10Bt × Dt</td></tr>
+                    <tr><td>CPP</td><td>ACE = Pa - Ps + Po</td></tr>
+                </table>
+            </div>
+            <div>
+                <div class="info-card">
+                    <h3 style="margin-top: 0;">Variables:</h3>
+                    <ul style="list-style: none;">
+                        <li><strong>fa</strong> = Actual frequency (Hz)</li>
+                        <li><strong>fs</strong> = Scheduled frequency (Hz)</li>
+                        <li><strong>Bf</strong> = Frequency bias (MW/0.1Hz)</li>
+                        <li><strong>Ia</strong> = Actual interchange (MW)</li>
+                        <li><strong>Is</strong> = Scheduled interchange (MW)</li>
+                        <li><strong>Iic</strong> = Inadvertent correction</li>
+                        <li><strong>Ids</strong> = Dynamic schedule</li>
+                        <li><strong>Bt</strong> = Time bias (MW/0.1 sec)</li>
+                        <li><strong>Dt</strong> = Time error (sec)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="formula-box">
+            <strong>Tie Line Bias (most common):</strong><br>
+            ACE = (Ia - Is - Iic - Ids + Ime) + (-10Bf)(fa - fs) + 10Bt(Dt)
+        </div>
+    </div>
+
+    <!-- Section 3: Unit Control Modes -->
+    <div class="section">
+        <h2><i class="fas fa-sliders-h"></i> Unit Control Modes</h2>
+        <p>Each generator under AGC can operate in different modes based on its role and availability:</p>
+        
+        <div class="mode-grid" id="modeGrid">
+            <div class="mode-item" data-mode="AUTO"><span class="badge">AUTO</span> Full AGC</div>
+            <div class="mode-item" data-mode="ECON"><span class="badge">ECON</span> Economic</div>
+            <div class="mode-item" data-mode="RAMP"><span class="badge">RAMP</span> Ramping</div>
+            <div class="mode-item" data-mode="BASE"><span class="badge">BASE</span> Baseload</div>
+            <div class="mode-item" data-mode="BREG"><span class="badge">BREG</span> Base+Reg</div>
+            <div class="mode-item" data-mode="SCHD"><span class="badge">SCHD</span> Scheduled</div>
+            <div class="mode-item" data-mode="SREG"><span class="badge">SREG</span> Sched+Reg</div>
+            <div class="mode-item" data-mode="MANL"><span class="badge">MANL</span> Manual</div>
+            <div class="mode-item" data-mode="MAND"><span class="badge">MAND</span> Manual Dispatch</div>
+            <div class="mode-item" data-mode="AVAL"><span class="badge">AVAL</span> Available</div>
+            <div class="mode-item" data-mode="UNAV"><span class="badge">UNAV</span> Unavailable</div>
+            <div class="mode-item" data-mode="TEST"><span class="badge">TEST</span> Test</div>
+            <div class="mode-item" data-mode="PUMP"><span class="badge">PUMP</span> Pumping</div>
+            <div class="mode-item" data-mode="SYNC"><span class="badge">SYNC</span> Sync Cond</div>
+        </div>
+
+        <!-- Mode Definition Modal -->
+        <div class="modal fade animate__animated" id="modeModal" tabindex="-1" aria-labelledby="modeModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered animate__animated animate__fadeInDown">
+            <div class="modal-content animate__animated animate__zoomIn">
+              <div class="modal-header" id="modeModalHeader" style="background: linear-gradient(90deg, #003a70 0%, #28a745 100%); color: #fff; border-top-left-radius: 12px; border-top-right-radius: 12px; box-shadow: 0 4px 18px rgba(0,58,112,0.18);">
+                <h5 class="modal-title" id="modeModalLabel" style="font-weight: 700; letter-spacing: 1px;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1);"></button>
+              </div>
+              <div class="modal-body" id="modeModalBody" style="font-size: 1.1em; padding: 28px 18px; background: #f8faff; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+      </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Unit Limits and Constraints</h3>
+        <div class="limit-diagram">
+            <div class="limit-bar">
+                <div class="limit-marker" style="left: 10%;">Low Capability (50 MW)</div>
+                <div class="limit-marker" style="left: 25%;">Low Econ (75 MW)</div>
+                <div class="limit-marker" style="left: 40%;">Low Reg (100 MW)</div>
+                <div class="limit-marker" style="left: 60%;">High Reg (200 MW)</div>
+                <div class="limit-marker" style="left: 75%;">High Econ (225 MW)</div>
+                <div class="limit-marker" style="left: 90%;">High Cap (250 MW)</div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <span style="background: #28a745; color: white; padding: 5px 10px;">Regulating Range</span>
+                <span style="background: #ffc107; color: black; padding: 5px 10px; margin-left: 10px;">Economic Range</span>
+                <span style="background: #dc3545; color: white; padding: 5px 10px; margin-left: 10px;">Capability Limits</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Economic Dispatch Integration -->
+    <div class="section">
+        <h2><i class="fas fa-chart-line"></i> Economic Dispatch Integration</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Participation Factor Calculation</h3>
+                <div class="formula-box">
+                    PFᵢ = (1/ICᵢ) / Σ(1/ICⱼ)<br>
+                    Where ICᵢ = ∂Fᵢ/∂Pᵢ (Incremental Cost)
+                </div>
+                
+                <h3>With Transmission Losses</h3>
+                <div class="formula-box">
+                    Penalty Factor PF = 1 / (1 - ∂PL/∂Pᵢ)<br>
+                    Modified: ICᵢ × PFᵢ = λ (System Lambda)
+                </div>
+            </div>
+            
+            <div>
+                <canvas id="economicDispatchChart" style="height: 300px; width: 100%;"></canvas>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <strong>Real-Time Optimization:</strong> Economic Dispatch executes every 2-4 minutes or on significant system changes (load change > 50 MW, unit status change)
+        </div>
+    </div>
+
+    <!-- Section 5: Performance Standards -->
+    <div class="section">
+        <h2><i class="fas fa-chart-bar"></i> NERC Performance Standards</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>CPS1 (Control Performance Standard 1)</h3>
+                <div class="formula-box">
+                    CPS1 = (2 - CF_avg) × 100%<br>
+                    Requirement: ≥ 100% over 12 months
+                </div>
+            </div>
+            <div>
+                <h3>CPS2 (Control Performance Standard 2)</h3>
+                <div class="formula-box">
+                    ACE_10min ≤ L10<br>
+                    L10 = 1.65 × ε10 × √((-10B) × (-10B_s))
+                </div>
+            </div>
+        </div>
+
+        <canvas id="cpsChart" style="height: 300px; width: 100%; margin-top: 30px;"></canvas>
+    </div>
+
+    <!-- Section 6: Example Calculation -->
+    <div class="section">
+        <h2><i class="fas fa-pencil-alt"></i> Worked Example</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Input Data:</h3>
+                <ul>
+                    <li>Area load: 5000 MW</li>
+                    <li>Bias B = 250 MW/0.1Hz</li>
+                    <li>Scheduled freq: 60.00 Hz</li>
+                    <li>Actual freq: 59.98 Hz</li>
+                    <li>Sched interchange: 200 MW</li>
+                    <li>Actual interchange: 180 MW</li>
+                    <li>Time error: +2 sec</li>
+                    <li>Time bias Bt = 25 MW/0.1sec</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Calculation:</h3>
+                <div class="code-block">
+                    1. Frequency component = -10×250×(59.98-60.00) = +50 MW<br>
+                    2. Interchange component = 180 - 200 = -20 MW<br>
+                    3. Time component = 10×25×2 = 500 MW (limited to 50 MW)<br>
+                    4. ACE (TLB) = -20 + 50 = +30 MW<br>
+                    5. ACE (TLTB) = -20 + 50 + 50 = +80 MW<br>
+                    <br>
+                    Interpretation: Area has excess generation, reduce by 80 MW
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: Reserve Monitoring -->
+    <div class="section">
+        <h2><i class="fas fa-shield-alt"></i> Reserve Monitoring</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Reserve Types</h3>
+                <ul>
+                    <li><strong>Spinning Reserve:</strong> Online units, 10-minute response</li>
+                    <li><strong>Ready Reserve:</strong> Offline but available units</li>
+                    <li><strong>Operating Reserve:</strong> Spinning + Ready</li>
+                    <li><strong>Regulating Reserve:</strong> For AGC regulation</li>
+                </ul>
+            </div>
+            <div>
+                <h3>WSCC/NWPP Requirements</h3>
+                <ul>
+                    <li>Spinning: Largest unit + 50% of second largest</li>
+                    <li>Operating: Largest unit + 100% of second largest</li>
+                    <li>10-minute response capability</li>
+                </ul>
+            </div>
+        </div>
+        
+        <canvas id="reserveChart" style="height: 300px; width: 100%; margin-top: 30px;"></canvas>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>{OCO} Network Manager - Generation Control Deep Dive</p>
+        <p>Complete AGC Technical Reference | NERC Compliant | Field Proven</p>
+    </div>
+</div>
+
+<script>
+    // Chart 1: Control Loop Flow
+    const ctx1 = document.getElementById('controlLoopChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['t=0', 't=2s', 't=4s', 't=6s', 't=8s', 't=10s'],
+            datasets: [{
+                label: 'ACE Signal (MW)',
+                data: [50, 30, -20, 10, -5, 0],
+                borderColor: '#003a70',
+                borderWidth: 3,
+                fill: false,
+                tension: 0.4
+            }, {
+                label: 'Generator Response (MW)',
+                data: [0, 20, 40, 35, 30, 30],
+                borderColor: '#28a745',
+                borderWidth: 3,
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                title: { display: true, text: 'AGC Closed-Loop Control Response' }
+            }
+        }
+    });
+
+    // Chart 2: Economic Dispatch
+    const ctx2 = document.getElementById('economicDispatchChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Unit A',
+                data: [{x: 100, y: 25}, {x: 150, y: 28}, {x: 200, y: 32}],
+                backgroundColor: '#003a70',
+                showLine: true
+            }, {
+                label: 'Unit B',
+                data: [{x: 100, y: 22}, {x: 150, y: 26}, {x: 200, y: 35}],
+                backgroundColor: '#28a745',
+                showLine: true
+            }, {
+                label: 'Unit C',
+                data: [{x: 100, y: 30}, {x: 150, y: 32}, {x: 200, y: 38}],
+                backgroundColor: '#ffc107',
+                showLine: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                title: { display: true, text: 'Unit Heat Rate Curves' }
+            },
+            scales: {
+                x: { title: { display: true, text: 'Output (MW)' } },
+                y: { title: { display: true, text: 'Heat Rate (BTU/kWh)' } }
+            }
+        }
+    });
+
+    // Chart 3: CPS Performance
+    const ctx3 = document.getElementById('cpsChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'CPS1 Score (%)',
+                data: [110, 115, 108, 112, 118, 114],
+                backgroundColor: '#003a70',
+            }, {
+                label: 'CPS2 Compliance (%)',
+                data: [95, 97, 94, 96, 98, 95],
+                backgroundColor: '#28a745',
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                title: { display: true, text: 'NERC Performance Metrics' }
+            },
+            scales: {
+                y: { min: 80, max: 120 }
+            }
+        }
+    });
+
+    // Chart 4: Reserve Monitoring
+    const ctx4 = document.getElementById('reserveChart').getContext('2d');
+    new Chart(ctx4, {
+        type: 'doughnut',
+        data: {
+            labels: ['Spinning Reserve', 'Ready Reserve', 'Regulating Reserve', 'Used Capacity'],
+            datasets: [{
+                data: [800, 400, 200, 4600],
+                backgroundColor: ['#28a745', '#ffc107', '#17a2b8', '#6c757d']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                title: { display: true, text: 'Reserve Breakdown (MW)' }
+            }
+        }
+    });
+
+    // Mode Definitions
+    const modeDefinitions = {
+        UNAV: `A unit is in this control mode when it is out of service and cannot be started. This unit is not controlled by AGC. Only the operator can place a unit in this mode and only the operator can take a unit from the UNAVAILABLE mode to the AVAILABLE control mode.`,
+        AVAL: `A unit in this control mode does not generate any power; it is off-line; and it is not controlled by AGC. When the unit starts generating power, it is automatically placed in the MANUAL (MANL) control mode if the MW output exceeds a minimum threshold. The AVAL control mode is also referred to as the OFF-LINE (OFF) control mode.`,
+        MANL: `A unit enters MANUAL control mode when it is determined to be controlled by the local power plant operator. Thus, a unit in this mode is delivering power to the power system but it is not controlled by AGC. A unit is placed in this mode by AGC when it is first connected to the power system (and its MW output exceeds a minimum threshold) until the operator changes its mode at the operator’s console. AGC also automatically places a unit in this mode if one of the following conditions arises:<br>1. The unit is no longer tracking (following control commands issued by AGC)<br>2. There is telemetry error in the unit’s MW output or the MW output is scan deactivated.<br>3. The unit was under AGC control and the local plant operator switches its control status from Remote to Local.`,
+        MAND: `A unit in this control mode operates in a similar manner as in MANUAL mode except that an economic basepoint (the optimum generation level for the unit so as to minimize total generation cost) is calculated for the unit by the Economic Dispatch subsystem (if AGC is in Local control mode) or is received from the coordinating control center (if AGC is in Pool control mode). It is the responsibility of the EMS operator to inform the local power plant operator of the calculated basepoint so that the economic objective is achieved. A unit in this mode is not controlled by AGC.`,
+        BASE: `A unit in this control mode is designed to operate at a predefined basepoint specified by the operator. The specified basepoint of a unit in BASE mode must be within the predefined regulating limits. A unit in BASE mode is controlled by AGC but it does not contribute to system regulation (in reducing the area control error).`,
+        RAMP: `A unit enters the RAMP control mode when its output starts to move (increase or decrease) at an operator-specified rate toward a new operator-specified level. The operator specifies the unit ramp start time, the ramping rate, and the final target generation level. When the target level is reached, the unit is automatically placed in the BASE control mode by AGC. The specified final target generation level must be within the predefined regulating limits for the unit. A unit in RAMP mode does not contribute to system regulation. Note that if the magnitude of ACE exceeds a predefined permissive threshold and if the unit is not moving in a direction to reduce ACE, the ramping will momentarily be suspended by AGC.`,
+        BREG: `A unit in this control mode operates in a similar manner as in BASE mode except that the unit may contribute to power system regulation within an operator-specified range around its operator-specified basepoint. As soon as the area control error is reduced to a satisfactory level, the unit’s output will return to its basepoint. A unit may be placed into this mode only by the operator.`,
+        AUTO: `A unit in this control mode is controlled by AGC to operate at any generation level within the predefined economic limits so as to provide instantaneous system regulation and to economically satisfy system load requirements. A unit may be placed in this mode only by the operator. The economic basepoint and economic participation factor calculated by the Economic Dispatch function are used if AGC is in Local control mode, or the basepoint and economic participation factor received from the coordinating control center are used if AGC is in Pool control mode.`,
+        PUMP: `This control mode applies only to hydro generating units available for pumped-storage operation. A hydro generating unit is considered to be in the PUMP mode when the actual generation becomes less than a prespecified negative threshold value. The unit control mode will automatically be changed from PUMP to MANUAL when the actual generation exceeds a prespecified positive threshold value. There is no control by AGC for units in this mode.`,
+        ECON: `AGC controls the unit output to its economic basepoint. The economic basepoint calculated by the Economic Dispatch function is used if AGC is in Local control mode, or the basepoint received from the coordinating control center is used if AGC is in Pool control mode. AGC limits the unit output to the range between regulating limits. The system operator may place an on line unit in this control mode if defined for operation in this control mode.`,
+        SCHD: `AGC controls the unit output to follow it’s production plan received from the external system. The unit basepoint is computed automatically at every AGC cycle. A unit may be placed in this mode only by the operator. At the times specified in the production plan, AGC will send the control command to automatically startup or shutdown these units. The unit does not contribute to system regulation (in reducing the area control error) since its output is pre-determined from the operating plan.`,
+        SREG: `This control mode is similar to the SCHEDULE (SCHD) mode, except the unit participates in ACE regulation around its scheduled production plan. The unit output is limited by its regulating limits.`,
+        SYNC: `This control mode applies only to hydro generating units that are capable of operating as a synchronous condenser. AGC places a unit in SYNC mode when it determines that the unit is synchronous condensing. There is no control by AGC for units in this mode. The SYNC units are not included in the calculation of system total generation. AGC identifies a unit as a synchronous condenser by first interrogating a scanned status indicator. If this indicator is not available, AGC places the unit in the SYNC mode if its MVAR output falls between negative and positive threshold values.`,
+        TEST: `The operator can define the test control command and the test duration. For setpoint controlled units, the test command will be the MW setpoint. For pulse controlled units, the test command will be the control pulse length with sign (-7 to +7), i.e., positive for raise and negative for lower. The test duration is the number of consecutive AGC cycles during which the test control commands are sent to the generating unit controller. With the controller decoupled from the unit, the operator can test out the AGC control communication path for each unit using the TEST mode.`
+    };
+
+    const modeColors = {
+        AUTO: '#003a70',
+        ECON: '#ffc107',
+        RAMP: '#28a745',
+        BASE: '#17a2b8',
+        BREG: '#6f42c1',
+        SCHD: '#fd7e14',
+        SREG: '#20c997',
+        MANL: '#6610f2',
+        MAND: '#e83e8c',
+        AVAL: '#007bff',
+        UNAV: '#6c757d',
+        TEST: '#dc3545',
+        PUMP: '#00bfae',
+        SYNC: '#4cc9f0'
+    };
+
+    document.querySelectorAll('#modeGrid .mode-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+            var mode = item.getAttribute('data-mode');
+            var def = modeDefinitions[mode] || 'No definition available.';
+            document.getElementById('modeModalLabel').textContent = mode + ' Mode';
+            document.getElementById('modeModalBody').innerHTML = def;
+            var header = document.getElementById('modeModalHeader');
+            var color = modeColors[mode] || '#003a70';
+            header.style.background = `linear-gradient(90deg, ${color} 0%, #28a745 100%)`;
+            header.style.color = '#fff';
+            // Add animation classes
+            var modalDialog = document.querySelector('#modeModal .modal-dialog');
+            var modalContent = document.querySelector('#modeModal .modal-content');
+            modalDialog.classList.remove('animate__fadeOutUp');
+            modalDialog.classList.add('animate__fadeInDown');
+            modalContent.classList.remove('animate__zoomOut');
+            modalContent.classList.add('animate__zoomIn');
+            var modal = new bootstrap.Modal(document.getElementById('modeModal'));
+            modal.show();
+        });
+    });
+</script>

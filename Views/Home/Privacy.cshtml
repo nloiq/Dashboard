@@ -1,0 +1,735 @@
+﻿
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #0056a7 0%, #003d7a 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header h1 strong {
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,86,167,0.15);
+        }
+
+        .card h2 {
+            color: #0056a7;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #003d7a;
+            margin: 15px 0 10px;
+            font-size: 1.2em;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .card ul li:before {
+            content: "•";
+            color: #0056a7;
+            font-weight: bold;
+            position: absolute;
+            left: 8px;
+        }
+
+        .highlight-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .highlight-list .list-title {
+            color: #0056a7;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Benefits Section */
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0056a7;
+        }
+
+        .benefit-item .value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #0056a7;
+            margin-bottom: 5px;
+        }
+
+        .benefit-item .label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* Architecture Diagram */
+        .architecture {
+            background: #1a2634;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+
+        .arch-grid {
+            display: flex;
+            justify-content: space-around;
+            min-width: 800px;
+        }
+
+        .arch-column {
+            text-align: center;
+            flex: 1;
+            padding: 15px;
+        }
+
+        .arch-column h4 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .arch-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 0.9em;
+            border-left: 3px solid #0056a7;
+        }
+
+        /* Interface Diagram */
+        .interface-diagram {
+            background: #f0f4f8;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .diagram-box {
+            display: inline-block;
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 10px;
+            border: 2px solid #0056a7;
+        }
+
+        .arrow {
+            display: inline-block;
+            margin: 0 20px;
+            color: #0056a7;
+            font-size: 24px;
+        }
+
+        /* Flow Control */
+        .flow-control {
+            background: linear-gradient(135deg, #f6f9fc 0%, #e9f0f7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            background: #0056a7;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .data-table th {
+            background: #0056a7;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Unit Control Modes */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .mode-item {
+            background: #f0f4f8;
+            padding: 8px;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #0056a7;
+            border: 1px solid #dde7f0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .footer a {
+            color: #0056a7;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @@media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .arch-grid {
+                min-width: 100%;
+                flex-direction: column;
+            }
+        }
+
+        /* Status Indicators */
+        .status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .status.online {
+            background: #28a745;
+        }
+
+        .status.offline {
+            background: #dc3545;
+        }
+    </style>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1><strong>{OCO} Network Manager</strong> - EMS</h1>
+            <div class="subtitle">State-of-the-Art Suite of Power Applications</div>
+            <div class="header-badges">
+                <span class="badge">Highly Reliable & Field Tested</span>
+                <span class="badge">NERC Compliant</span>
+                <span class="badge">Real-Time Optimization</span>
+                <span class="badge">Multi-User Capability</span>
+            </div>
+        </div>
+
+        <!-- Key Benefits Grid -->
+        <div class="grid">
+            <div class="card">
+                <h2>Proven Benefits</h2>
+                <div class="benefits-container">
+                    <div class="benefit-item">
+                        <div class="value">↓ 30%</div>
+                        <div class="label">Operational Savings</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="value">↑ 99.9%</div>
+                        <div class="label">System Reliability</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="value">NERC</div>
+                        <div class="label">Full Compliance</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #666;">Proven to deliver the highest possible benefits in generation monitoring, dispatch & control, scheduling of power, network security analysis, and operator's training.</p>
+            </div>
+
+            <div class="card">
+                <h2>Core Applications</h2>
+                <ul>
+                    <li><strong>Generation Monitoring, Dispatch & Control</strong> - Real-time AGC with economic dispatch</li>
+                    <li><strong>Scheduling of Power</strong> - Unit commitment and interchange scheduling</li>
+                    <li><strong>Network Security Analysis</strong> - Contingency analysis and state estimation</li>
+                    <li><strong>Operator's Training</strong> - High-fidelity dispatcher training simulator</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>The Key To</h2>
+                <div class="highlight-list">
+                    <div class="list-title">Substantial Savings</div>
+                    <ul>
+                        <li>Optimized fuel costs through economic dispatch</li>
+                        <li>Reduced maintenance with predictive analytics</li>
+                        <li>Deferred capital investments</li>
+                    </ul>
+                </div>
+                <div class="highlight-list">
+                    <div class="list-title">Improved Reliability</div>
+                    <ul>
+                        <li>Real-time security monitoring</li>
+                        <li>Automatic generation control</li>
+                        <li> contingency analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generation Control Section -->
+        <!-- Awesome {OCO} Generation Control Diagram -->
+        <div style="display: flex; justify-content: center; align-items: center; margin: 40px 0;">
+            <div style="background: linear-gradient(135deg, #0056a7 0%, #00bfae 100%); padding: 24px 32px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0,86,167,0.18);">
+                <img src="/images/AGS/GenerationControlSubsystems.png" alt="{OCO} Generation Control Diagram" style="max-width: 520px; width: 100%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); border: 4px solid #fff;">
+                <div style="text-align: center; margin-top: 18px; color: #fff; font-size: 1.15em; font-weight: 500; letter-spacing: 0.5px;">
+                    <span style="background: rgba(0,0,0,0.12); padding: 6px 18px; border-radius: 8px;">{OCO} Generation Control Subsystems Overview</span>
+                </div>
+            </div>
+        </div>
+        <div class="card" style="grid-column: 1/-1;">
+            <h2>Generation Control Subsystems</h2>
+            <p style="margin-bottom: 20px;">Integrated subsystems performing portions of the Generation Control Function:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #0056a7; margin-top: 0;">Automatic Generation Control</h3>
+                    <ul style="margin: 10px 0;">
+                        <li>Regulates generating unit MW outputs</li>
+                        <li>Area Control Error (ACE) calculation</li>
+                        <li>Time error correction</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #0056a7; margin-top: 0;">Economic Dispatch</h3>
+                    <ul style="margin: 10px 0;">
+                        <li>Economic basepoints & participation factors</li>
+                        <li>Transmission loss optimization</li>
+                        <li>Penalty factor calculation</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #0056a7; margin-top: 0;">Reserve Monitoring</h3>
+                    <ul style="margin: 10px 0;">
+                        <li>Spinning reserve tracking</li>
+                        <li>Operating reserve compliance</li>
+                        <li>WSCC/NWPP guidelines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- AGC Interface Diagram -->
+        <!-- Awesome AGC Interface Diagrams Row -->
+        <div style="display: flex; justify-content: center; align-items: flex-start; gap: 32px; margin: 40px 0; flex-wrap: wrap;">
+            <div style="background: linear-gradient(135deg, #0056a7 0%, #00bfae 100%); padding: 24px 32px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0,86,167,0.18);">
+                <img src="/images/AGS/AutomaticGenerationControlInterfaces.png" alt="Automatic Generation Control Interfaces" style="max-width: 520px; width: 100%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); border: 4px solid #fff;">
+                <div style="text-align: center; margin-top: 18px; color: #fff; font-size: 1.15em; font-weight: 500; letter-spacing: 0.5px;">
+                    <span style="background: rgba(0,0,0,0.12); padding: 6px 18px; border-radius: 8px;">Automatic Generation Control Interfaces Overview</span>
+                </div>
+            </div>
+            <div style="background: linear-gradient(135deg, #0056a7 0%, #ffd700 100%); padding: 24px 32px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0,86,167,0.18);">
+                <img src="/images/AGS/AGCClosedLoopControl.png" alt="AGC Flow Diagram" style="max-width: 520px; width: 100%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.12); border: 4px solid #fff;">
+                <div style="text-align: center; margin-top: 18px; color: #fff; font-size: 1.15em; font-weight: 500; letter-spacing: 0.5px;">
+                    <span style="background: rgba(0,0,0,0.12); padding: 6px 18px; border-radius: 8px;">AGC Control Flow Overview</span>
+                </div>
+            </div>
+        </div>
+        <div class="interface-diagram">
+            <h2 style="color: #0056a7; margin-bottom: 30px;">Automatic Generation Control Interfaces</h2>
+            <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
+                <div class="diagram-box">RTU / ICCP</div>
+                <span class="arrow">→</span>
+                <div class="diagram-box">State Estimator</div>
+                <span class="arrow">→</span>
+                <div class="diagram-box">AGC</div>
+                <span class="arrow">→</span>
+                <div class="diagram-box">Economic Dispatch</div>
+            </div>
+            <div style="margin-top: 30px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div><span class="status online"></span> Unit Ramp Rates</div>
+                <div><span class="status online"></span> Unit Limits</div>
+                <div><span class="status online"></span> Unit Output</div>
+                <div><span class="status online"></span> Tie Line Flows</div>
+                <div><span class="status online"></span> System Frequency</div>
+            </div>
+        </div>
+
+        <!-- ACE Calculation Methods -->
+        <div class="grid">
+            <div class="card">
+                <h2>ACE Calculation Methods</h2>
+                <ul>
+                    <li><strong>CF</strong> - Constant Frequency: -10Bf (fa - fs)</li>
+                    <li><strong>CNI</strong> - Constant Net Interchange: Ia - (Is + Iic + Ids) + Ime</li>
+                    <li><strong>TLB</strong> - Tie Line Bias: ACECF + ACECNI</li>
+                    <li><strong>TLTB</strong> - Tie Line Time Bias: ACETLB + 10Bt Dt</li>
+                    <li><strong>CFT</strong> - Constant Frequency Time Bias: ACECF + 10Bt Dt</li>
+                    <li><strong>CPP</strong> - Constant Power Production: Pa - Ps + Po</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Unit Control Modes</h2>
+                <div class="mode-grid">
+                    <span class="mode-item">AUTO</span>
+                    <span class="mode-item">ECON</span>
+                    <span class="mode-item">RAMP</span>
+                    <span class="mode-item">BASE</span>
+                    <span class="mode-item">BREG</span>
+                    <span class="mode-item">SCHD</span>
+                    <span class="mode-item">SREG</span>
+                    <span class="mode-item">MANL</span>
+                    <span class="mode-item">MAND</span>
+                    <span class="mode-item">AVAL</span>
+                    <span class="mode-item">UNAV</span>
+                    <span class="mode-item">TEST</span>
+                    <span class="mode-item">PUMP</span>
+                    <span class="mode-item">SYNC</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #666;">Each mode provides specific control characteristics for optimal unit operation</p>
+            </div>
+        </div>
+
+        <!-- Scheduling Applications -->
+        <div class="card" style="grid-column: 1/-1;">
+            <h2>Scheduling Applications</h2>
+            <p>Optimal scheduling of generation and interchange transactions to minimize total system operating cost:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <h3>Short Term Load Forecasting</h3>
+                    <ul>
+                        <li>Neural network & pattern matching techniques</li>
+                        <li>7-day ahead prediction</li>
+                        <li>Weather integration</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Resource Scheduling</h3>
+                    <ul>
+                        <li>Unit commitment optimization</li>
+                        <li>Transaction evaluation (Economy A/B)</li>
+                        <li>Case comparison & after-the-fact evaluation</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Energy Scheduling & Accounting</h3>
+                    <ul>
+                        <li>Oracle-based ESA</li>
+                        <li>Transaction Information Management (TIM)</li>
+                        <li>Automated OASIS interface</li>
+                        <li>NERC Policy 3 compliant (Electronic Tagging)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Applications Architecture -->
+        <div class="architecture">
+            <h3 style="color: white; margin-bottom: 20px; text-align: center;">Network Applications Overview</h3>
+            <div class="arch-grid">
+                <div class="arch-column">
+                    <h4>Real-Time Network Apps</h4>
+                    <div class="arch-item">State Estimation</div>
+                    <div class="arch-item">Contingency Analysis</div>
+                    <div class="arch-item">Security Monitor</div>
+                    <div class="arch-item">Real-Time OPF</div>
+                    <div class="arch-item">Penalty Factor Calculation</div>
+                </div>
+                <div class="arch-column">
+                    <h4>Study Mode Apps</h4>
+                    <div class="arch-item">Dispatcher's Load Flow</div>
+                    <div class="arch-item">Optimal Power Flow</div>
+                    <div class="arch-item">Contingency Selection</div>
+                    <div class="arch-item">Short Circuit Calculation</div>
+                    <div class="arch-item">Network Reduction</div>
+                </div>
+                <div class="arch-column">
+                    <h4>Advanced Apps</h4>
+                    <div class="arch-item">Voltage Security Assessment</div>
+                    <div class="arch-item">Dynamic Security Assessment</div>
+                    <div class="arch-item">Quick Stability Analysis (QSTAB)</div>
+                    <div class="arch-item">Reactive Power Scheduling</div>
+                    <div class="arch-item">TTC Calculations</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- State Estimation Features -->
+        <div class="grid">
+            <div class="card">
+                <h2>State Estimation</h2>
+                <ul>
+                    <li>Determines "Best Estimate" of power system state</li>
+                    <li>Gross & bias measurement error detection</li>
+                    <li>Internal/external areas solved simultaneously</li>
+                    <li>Multiple island solving capability</li>
+                    <li>Decoupled Weight-Least-Squares algorithms</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Field Experience:</strong> California ISO (12,000 buses), CFE (1,200 buses), DEWA, PPoA, CAMMESA, PEPCO, NYSEG</p>
+            </div>
+
+            <div class="card">
+                <h2>Optimal Power Flow</h2>
+                <h3>Objective Functions:</h3>
+                <ul>
+                    <li>Minimum System Generation Cost</li>
+                    <li>Minimum Control Deviation</li>
+                    <li>Minimum Real Power Loss</li>
+                    <li>Minimum Reactive Power Loss</li>
+                </ul>
+                <h3 style="margin-top: 15px;">Processors:</h3>
+                <ul>
+                    <li>Real-Time Actual-Condition</li>
+                    <li>Real-Time Contingency-Condition</li>
+                    <li>Study Mode Actual-Condition</li>
+                    <li>Study Mode Contingency-Condition</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dispatcher Training Simulator -->
+        <div class="card" style="grid-column: 1/-1; background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);">
+            <h2>Dispatcher Training Simulator (DTS)</h2>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                <div>
+                    <p>High-fidelity simulator integrated with EMS providing realistic simulation of power system dynamic response. Trainee operates identical environment to real-time EMS.</p>
+                    <ul style="columns: 2;">
+                        <li>Duplicate SCADA/EMS software & MMI</li>
+                        <li>Power system simulation at scan rates</li>
+                        <li>Scenario building & control</li>
+                        <li>Blackout & blackstart capability</li>
+                        <li>Protective relay operation</li>
+                        <li>Dynamic load profiles</li>
+                    </ul>
+                </div>
+                <div style="background: #0056a7; color: white; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: white;">Instructor Capabilities</h3>
+                    <ul style="color: white;">
+                        <li>Scenario preparation</li>
+                        <li>Simulation control (stop/restart)</li>
+                        <li>Clock rate control</li>
+                        <li>Real-time event insertion</li>
+                        <li>Trainee evaluation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Security Applications -->
+        <div class="grid">
+            <div class="card">
+                <h2>Quick Stability Analysis (QSTAB)</h2>
+                <ul>
+                    <li>Computes voltage stability margin</li>
+                    <li>P-V curve generation</li>
+                    <li>Maximum load carrying capability</li>
+                    <li>Speedometer & bar diagram displays</li>
+                    <li>Continuation Power Flow (CPFLOW)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Dynamic Security Assessment</h2>
+                <ul>
+                    <li>Identifies contingencies causing transient instability</li>
+                    <li>Stability margin calculation</li>
+                    <li>Energy function-based direct method</li>
+                    <li>Comprehensive models including:</li>
+                    <ul style="margin-left: 25px;">
+                        <li>Synchronous machine transients</li>
+                        <li>Voltage exciter dynamics</li>
+                        <li>SVC & load characteristics</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Scenario Events</h2>
+                <ul>
+                    <li>Line switching & faults</li>
+                    <li>RTU communications failure</li>
+                    <li>System islanding</li>
+                    <li>Generator loss</li>
+                    <li>Voltage collapse</li>
+                    <li>Remedial Action Schemes (RAS)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Three-Tier Architecture -->
+        <div class="card">
+            <h2>Resource Scheduling Three-Tier Architecture</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                <div>
+                    <div style="background: #0056a7; color: white; padding: 10px; border-radius: 5px;">GUI Layer</div>
+                    <div style="margin-top: 10px;">RS User Interface<br>GUI Builder<br>Database Xcessory</div>
+                </div>
+                <div>
+                    <div style="background: #003d7a; color: white; padding: 10px; border-radius: 5px;">Application Layer</div>
+                    <div style="margin-top: 10px;">RS EXECUTABLE<br>RDBSHL<br>Multiple instances</div>
+                </div>
+                <div>
+                    <div style="background: #002856; color: white; padding: 10px; border-radius: 5px;">Database Layer</div>
+                    <div style="margin-top: 10px;">RS tables<br>Oracle RDBMS<br>SQL access</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>ABB Network Manager - Energy Management System</p>
+            <p>Comprehensive Set of Power Applications | Specifically designed for EMS | Adaptable to electricity market changes</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">© 2026 ABB. All rights reserved. NERC, WSCC, NWPP compliant.</p>
+        </div>
+    </div>

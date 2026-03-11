@@ -1,0 +1,21 @@
+﻿bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# ASP.NET Core / publish output
+publish/
+out/
+
+# Node (if used in wwwroot tooling)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

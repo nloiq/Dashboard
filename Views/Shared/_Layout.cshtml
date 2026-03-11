@@ -1,0 +1,446 @@
+﻿<!DOCTYPE html>
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    var isRtl = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar");
+    var dir = isRtl ? "rtl" : "ltr";
+}
+<html lang="@System.Threading.Thread.CurrentThread.CurrentCulture.Name" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Localized MVC App</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    @if (isRtl)
+    {
+        <!-- Bootstrap RTL CSS for Arabic -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    }
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --success-color: #06d6a0;
+            --warning-color: #ffd166;
+            --danger-color: #ef476f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #495057 !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        .main-content {
+            animation: fadeIn 1s ease-in;
+            min-height: calc(100vh - 160px);
+            padding: 2rem 0;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .language-btn {
+            background: transparent;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            padding: 0.25rem 1rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .language-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .language-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            margin-top: auto;
+            box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RTL specific styles */
+        [dir="rtl"] .navbar-nav {
+            padding-right: 0;
+        }
+
+        [dir="rtl"] .dropdown-menu {
+            text-align: right;
+        }
+
+        [dir="rtl"] .ms-auto {
+            margin-right: auto !important;
+            margin-left: 0 !important;
+        }
+
+        /* Nested Dropdown Styles */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu > .dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: 0;
+            margin-left: 0;
+        }
+
+        .dropdown-submenu:hover > .dropdown-menu,
+        .dropdown-submenu > .dropdown-toggle:focus ~ .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-submenu > .dropdown-toggle::after {
+            content: '';
+            border-top: 4px solid transparent;
+            border-left: 4px solid currentColor;
+            border-bottom: 4px solid transparent;
+            margin-left: auto;
+        }
+
+        .dropdown-item.dropdown-toggle::after {
+            float: right;
+            border-top: 4px solid transparent;
+            border-left: 5px solid;
+            border-bottom: 4px solid transparent;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                                <img src="/images/app/logo.png" alt="App Logo" style="height: 50px; vertical-align: middle; margin-right: 10px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.10);"> 
+                                <span style="vertical-align: middle; font-weight: 700; color: var(--primary-color);">NLO/PSA</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="emsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-home me-1"></i>@Localizer["EMS"]
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="emsDropdown">
+                                <li class="dropdown-submenu">
+                                    <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-bolt me-2"></i>AGC
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="AGC" asp-action="SDRM">Engineering</a></li>
+                                        <li><a class="dropdown-item" asp-controller="AGC" asp-action="TuningGuide">Tuning</a></li>
+                                        <li><a class="dropdown-item" asp-controller="AGC" asp-action="Operator">Operator</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-calendar-check me-2"></i>ESA
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="ESA" asp-action="SDRM">Engineering</a></li>
+                                        <li><a class="dropdown-item" asp-controller="ESA" asp-action="TuningGuide">Tuning</a></li>
+                                        <li><a class="dropdown-item" asp-controller="ESA" asp-action="Operator">Operator</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-chart-line me-2"></i>SE
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="SE" asp-action="SDRM">Engineering</a></li>
+                                        <li><a class="dropdown-item" asp-controller="SE" asp-action="TuningGuide">Tuning</a></li>
+                                        <li><a class="dropdown-item" asp-controller="SE" asp-action="Operator">Operator</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-graduation-cap me-2"></i>DTS
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="DTS" asp-action="SDRM">Engineering</a></li>
+                                        <li><a class="dropdown-item" asp-controller="DTS" asp-action="TuningGuide">Tuning</a></li>
+                                        <li><a class="dropdown-item" asp-controller="DTS" asp-action="Operator">Operator</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-shield-alt me-2"></i>CA
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="CA" asp-action="SDRM">Engineering</a></li>
+                                        <li><a class="dropdown-item" asp-controller="CA" asp-action="TuningGuide">Tuning</a></li>
+                                        <li><a class="dropdown-item" asp-controller="CA" asp-action="Operator">Operator</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">
+                                <i class="fas fa-lock me-1"></i>@Localizer["NMS"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="PowerSystemAnalysis" asp-action="Index">
+                                <i class="fas fa-envelope me-1"></i>@Localizer["PSSE"]
+                            </a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="PowerSystemAnalysis" asp-action="Index">
+                                <i class="fas fa-envelope me-1"></i>@Localizer["GMS"]
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="smpLicencesDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-certificate me-1"></i>@Localizer["SMP/Licences"]
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="smpLicencesDropdown">
+                                <li><a class="dropdown-item" asp-controller="SMP" asp-action="SDRM">SMP EMS System</a></li>
+                                <li><a class="dropdown-item"asp-controller="PSSE" asp-action="SDRM">Licences PSSE</a></li>
+                                <li><a class="dropdown-item" asp-controller="NMS" asp-action="SDRM">Licences NMS</a></li>
+                            </ul>
+                        </li>
+                        
+                    </ul>
+<!--
+ <div class="language-selector mx-3">
+                        <span class="text-muted me-2"><i class="fas fa-globe"></i></span>
+                        <a class="language-btn @(System.Threading.Thread.CurrentThread.CurrentCulture.Name == "en-US" ? "active" : "")"
+                           href="?culture=en-US">
+                            @Localizer["English"]
+                        </a>
+                        <a class="language-btn @(System.Threading.Thread.CurrentThread.CurrentCulture.Name == "ar-SA" ? "active" : "")"
+                           href="?culture=ar-SA">
+                            @Localizer["Arabic"]
+                        </a>
+                    </div>
+
+ -->
+                   
+
+                    <ul class="navbar-nav">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user-shield me-1"></i>@Localizer["Sessions Users"]
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Admin" asp-action="UserSessions">
+                                            <i class="fas fa-users-cog me-2"></i>@Localizer["Manage Sessions"]
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Admin" asp-action="LiveSessions">
+                                            <i class="fas fa-broadcast-tower me-2"></i>@Localizer["Live Sessions"]
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Admin" asp-action="SessionStatistics">
+                                            <i class="fas fa-chart-pie me-2"></i>@Localizer["Session Statistics"]
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Admin" asp-action="Index">
+                                            <i class="fas fa-cog me-2"></i>@Localizer["Settings"]
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user-circle me-1"></i>@User.Identity.Name
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
+                                            <i class="fas fa-id-card me-2"></i>@Localizer["Profile"]
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item">
+                                                <i class="fas fa-sign-out-alt me-2"></i>@Localizer["Logout"]
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i>@Localizer["Login"]
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">
+                                    <i class="fas fa-user-plus me-1"></i>@Localizer["Register"]
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content container" style="margin-top: 80px;">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+            <div class="container py-4">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center text-md-start mb-3 mb-md-0">
+                        <img src="/images/app/logo.png" alt="App Logo" style="height: 60px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); margin-bottom: 10px;">
+                    </div>
+                    <div class="col-md-6 text-center mb-3 mb-md-0">
+                        <div style="font-size: 1.15em; font-weight: 500; color: #003a70;">
+                            &copy; 2026 Operation and Control Office <br>
+                            <span style="font-size: 0.95em; color: #666;">Design & Development by <span style="color: #ffd700; font-weight: bold;">M-Tech ECSP Nahedh Lafta Oabid</span></span>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <a asp-area="" asp-controller="Home" asp-action="Index" class="footer-link">Home</a> |
+                            <a asp-area="" asp-controller="Home" asp-action="Privacy" class="footer-link">Privacy</a> |
+                            <a asp-area="" asp-controller="PowerSystemAnalysis" asp-action="Index" class="footer-link">Power System Analysis</a> |
+                            <a asp-area="" asp-controller="Admin" asp-action="Index" class="footer-link">Admin Panel</a> |
+                            <a asp-area="" asp-controller="Account" asp-action="Profile" class="footer-link">Profile</a>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center text-md-end">
+                                            <a href="https://www.facebook.com/OperationControlOffice" target="_blank" class="text-decoration-none me-3">
+                                                <i class="fab fa-facebook fa-lg" style="color: #3b5998;"></i>
+                                            </a>
+                                            <a href="https://twitter.com/OperationControl" target="_blank" class="text-decoration-none me-3">
+                                                <i class="fab fa-twitter fa-lg" style="color: #1da1f2;"></i>
+                                            </a>
+                                            <a href="https://www.linkedin.com/company/operation-control-office" target="_blank" class="text-decoration-none me-3">
+                                                <i class="fab fa-linkedin fa-lg" style="color: #0077b5;"></i>
+                                            </a>
+                                            <a href="https://github.com/OperationControlOffice" target="_blank" class="text-decoration-none">
+                                                <i class="fab fa-github fa-lg" style="color: #333;"></i>
+                                            </a>
+                </div>
+            </div>
+            <style>
+                .footer-link {
+                    color: #003a70;
+                    text-decoration: none;
+                    margin: 0 6px;
+                    font-weight: 500;
+                    transition: color 0.2s;
+                }
+                .footer-link:hover {
+                    color: #ffd700;
+                    text-decoration: underline;
+                }
+            </style>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery (optional, for some features) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
